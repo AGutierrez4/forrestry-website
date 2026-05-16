@@ -198,11 +198,14 @@ RLM (Recursive Language Model) is a deep analysis methodology that ensures thoro
 - ✅ Verify table names in Supabase before queries
 
 ### Design System
-- **Brand Color**: `#00FF30` (neon forest green)
-- **Text on Brand Color**: `#000000` (black, not white)
-- **Dark Mode Background**: `#000000` (true black)
-- **Border Color**: `border-brand-border`
-- **Surface Color**: `bg-brand-surface`
+- **Brand Color**: `#10B981` (emerald green)
+- **Text on Brand Color**: `#FFFFFF` (white) or `#000000` (black on green bg)
+- **Dark Mode Background**: `#09090B` (primary), `#111318` (alt sections)
+- **Card Background**: `#161B22` (bg-card-bg)
+- **Card Border**: `#2A2F38` (border-card-border)
+- **Product Purple**: `#818cf8` (funnelstudio accent)
+- **Pricing**: Always show as $97/mo
+- **See**: `docs/reference/BRAND_KIT.md` for full reference
 
 ### Code Quality
 - Work with precision and caution

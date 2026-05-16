@@ -1,8 +1,8 @@
-# Funnel Studio Brand Kit
+# Forrestry.ai Brand Kit
 
 **Parent Brand**: forrestry.ai  
-**Product**: Funnel Studio  
-**Last Updated**: February 27, 2026
+**Products**: Funnel Studio, audienceanswered, brandstory  
+**Last Updated**: May 16, 2026
 
 ---
 
@@ -10,198 +10,148 @@
 
 ### Brand Essence
 
-**Funnel Studio** is an AI-powered funnel building platform that combines natural intelligence with cutting-edge technology. We help businesses grow organically through data-driven insights and intelligent automation.
+**forrestry.ai** is the entrepreneurial growth ecosystem. It connects strategy, funnels, and content into one platform so entrepreneurs can stop juggling disconnected tools and start building with clarity.
 
-**Parent Brand**: forrestry.ai represents the ecosystem of AI tools that help businesses grow naturally and sustainably.
+**Funnel Studio** is the flagship product: an AI-native funnel execution system that turns one strategic conversation into a launch-ready funnel ecosystem.
 
 ### Brand Personality
-- **Professional**: Business-class SaaS platform
-- **Innovative**: Forward-thinking AI technology
-- **Natural**: Organic growth, not forced tactics
-- **Trustworthy**: Reliable, stable, secure
-- **Sophisticated**: Clean, modern, refined
+- Clear and direct
+- Confident but not arrogant
+- Solutions-oriented
+- Warm and approachable
+- Built by a founder, for founders
 
 ### Design Philosophy
 
-Premium SaaS aesthetic aligned with the Forrestry.ai homepage. Less "hacker terminal", more "elite SaaS". Deep charcoal backgrounds with subtle navy undertones, softened green accents, warm cream light mode, and liquid glass elements.
+Dark-mode-first, premium SaaS aesthetic. Deep backgrounds with clear section contrast, emerald green as the primary accent, and generous spacing that gives content room to breathe. The visual language prioritizes readability, trust, and professional confidence.
 
 ---
 
-## Logo System
+## Product Wordmarks
 
-### Primary Logo
-**File**: `public/logo-with-text.svg`
-- Tree/circuit icon + "Funnel Studio" wordmark
-- Use for: Login pages, marketing materials, presentations
+All product names use styled text wordmarks (Inter font, no images). The pattern is: first word in `font-black text-white`, second word in `font-light` with the product's accent color. All lowercase, no spaces unless noted.
 
-### Icon Only
-**File**: `public/logo.svg`
-- Just the tree/circuit symbol
-- Use for: Favicons, app headers, small spaces, social media avatars
+### forrestry.ai (Parent Brand)
+```html
+<span class="font-black text-white">forrestry</span><span class="font-light text-green">.ai</span>
+```
+- **forrestry** — bold white
+- **.ai** — light emerald green (`#10B981`)
 
-### Logo Concept
+### funnelstudio (Flagship Product)
+```html
+<span class="font-black text-white">funnel</span><span class="font-light text-[#818cf8]">studio</span>
+```
+- **funnel** — bold white
+- **studio** — light purple/indigo (`#818cf8`)
 
-The logo represents "Natural Intelligence":
-- **Tree structure**: Organic growth, nature, life
-- **Circuit board pattern**: AI, technology, innovation
-- **Microchip symbols**: Data processing, intelligence
-- **Circular form**: Ecosystem, completeness, holistic approach
+### audienceanswered (Authority Engine)
+```html
+<span class="font-black text-white">audience</span><span class="font-light text-[#38bdf8]">answered</span>
+```
+- **audience** — bold white
+- **answered** — light blue (`#38bdf8`)
 
-### Logo Usage Guidelines
+### brandstory (Identity Engine)
+```html
+<span class="font-black text-white">brand</span><span class="font-light text-[#fb923c]">story</span>
+```
+- **brand** — bold white
+- **story** — light orange (`#fb923c`)
 
-**DO:**
-- Use on warm cream, deep charcoal, or subtle gray backgrounds
-- Maintain clear space around logo (minimum 20px)
-- Scale proportionally
-- Use provided SVG files for best quality
-
-**DON'T:**
-- Distort or stretch the logo
-- Change the colors (except approved variations)
-- Use low-resolution versions
-
-### Logo Variations
-**Light Mode**: Green logo (#4ADE80) on warm cream background
-**Dark Mode**: Green logo (#4ADE80) on deep charcoal background
+### Logo Image
+- **File**: `public/logo.png` (also `public/logo.webp`)
+- Used in: Navbar across all pages
+- Height: 32–36px
 
 ---
 
 ## Color System
 
-### Primary Brand Color: Softened Green (Premium SaaS)
+### Primary Brand Color: Emerald Green
 
 ```
 Main Green (Primary):
-  Hex: #4ADE80
-  RGB: 74, 222, 128
-  Use: Primary buttons, links, accents, highlights
-  Note: Softened from original #00FF30 for premium feel
+  Hex: #10B981
+  Token: --color-green
+  Use: Primary accent, CTA buttons, links, highlights, eyebrow labels
 
-Light Green (Hover/Secondary):
-  Hex: #22C55E
-  RGB: 34, 197, 94
-  Use: Hover states, secondary accents, darker contrast
-
-Dark Green (Pressed):
-  Hex: #16A34A
-  RGB: 22, 163, 74
-  Use: Active/pressed states, dark accents
+Bright Green (Gradient):
+  Hex: #34D399
+  Token: --color-green-bright
+  Use: Gradient endpoints, hover states
 ```
 
-### Light Mode (Premium Warm Cream)
+### Product Accent Colors
 
 ```
-Background:
-  Hex: #FAFAF9
-  Use: Main background (warm off-white, premium feel)
+Funnel Studio Purple:
+  Hex: #818cf8
+  Use: funnelstudio wordmark, product page accents, video borders
 
-Surface:
-  Hex: #F5F5F4
-  Use: Elevated surfaces, sidebar backgrounds
+audienceanswered Blue:
+  Hex: #38bdf8
+  Use: audienceanswered wordmark, card accents
 
-Card:
+brandstory Orange:
+  Hex: #fb923c
+  Use: brandstory wordmark, card accents
+```
+
+### Dark Mode Backgrounds (Current Site)
+
+```
+Primary Background:
+  Hex: #09090B
+  Token: --color-bg
+  Use: Body background, primary sections (hero, pricing, cost comparison)
+
+Alternating Section Background:
+  Hex: #111318
+  Token: --color-bg-alt / --color-bg-section-b
+  Use: Every other section to create visual rhythm
+
+Card Background:
+  Hex: #161B22
+  Token: --color-card-bg / --color-bg-elevated
+  Use: Cards, elevated surfaces, video containers
+
+Card Border:
+  Hex: #2A2F38
+  Token: --color-card-border
+  Use: Card borders, dividers
+
+Footer Background:
+  Hex: #050505
+  Token: --color-bg-footer
+  Use: Site footer
+```
+
+### Text Colors
+
+```
+Primary Text:
   Hex: #FFFFFF
-  Use: Cards (pure white for pop against warm bg)
+  Token: --color-text
+  Use: Headings, bold text, primary content
 
-Border:
-  Hex: #E7E5E4
-  Use: Dividers, borders, outlines (warm tone)
+Muted Text:
+  Hex: #A1A1AA
+  Token: --color-muted
+  Use: Body text, descriptions, secondary content
 
-Text Primary:
-  Hex: #1C1917
-  Use: Headings, body text (rich black)
-
-Text Secondary:
-  Hex: #78716C
-  Use: Captions, labels, muted text (warm gray)
+Subtle Text:
+  Opacity: text-white/50 or text-white/60
+  Use: Card descriptions, supporting copy
 ```
 
-### Dark Mode (Deep Charcoal with Navy Undertones)
+### Section Dividers
 
 ```
-Background:
-  Hex: #07070F
-  Use: Main background (deep charcoal, NOT pure black)
-
-Surface:
-  Hex: #0D0D15
-  Use: Elevated surfaces, sidebar backgrounds
-
-Card:
-  Hex: #12121A
-  Use: Cards, hover states
-
-Border:
-  Hex: #1F1F1F
-  Use: Dividers, borders, outlines
-
-Text Primary:
-  Hex: #FFFFFF
-  Use: Headings, body text
-
-Text Secondary:
-  Hex: #9CA3AF
-  Use: Captions, labels, muted text
-```
-
-### Semantic Colors
-
-```
-Success:
-  Hex: #4ADE80 (Same as primary green)
-  Use: Success messages, confirmations
-
-Warning:
-  Hex: #F59E0B
-  RGB: 245, 158, 11
-  Use: Warnings, cautions
-
-Error:
-  Hex: #EF4444
-  RGB: 239, 68, 68
-  Use: Errors, destructive actions
-
-Info:
-  Hex: #3B82F6
-  RGB: 59, 130, 246
-  Use: Information, tips, neutral alerts
-```
-
-### Color Accessibility
-
-All color combinations meet WCAG AAA standards:
-- Green (#4ADE80) on White: ✅ AAA
-- Green (#4ADE80) on Deep Charcoal: ✅ AAA
-- Black text on Green: ✅ AAA
-- Rich black text on Light backgrounds: ✅ AAA
-- White text on Dark backgrounds: ✅ AAA
-
-### Glass / Premium Effects
-
-```
-Glass Card (Dark Mode):
-  Background: rgba(13, 13, 21, 0.6)
-  Backdrop Filter: blur(40px)
-  Border: 1px solid rgba(74, 222, 128, 0.1)
-  Shadow: 0 25px 50px rgba(0, 0, 0, 0.25)
-
-Glass Card (Light Mode):
-  Background: rgba(255, 255, 255, 0.7)
-  Backdrop Filter: blur(40px)
-  Border: 1px solid rgba(74, 222, 128, 0.15)
-  Shadow: 0 25px 50px rgba(0, 0, 0, 0.08)
-
-Texture Overlay (Dark Mode):
-  Background: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0)
-  Size: 24px 24px
-
-Texture Overlay (Light Mode):
-  Background: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.02) 1px, transparent 0)
-  Size: 24px 24px
-
-Green Glow:
-  glow: 0 0 25px rgba(74, 222, 128, 0.2)
-  Use: Focus states, highlights
+Divider Line:
+  Value: 1px solid rgba(255, 255, 255, 0.04)
+  Class: section-divider-top
+  Use: Subtle top border on alternating sections for soft transitions
 ```
 
 ---
@@ -210,299 +160,213 @@ Green Glow:
 
 ### Font Family
 
-**Primary Font**: Inter
-- Modern, clean, professional
-- Excellent readability at all sizes
-- Used by: Notion, Linear, Stripe, GitHub
+**Primary Font**: Inter  
+**Fallback**: system-ui, -apple-system, sans-serif  
+**Source**: Google Fonts
 
-**Monospace Font**: JetBrains Mono
-- Used for: Code snippets, technical data
-
-**Where to get it**:
-- Google Fonts: https://fonts.google.com/specimen/Inter
-- Already included in project
-
-**Fallback**: system-ui, -apple-system, sans-serif
-
-### Font Scale
+### Current Font Scale (Homepage)
 
 ```
-Display (Hero):
-  Size: 48px / 3rem
-  Weight: 700 (Bold)
-  Line Height: 1.1
-  Letter Spacing: -0.025em (tight)
-  Use: Hero sections, major headings
+Hero Headline:
+  Size: clamp(2.5rem, 5.5vw, 4.25rem)
+  Weight: 800 (extrabold)
+  Line Height: 1.08
+  Tracking: tight
 
-H1:
-  Size: 36px / 2.25rem
-  Weight: 700 (Bold)
-  Line Height: 1.2
-  Use: Page titles
+Section Headings:
+  Size: clamp(2rem, 4.5vw, 3.25rem)
+  Weight: 800 (extrabold)
+  Tracking: tight
 
-H2:
-  Size: 30px / 1.875rem
-  Weight: 600 (Semibold)
-  Line Height: 1.3
-  Use: Section headings
+Step/Card Titles:
+  Size: text-2xl sm:text-3xl (1.5rem / 1.875rem)
+  Weight: 800 (extrabold)
 
-H3:
-  Size: 24px / 1.5rem
-  Weight: 600 (Semibold)
-  Line Height: 1.4
-  Use: Subsection headings
+Card Titles (Small):
+  Size: text-lg (1.125rem)
+  Weight: 700 (bold)
 
-H4:
-  Size: 20px / 1.25rem
-  Weight: 500 (Medium)
-  Line Height: 1.4
-  Use: Card titles, small headings
+Body Text (Sections):
+  Size: text-lg sm:text-xl (1.125rem / 1.25rem)
+  Weight: 400 (regular)
+  Line Height: relaxed
 
-Body Large:
-  Size: 18px / 1.125rem
-  Weight: 400 (Regular)
-  Line Height: 1.6
-  Use: Intro paragraphs, important text
+Card Body Text:
+  Size: text-base (1rem)
+  Weight: 400 (regular)
+  Line Height: relaxed
 
-Body:
-  Size: 16px / 1rem
-  Weight: 400 (Regular)
-  Line Height: 1.5
-  Use: Standard body text
-
-Body Small:
-  Size: 14px / 0.875rem
-  Weight: 400 (Regular)
-  Line Height: 1.5
-  Use: Secondary text, labels
-
-Caption:
-  Size: 12px / 0.75rem
-  Weight: 400 (Regular)
-  Line Height: 1.4
-  Use: Captions, footnotes, timestamps
+Eyebrow Labels:
+  Size: 11px
+  Weight: 600 (semibold)
+  Letter Spacing: 0.15em
+  Transform: uppercase
+  Color: emerald green
 ```
-
-### Font Weights
-- **Regular (400)**: Body text
-- **Medium (500)**: Emphasized text, small headings
-- **Semibold (600)**: Subheadings, important labels
-- **Bold (700)**: Main headings, buttons
 
 ---
 
 ## Spacing System
 
-Based on 4px base unit:
+### Section Padding (Vertical)
 
 ```
-xs:  4px  / 0.25rem
-sm:  8px  / 0.5rem
-md:  16px / 1rem
-lg:  24px / 1.5rem
-xl:  32px / 2rem
-2xl: 48px / 3rem
-3xl: 64px / 4rem
-4xl: 96px / 6rem
+Desktop: py-36 (144px)
+Mobile: py-24 (96px)
+Pattern: py-24 sm:py-36
+```
+
+### Card Padding
+
+```
+Standard Cards: p-8 (32px)
+Pricing Cards: p-8 md:p-10 (32px / 40px)
+CTA Cards: p-12 sm:p-20 (48px / 80px)
+```
+
+### Section Max Width
+
+```
+Content: max-w-[1200px]
+Narrow (pricing, text): max-w-[480px] to max-w-[960px]
 ```
 
 ---
 
 ## Component Patterns
 
-### Buttons
+### CTA Buttons (Primary)
 
-**Primary Button**:
+**Homepage/Blog CTA (Green Gradient Card):**
 ```
-Background: #4ADE80 (Softened Green)
-Text: #000000 (Black)
-Padding: 12px 24px
-Border Radius: 12px
-Font Weight: 600 (Semibold)
-Hover: #22C55E
-Active: #16A34A
-Transition: all 200ms ease
+Container: rounded-2xl bg-gradient-to-br from-[#059669] via-[#047857] to-[#065F46]
+Button: rounded-full bg-white text-[#047857] font-bold
+Arrow: inline SVG, 16x16
 ```
 
-**Secondary Button**:
+**Product Page CTA (Purple):**
 ```
-Background: Transparent
-Border: 2px solid #E7E5E4 (Light) / #1F1F1F (Dark)
-Text: #1C1917 (Light) / #FFFFFF (Dark)
-Padding: 12px 24px
-Border Radius: 12px
-Font Weight: 500 (Medium)
-Hover: Background #F5F5F4 (Light) / #0D0D15 (Dark)
+Button: rounded-xl bg-[#818cf8] text-white font-bold
+Shadow: 0_0_40px_rgba(129,140,248,0.2)
 ```
 
-**Ghost Button**:
+### Video Containers
+
+**Homepage (Emerald accent):**
 ```
-Background: Transparent
-Text: #78716C (Light) / #9CA3AF (Dark)
-Padding: 12px 24px
-Border Radius: 12px
-Font Weight: 500 (Medium)
-Hover: Text #1C1917 (Light) / #FFFFFF (Dark)
+Container: rounded-xl border border-[rgba(16,185,129,0.2)] border-t-2 border-t-green
+Shadow: 0_16px_48px_rgba(0,0,0,0.4)
+Background: bg-card-bg
 ```
 
-**Danger Button**:
+**Product Page (Purple accent):**
 ```
-Background: rgba(239, 68, 68, 0.1)
-Border: 1px solid rgba(239, 68, 68, 0.2)
-Text: #EF4444
-Hover: Background rgba(239, 68, 68, 0.2)
+Container: rounded-xl border border-[rgba(129,140,248,0.2)] border-t-2 border-t-[#818cf8]
+Shadow: 0_24px_64px_rgba(0,0,0,0.4)
 ```
 
 ### Cards
 
-**Default Card**:
+**Standard Card:**
 ```
-Background: #FFFFFF (Light) / #0D0D15 (Dark)
-Border: 1px solid #E7E5E4 (Light) / #1F1F1F (Dark)
-Border Radius: 16px
-Padding: 24px
-Shadow: md
-```
-
-**Glass Card** (Premium):
-```
-Background: rgba(255,255,255,0.7) (Light) / rgba(13,13,21,0.6) (Dark)
-Backdrop Filter: blur(40px)
-Border: 1px solid rgba(74, 222, 128, 0.15) (Light) / rgba(74, 222, 128, 0.1) (Dark)
-Border Radius: 16px
-Shadow: xl
+Background: bg-card-bg (#161B22)
+Border: border-card-border (#2A2F38)
+Radius: rounded-xl
+Padding: p-8
+Hover: hover:border-white/[0.12]
 ```
 
-### Inputs
-
-**Text Input**:
+**Product-Branded Card (e.g., Funnel Studio in Ecosystem):**
 ```
-Background: #F5F5F4 (Light) / #12121A (Dark)
-Border: 1px solid #E7E5E4 (Light) / #1F1F1F (Dark)
-Border Radius: 12px
-Padding: 12px 16px
-Font Size: 16px
-Focus: Border #4ADE80, Ring 2px rgba(74, 222, 128, 0.2)
+Background: bg-card-bg
+Border: border-[#818cf8]/30 (uses product accent color)
+Shadow: 0_0_40px_rgba(accent,0.06)
+```
+
+---
+
+## Section Contrast Pattern
+
+The site uses an alternating background pattern to create clear visual separation between sections:
+
+```
+Section 1 (Hero):        #09090B (primary dark)
+Section 2 (Pain):        #111318 (lighter) + section-divider-top
+Section 3 (Ecosystem):   #09090B with green tint overlay
+Section 4 (Workflow):    #111318 (lighter) + section-divider-top
+Section 5 (Journey):     #09090B (primary dark) + section-divider-top
+Section 6 (Founder):     #111318 (lighter) + section-divider-top
+Section 7 (Pricing):     #09090B (primary dark) + section-divider-top
+Section 8 (Final CTA):   #111318 (lighter) + section-divider-top
 ```
 
 ---
 
 ## Voice & Tone
 
-- Clear, direct communication
-- No jargon unless necessary
+### Rules (Enforced)
+- No em dashes in user-facing copy. Use commas, periods, colons, semicolons, or parentheses
+- No "it's not X, it's Y" contrast framing. State the point directly
+- No value bloat (don't compare $97/mo to $25,000 in services)
+- No exclamation points in body copy
+- Clear, direct, short sentences
+- Active voice
+- "You" and "your" focused
+- Confident but not arrogant
 
-**Confident but Humble**
-- We know our stuff, but we're always learning
-- We celebrate user success, not our own cleverness
-- We admit when something is complex
-
-**DO:**
-- Use active voice
-- Keep sentences short and clear
-- Use "you" and "your" (user-focused)
-- Explain the "why" behind actions
-- Use positive language
-
-**DON'T:**
-- Use corporate jargon
-- Write long, complex sentences
-- Use passive voice
-- Assume technical knowledge
-- Use negative framing
-- Use em dashes (—) in user-facing copy. Use commas, periods, colons, semicolons, or parentheses instead
-- Use "it's not X, it's Y" contrast patterns (e.g., "You don't have a funnel problem. You have a friction problem."). State the point directly instead
-
-### Example Copy
-
-**Good**: "Create your first funnel in 5 minutes"
-**Bad**: "Funnel creation functionality is now available"
-
-**Good**: "We couldn't find that asset. Try searching again?"
-**Bad**: "Error 404: Resource not found in database"
-
-**Good**: "Your funnel is ready! Share it with your team."
-**Bad**: "Funnel generation process completed successfully"
+### Pricing Language
+- Always show as **$97/mo** (not $97, not "one-time")
+- "Cancel anytime" (not "no contracts")
+- Stripe checkout link: `https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02`
 
 ---
 
-## Usage Examples
-
-### Login Page
-- Logo: Full logo with "Funnel Studio" text
-- Background: Deep charcoal (#07070F) in dark mode, warm cream (#FAFAF9) in light mode
-- Primary button: Softened green (#4ADE80) with black text
-- Glass card effect for login form
-
-### Dashboard
-- Logo: Icon only in header
-- Cards: Glass card style with subtle green-tinted borders
-- Accent color: Softened green for CTAs and highlights
-- Typography: Inter font throughout
-- Texture overlay for depth
-
-### Buttons
-- Primary actions: Softened green background, black text
-- Secondary actions: Outlined with warm border
-- Destructive actions: Red (#EF4444)
-
----
-
-## File Structure
+## File Structure (Current)
 
 ```
 public/
-├── logo.svg                 # Icon only
-├── logo-with-text.svg       # Icon + Funnel Studio text
-└── favicon.ico              # (to be created from logo.svg)
+├── logo.png                 # Primary logo (used in navbar)
+├── logo.webp                # WebP version
+├── favicon.webp             # Favicon
+├── founder.webp             # Founder photo
+├── Brain_Dump.mp4           # Product demo videos
+├── Strategic_Blueprint.mp4
+├── Funnel_Stack.mp4
+├── Webinar_Builder.mp4
+├── 60_Sec_Webinar.mp4
+├── Social_Ads.mp4
+├── Email_Writer.mp4
+└── [blog hero images]
 
-config/
-└── theme.ts                 # Theme configuration (source of truth)
-
-index.html                   # CSS custom properties (light/dark mode)
-BRAND_KIT.md                 # This file
-DESIGN_SYSTEM.md             # Component documentation
+src/styles/globals.css       # All CSS tokens and theme variables
+src/components/homepage/constants.ts  # Shared constants (Stripe URL, etc.)
 ```
-
----
-
-## Implementation
-
-All brand colors and styles are centralized in:
-- **`config/theme.ts`** - JavaScript/TypeScript theme object (source of truth)
-- **`index.html`** - CSS custom properties (light/dark mode switching)
-- **Tailwind Config** - Tailwind theme extensions
-
-To update brand colors:
-1. Update `config/theme.ts`
-2. Update CSS variables in `index.html`
-3. Components automatically inherit new colors
 
 ---
 
 ## Quick Reference
 
 ```
-Primary Color:        #4ADE80 (Softened Green)
-Primary Hover:        #22C55E
-Primary Active:       #16A34A
+Primary Accent:       #10B981 (Emerald Green)
+Bright Accent:        #34D399 (Gradient Green)
+Product Purple:       #818cf8 (Funnel Studio)
+Product Blue:         #38bdf8 (audienceanswered)
+Product Orange:       #fb923c (brandstory)
 
-Dark Mode BG:         #07070F (Deep Charcoal)
-Dark Mode Surface:    #0D0D15
-Dark Mode Card:       #12121A
+Primary BG:           #09090B
+Alt Section BG:       #111318
+Card BG:              #161B22
+Card Border:          #2A2F38
 
-Light Mode BG:        #FAFAF9 (Warm Cream)
-Light Mode Surface:   #F5F5F4
-Light Mode Card:      #FFFFFF
+Font:                 Inter
+Hero Size:            clamp(2.5rem, 5.5vw, 4.25rem)
+Section Heading:      clamp(2rem, 4.5vw, 3.25rem)
+Body Text:            text-lg sm:text-xl
+Section Padding:      py-24 sm:py-36
 
-Primary Font:         Inter
-Monospace Font:       JetBrains Mono
-
-Border Radius:        12-16px for most elements
-Spacing:              16px or 24px for padding
-Button Text on Green: Black (#000000)
-Glass Effect:         backdrop-blur-2xl + green-tinted border
-Green Glow:           0 0 25px rgba(74, 222, 128, 0.2)
+Pricing:              $97/mo
+Stripe Link:          https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02
+App URL:              https://app.funnelstudio.forrestry.ai
 ```
 
 ---
@@ -512,18 +376,9 @@ Green Glow:           0 0 25px rgba(74, 222, 128, 0.2)
 | Date | Change | Reason |
 |------|--------|--------|
 | Feb 4, 2026 | Initial brand kit | Project creation |
-| Feb 27, 2026 | Design system refresh | Align with Forrestry.ai premium standards |
-
-### Design System Refresh (Feb 27, 2026)
-- Primary green: `#10B981` → `#4ADE80` (softened, premium SaaS)
-- Dark mode BG: `#000000` (pure black) → `#07070F` (deep charcoal)
-- Light mode BG: `#FFFFFF` → `#FAFAF9` (warm cream)
-- Added glass card and texture overlay effects
-- Added JetBrains Mono as monospace font
-- Button text on green: white → black (better contrast)
-- Overall aesthetic: "hacker terminal" → "elite SaaS"
+| Feb 27, 2026 | Design system refresh | Align with premium SaaS standards |
+| May 16, 2026 | Full rewrite | Reflect current site: new colors, wordmarks, spacing, contrast system, pricing |
 
 ---
 
-*Brand Kit maintained by Funnel Studio team*
-*For questions or updates, contact brand@forrestry.ai*
+*Brand Kit maintained by Andrew Gutierrez, Founder*
