@@ -24,6 +24,28 @@ try {
     const r = await fetch(SITE + from, { headers: H, redirect: 'manual' });
     ok([301, 308].includes(r.status) && (r.headers.get('location') ?? '').replace(SITE, '').replace(/\/$/, '') === to.replace(/\/$/, ''), `${from} redirects to ${to} (${r.status} ${r.headers.get('location')})`);
   }
+  // Owner feedback 2026-12-08.
+  const brit = /\b(colour|enrol\b|enrolment|centre|honour|labelled|organis|recognis|favour|behaviour|licence|cancelled|programme|analyse|catalogue|whilst)/i;
+  let britHits = [];
+  for (const path of Object.keys(pages)) { const t = (await (await fetch(SITE + path, { headers: H })).text()).replace(/<[^>]+>/g, ' '); const m = t.match(brit); if (m) britHits.push(`${path}: ${m[0]}`); }
+  ok(britHits.length === 0, `U.S. English on every page (${britHits.join(', ') || 'no British spellings'})`);
+  const pg = await b.newContext({ viewport: { width: 1440, height: 900 }, extraHTTPHeaders: { ...H, 'x-vercel-set-bypass-cookie': 'samesitenone' } });
+  const d = await pg.newPage();
+  await d.goto(SITE + '/');
+  const cards = await d.locator('a.card').allInnerTexts();
+  ok(cards.length === 4 && cards.every((c) => !/by\s*forrestry\.ai/.test(c)), 'home product cards: wordmarks without "by forrestry.ai"');
+  ok((await d.locator('main p .wm').count()) === 0, 'no wordmarks inside paragraph text');
+  const natural = await d.locator('a.card .wm-p').first().evaluate((e) => getComputedStyle(e).color);
+  ok(natural === 'rgb(15, 23, 42)', `Explore links keep the wordmark's own colors (${natural})`);
+  for (const [path, want] of [['/funnelstudio', 'rgb(79, 70, 229)'], ['/audienceanswered', 'rgb(56, 189, 248)'], ['/brandstory', 'rgb(251, 146, 60)'], ['/sales-platform', 'rgb(16, 185, 129)']]) {
+    await d.goto(SITE + path);
+    const bg = await d.locator('main .btn-primary').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+    const by = await d.locator('main section').first().innerText();
+    ok(bg === want && !/by\s*forrestry\.ai/.test(by), `${path}: accent buttons (${bg}) and a mark without the byline`);
+  }
+  await d.goto(SITE + '/how-it-works');
+  ok((await d.locator('main section').first().locator('svg').count()) > 0 && /forrestry\.ai/.test(await d.locator('main section').first().innerText()), 'How it works: the forrestry.ai mark at the top');
+  ok(!(await d.locator('header nav a[href="/learning-center"]').count()), 'Learning Center is out of the menu until new articles exist');
   const ctx = await b.newContext({ viewport: { width: 390, height: 860 }, extraHTTPHeaders: { ...H, 'x-vercel-set-bypass-cookie': 'samesitenone' } });
   const p = await ctx.newPage();
   await p.goto(SITE + '/');
