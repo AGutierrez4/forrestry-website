@@ -8,7 +8,7 @@ import B from '../components/v2/B.astro'
 import Mark from '../components/v2/Mark.astro'
 import { GET_STARTED, PRICES, TALK } from '../lib/brand'
 const plans = [
-  { name: 'Pro', price: `$${PRICES.pro}`, per: '/mo', who: 'For a coach, consultant or founder with one or a few businesses.', items: ['Up to 5 brands', 'All four Forrestry products', 'Your own sending domain, website domain and Stripe account'], cta: ['Get started', GET_STARTED], top: false },
+  { name: 'Pro', price: `$${PRICES.pro}`, per: '/mo', who: 'For a coach, consultant, or founder with one or a few businesses.', items: ['Up to 5 brands', 'All four Forrestry products', 'Your own sending domain, website domain, and Stripe account'], cta: ['Get started', GET_STARTED], top: false },
   { name: 'Pro+', price: `$${PRICES.plus}`, per: '/mo', who: 'For operators and small agencies running more businesses.', items: ['Up to 10 brands', 'Everything in Pro'], cta: ['Get started', GET_STARTED], top: true },
   { name: 'Agency', price: 'Custom', per: '', who: 'For agencies running many client brands.', items: ['More than 10 brands', 'Everything in Pro+', 'Pricing to fit your client count'], cta: ['Talk to us', TALK], top: false },
 ]
@@ -18,22 +18,22 @@ const included = [
   { id: 'audienceanswered', label: '', items: ['Brand & Voice', 'Question bank', 'Expert interview', 'Trust check', 'Posts, video scripts, email', 'Planning calendar', 'Publish to your site'] },
   { id: 'brandstory', label: '', items: ['Guided interview', '6 design directions', 'Site Partner edits', 'Media library', 'Forms to your contacts', 'Blog and your own domain', 'Download your code'] },
 ] as const
-const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Forrestry', description: 'The one-to-many sales platform: OTM Sales Platform, FunnelStudio, AudienceAnswered and BrandStory in one subscription.', offers: [{ '@type': 'Offer', name: 'Pro', price: PRICES.pro, priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro+', price: PRICES.plus, priceCurrency: 'USD' }] }
+const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Forrestry', description: 'The one-to-many sales platform: OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory in one subscription.', offers: [{ '@type': 'Offer', name: 'Pro', price: PRICES.pro, priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro+', price: PRICES.plus, priceCurrency: 'USD' }] }
 ---
-<Site title="Forrestry pricing | Every product included, from $197/mo" description="One subscription includes the OTM Sales Platform, FunnelStudio, AudienceAnswered and BrandStory. Plans differ only by how many brands you run. 14-day money-back guarantee." schema={[offers]}>
+<Site title="Forrestry pricing | Every product included, from $197/mo" description="One subscription includes the OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory. Plans differ only by how many brands you run. 14-day money-back guarantee." schema={[offers]}>
   <section class="relative overflow-hidden">
     <div class="absolute inset-0 -z-10" style="background:radial-gradient(60% 60% at 50% 0%, #ECFDF5 0%, rgba(255,255,255,0) 70%)"></div>
     <div class="wrap pt-20 pb-12 text-center">
       <p class="eyebrow mb-5">Pricing</p>
       <h1 class="h1 mx-auto max-w-3xl">One subscription. Every product.</h1>
-      <p class="lead mx-auto mt-6 max-w-2xl">No add-ons, no per-product pricing and no fee on your sales. Plans differ only by how many businesses you run.</p>
+      <p class="lead mx-auto mt-6 max-w-2xl">No add-ons, no per-product pricing, and no fee on your sales. Plans differ only by how many businesses you run.</p>
     </div>
   </section>
   <section class="pb-20">
     <div class="wrap grid gap-6 md:grid-cols-3">
       {plans.map((p) => (
         <div class={`card flex flex-col ${p.top ? 'border-2 border-ink' : ''}`}>
-          <div class="flex items-center justify-between"><p class="text-lg font-bold">{p.name}</p>{p.top && <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-emerald-deep">Most room to grow</span>}</div>
+          <div class="flex items-center justify-between"><p class="text-lg font-bold">{p.name}</p>{p.top && <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-accent">Most room to grow</span>}</div>
           <p class="mt-4 text-5xl font-extrabold tracking-tight">{p.price}<span class="text-lg font-medium text-soft">{p.per}</span></p>
           <p class="mt-3 text-body">{p.who}</p>
           <ul class="mt-6 space-y-3 text-body flex-1">{p.items.map((i) => <li class="check"><span>{i}</span></li>)}</ul>
@@ -47,7 +47,7 @@ const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Fo
     <div class="wrap grid gap-10 md:grid-cols-2 items-center">
       <div>
         <h2 class="h2">What’s a brand?</h2>
-        <p class="lead mt-5">A brand is one business: its own Brand Kit, sending domain, contacts, funnels, articles and website. Run a coaching business and a software product? That’s two brands.</p>
+        <p class="lead mt-5">A brand is one business: its own Brand Kit, sending domain, contacts, funnels, articles, and website. Run a coaching business and a software product? That’s two brands.</p>
       </div>
       <div class="card"><p class="h3">Going past your plan?</p><p class="mt-2 text-body">You’ll be asked to move up a plan before adding another brand. Nothing you’ve made is ever removed.</p></div>
     </div>
@@ -70,9 +70,9 @@ const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Fo
       <div>
         <p class="eyebrow mb-4">What this usually takes</p>
         <h2 class="h2">One subscription in place of six tools.</h2>
-        <p class="lead mt-5">Most people who sell by webinar or launch pay for a page builder, an email tool, a CRM, a checkout or course platform, a website builder and an AI writer. Then they write everything themselves and connect it all by hand. In Forrestry, everything shares the same offer and the same voice.</p>
+        <p class="lead mt-5">Most people who sell by webinar or launch pay for a page builder, an email tool, a CRM, a checkout or course platform, a website builder, and an AI writer. Then they write everything themselves and connect it all by hand. In Forrestry, everything shares the same offer and the same voice.</p>
       </div>
-      <Slot id="R1 · graphic" what="Six labelled tool boxes with tangled lines, next to one Forrestry box. No competitor names or prices." ratio="4/3" />
+      <Slot id="R1 · graphic" what="Six labeled tool boxes with tangled lines, next to one Forrestry box. No competitor names or prices." ratio="4/3" />
     </div>
   </section>
   <section class="sec">

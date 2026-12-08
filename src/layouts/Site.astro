@@ -2,8 +2,8 @@
 import '../styles/globals.css'
 import Nav from '../components/v2/Nav.astro'
 import Footer from '../components/v2/Footer.astro'
-interface Props { title: string; description: string; ogImage?: string; schema?: object[] }
-const { title, description, ogImage = '/logo.png', schema = [] } = Astro.props
+interface Props { title: string; description: string; ogImage?: string; schema?: object[]; accent?: 'forrestry' | 'funnelstudio' | 'audienceanswered' | 'brandstory' }
+const { title, description, ogImage = '/logo.png', schema = [], accent = 'forrestry' } = Astro.props
 const site = 'https://www.forrestry.ai'
 const canonical = new URL(Astro.url.pathname, site).href
 const og = ogImage.startsWith('http') ? ogImage : new URL(ogImage, site).href
@@ -35,7 +35,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
     <Nav />
-    <main id="main"><slot /></main>
+    <main id="main" data-accent={accent}><slot /></main>
     <Footer />
   </body>
 </html>

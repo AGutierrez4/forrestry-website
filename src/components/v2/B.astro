@@ -1,10 +1,15 @@
 ---
-/** Text with every brand and product name drawn as its wordmark, and **bold** kept. */
+/**
+ * Text with **bold** kept. Brand and product names stay plain text in sentences (owner 2026-12-08);
+ * pass `marks` where a name stands alone as a label (menu, footer, links, page tops) to draw it as its
+ * wordmark. `natural` keeps the wordmark's own colors inside a colored link.
+ */
 import { APPS, splitBrand } from '../../lib/brand'
-interface Props { t: string }
-const parts = splitBrand(Astro.props.t)
+interface Props { t: string; marks?: boolean; natural?: boolean }
+const { t, marks = false, natural = false } = Astro.props
+const parts = marks ? splitBrand(t) : [{ text: t }]
 const bold = (s: string) => s.split(/(\*\*[^*]+\*\*)/g).map((x) => (x.startsWith('**') ? { b: x.slice(2, -2) } : { s: x }))
 ---
 {parts.map((p) => 'app' in p
-  ? <span class="wm" aria-label={APPS[p.app].name}><span class="wm-p">{APPS[p.app].prefix}</span><span style={`font-weight:${APPS[p.app].suffixWeight};color:${APPS[p.app].accent}`}>{APPS[p.app].suffix}</span></span>
+  ? <span class="wm" aria-label={APPS[p.app].name}><span class="wm-p" style={natural ? 'color:var(--wm-core)' : undefined}>{APPS[p.app].prefix}</span><span style={`font-weight:${APPS[p.app].suffixWeight};color:${APPS[p.app].accent}`}>{APPS[p.app].suffix}</span></span>
   : bold(p.text).map((x) => ('b' in x ? <strong>{x.b}</strong> : x.s)))}

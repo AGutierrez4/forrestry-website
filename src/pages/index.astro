@@ -12,36 +12,36 @@ import { APPS, GET_STARTED, PRICES, TALK } from '../lib/brand'
 
 const loop = [
   { n: 'Be found', app: 'audienceanswered', body: 'AudienceAnswered turns the questions your buyers ask into articles and posts in your voice.' },
-  { n: 'Earn trust', app: 'brandstory', body: 'BrandStory builds the website those answers live on, with your customer’s story at the centre.' },
-  { n: 'Fill the room', app: 'funnelstudio', body: 'FunnelStudio writes, designs and publishes your funnel. Every sign-up lands in your Forrestry OTM Sales Platform.' },
-  { n: 'Make the offer', app: 'forrestry', body: 'Your webinar, challenge or launch runs on a timeline Forrestry sets up: reminders, replay and offer deadline included.' },
+  { n: 'Earn trust', app: 'brandstory', body: 'BrandStory builds the website those answers live on, with your customer’s story at the center.' },
+  { n: 'Fill the room', app: 'funnelstudio', body: 'FunnelStudio writes, designs, and publishes your funnel. Every sign-up lands in your Forrestry OTM Sales Platform.' },
+  { n: 'Make the offer', app: 'forrestry', body: 'Your webinar, challenge, or launch runs on a timeline Forrestry sets up: reminders, replay, and offer deadline included.' },
   { n: 'Get paid and follow up', app: 'forrestry', body: 'Checkout through your own Stripe account, payment plans included. Automations follow up with everyone who hasn’t bought yet.' },
 ] as const
 
 const products = [
-  { id: 'forrestry', title: 'Forrestry OTM Sales Platform', body: 'Contacts, pipeline, forms, email, payments and your Brand Kit in one place. Start a launch from a ready-made Funnel Kit and watch people move from Lead to Customer on their own.', href: '/sales-platform', shot: 'CRM pipeline with contacts moving from Registered to Customer' },
-  { id: 'funnelstudio', title: 'FunnelStudio', body: 'One conversation about your offer becomes a full funnel: designed pages, a webinar script with slides, an email sequence and ads. Publish the pages in one click.', href: '/funnelstudio', shot: 'A FunnelStudio registration page in a design direction' },
+  { id: 'forrestry', title: 'Forrestry OTM Sales Platform', body: 'Contacts, pipeline, forms, email, payments, and your Brand Kit in one place. Start a launch from a ready-made Funnel Kit and watch people move from Lead to Customer on their own.', href: '/sales-platform', shot: 'CRM pipeline with contacts moving from Registered to Customer' },
+  { id: 'funnelstudio', title: 'FunnelStudio', body: 'One conversation about your offer becomes a full funnel: designed pages, a webinar script with slides, an email sequence, and ads. Publish the pages in one click.', href: '/funnelstudio', shot: 'A FunnelStudio registration page in a design direction' },
   { id: 'audienceanswered', title: 'AudienceAnswered', body: 'Answer the questions buyers ask before they buy: cost, problems, comparisons. Articles and posts written from your real knowledge, published to your site.', href: '/audienceanswered', shot: 'An AudienceAnswered article with its trust check' },
   { id: 'brandstory', title: 'BrandStory', body: 'A complete website built around your customer’s story, on your own domain, with forms that feed your contacts and a blog fed by AudienceAnswered.', href: '/brandstory', shot: 'A BrandStory site on a phone and a laptop' },
 ] as const
 
 const who = [
-  { title: 'Coaches', body: 'Fill a webinar or a 5-day challenge and enrol your program without a tech team.', href: '/for/coaches', link: 'For coaches' },
+  { title: 'Coaches', body: 'Fill a webinar or a 5-day challenge and enroll your program without a tech team.', href: '/for/coaches', link: 'For coaches' },
   { title: 'Consultants', body: 'Turn what you know into a workshop that books strategy sessions, and send the right article before every call.', href: '/for/consultants', link: 'For consultants' },
-  { title: 'Vibe coders', body: 'You built the app with AI. Launch it with a product-launch funnel, a site, onboarding emails and subscription billing.', href: '/for/vibe-coders', link: 'For vibe coders' },
-  { title: 'Agencies', body: 'Run every client’s launches from one account, each with its own brand, domain and contacts.', href: '/for/agencies', link: 'For agencies' },
+  { title: 'Vibe coders', body: 'You built the app with AI. Launch it with a product-launch funnel, a site, onboarding emails, and subscription billing.', href: '/for/vibe-coders', link: 'For vibe coders' },
+  { title: 'Agencies', body: 'Run every client’s launches from one account, each with its own brand, domain, and contacts.', href: '/for/agencies', link: 'For agencies' },
 ]
 const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Forrestry', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: [{ '@type': 'Offer', name: 'Pro', price: PRICES.pro, priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro+', price: PRICES.plus, priceCurrency: 'USD' }] }
 ---
-<Site title="Forrestry | The one-to-many sales platform for coaches, consultants and vibe coders" description="Shape your offer, build the funnel, run the webinar or launch, take payment and follow up, all in one place and one voice. Every product included, from $197/mo." schema={[software]}>
-  <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants and vibe coders everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Your own domain and Stripe · No Forrestry fee on your sales">
+<Site title="Forrestry | The one-to-many sales platform for coaches, consultants, and vibe coders" description="Shape your offer, build the funnel, run the webinar or launch, take payment, and follow up, all in one place and one voice. Every product included, from $197/mo." schema={[software]}>
+  <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants, and vibe coders everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout, and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Your own domain and Stripe · No Forrestry fee on your sales">
     <div class="mt-14"><Slot id="A2 · hero loop, 12 s" what="Four real screens cross-fading in a browser frame: OTM Sales Platform home with the launch plan, a FunnelStudio page, an AudienceAnswered article, a BrandStory site." /></div>
   </Hero>
 
   <section class="border-y border-line bg-mist">
     <div class="wrap py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px]">
       <span class="text-soft">Built for people who sell by teaching:</span>
-      {who.map((w) => <a href={w.href} class="font-semibold hover:text-emerald-deep">{w.title}</a>)}
+      {who.map((w) => <a href={w.href} class="font-semibold hover:text-accent">{w.title}</a>)}
     </div>
   </section>
 
@@ -49,9 +49,9 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     <div class="wrap">
       <Head eyebrow="The problem" title="Selling one call at a time doesn’t scale." lead="You know your offer works when you explain it. The trouble is everything around the explaining." />
       <Cards items={[
-        { title: 'Six tools that don’t talk', body: 'A page builder, an email tool, a webinar app, a checkout, a CRM and an AI chat. Each one wants your offer explained again, and none of them shares what it knows.' },
+        { title: 'Six tools that don’t talk', body: 'A page builder, an email tool, a webinar app, a checkout, a CRM, and an AI chat. Each one wants your offer explained again, and none of them shares what it knows.' },
         { title: 'Copy that doesn’t sound like you', body: 'Generic AI writes generic pages. Your best buyers can tell.' },
-        { title: 'Launches that stall in setup', body: 'The webinar is ready, but the pages, reminders, replay emails and checkout take weeks to wire together.' },
+        { title: 'Launches that stall in setup', body: 'The webinar is ready, but the pages, reminders, replay emails, and checkout take weeks to wire together.' },
       ]} />
     </div>
   </section>
@@ -74,17 +74,17 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 
   <section class="sec">
     <div class="wrap">
-      <Head eyebrow="The products" title="One platform. Three products built in." lead="Your Forrestry OTM Sales Platform is home base. FunnelStudio, AudienceAnswered and BrandStory each do one job well and share everything through it." />
+      <Head eyebrow="The products" title="One platform. Three products built in." lead="Your Forrestry OTM Sales Platform is home base. FunnelStudio, AudienceAnswered, and BrandStory each do one job well and share everything through it." />
       <div class="grid gap-6 md:grid-cols-2">
         {products.map((p) => (
           <a href={p.href} class="card group block hover:border-ink transition-colors">
             <div class="flex items-center justify-between gap-4">
-              <Mark id={p.id} size={40} />
+              <Mark id={p.id} size={40} byline={false} />
               <span class="rounded-full px-3 py-1 text-sm font-semibold" style={`background:${APPS[p.id].accent}1A;color:#0F172A`}>{APPS[p.id].role}</span>
             </div>
             <p class="mt-5 text-body"><B t={p.body} /></p>
             <div class="mt-6"><Slot id="A6" what={p.shot} ratio="16/9" /></div>
-            <span class="mt-5 inline-block font-semibold text-emerald-deep group-hover:underline break-words">Explore <B t={p.title} /> →</span>
+            <span class="mt-5 inline-block font-semibold text-accent group-hover:underline break-words">Explore <B marks natural t={p.title} /> →</span>
           </a>
         ))}
       </div>
@@ -97,15 +97,15 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <div>
         <p class="eyebrow mb-4">One Brand Kit, one voice</p>
         <h2 class="h2">Tell Forrestry once.</h2>
-        <p class="lead mt-5"><B t="Your logo, colours, fonts, voice, business details and real testimonials live in one Brand Kit, and every product reads it. Change your colours once and your next funnel, email and website use them. Your offer, shaped once in a FunnelStudio Brain Dump, carries into your articles and your site." /></p>
+        <p class="lead mt-5"><B t="Your logo, colors, fonts, voice, business details, and real testimonials live in one Brand Kit, and every product reads it. Change your colors once and your next funnel, email, and website use them. Your offer, shaped once in a FunnelStudio Brain Dump, carries into your articles and your site." /></p>
       </div>
-      <Slot id="A4 · loop, 10 s" what="A colour changed in the Brand Kit appears on a funnel page, an email and the website." />
+      <Slot id="A4 · loop, 10 s" what="A color changed in the Brand Kit appears on a funnel page, an email, and the website." />
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <Honest title="Forrestry never invents your proof." body="No made-up testimonials, customer counts or statistics, in any product. When a page needs proof you don’t have yet, Forrestry leaves a clearly marked spot for it. Statistics come with a source you can check. Your buyers are trusting you, and Forrestry won’t put words in your mouth that you can’t back up." />
+      <Honest title="Forrestry never invents your proof." body="No made-up testimonials, customer counts, or statistics, in any product. When a page needs proof you don’t have yet, Forrestry leaves a clearly marked spot for it. Statistics come with a source you can check. Your buyers are trusting you, and Forrestry won’t put words in your mouth that you can’t back up." />
     </div>
   </section>
 
@@ -122,9 +122,9 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <div>
         <p class="eyebrow mb-4">From the founder</p>
         <h2 class="h2">Built by someone who hit the same wall.</h2>
-        <blockquote class="lead mt-5">“I co-owned a trucking company before I ever built a funnel. When I tried to launch my own offer, the strategy made sense, but the execution buried me: copy, pages, emails, ads and tech, all at once. Years later, AI still gave me generic words and 80 hours of work. So I built the system I wished I’d had.”</blockquote>
+        <blockquote class="lead mt-5">“I co-owned a trucking company before I ever built a funnel. When I tried to launch my own offer, the strategy made sense, but the execution buried me: copy, pages, emails, ads, and tech, all at once. Years later, AI still gave me generic words and 80 hours of work. So I built the system I wished I’d had.”</blockquote>
         <p class="mt-5 font-semibold">Andrew Gutierrez, Founder</p>
-        <a href="/about" class="mt-4 inline-block font-semibold text-emerald-deep hover:underline">Read the full story →</a>
+        <a href="/about" class="mt-4 inline-block font-semibold text-accent hover:underline">Read the full story →</a>
       </div>
     </div>
   </section>
@@ -135,9 +135,9 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <div class="grid gap-5 md:grid-cols-3">
         <div class="card"><p class="font-semibold">Pro</p><p class="mt-2 text-4xl font-extrabold tracking-tight">${PRICES.pro}<span class="text-base font-medium text-soft">/mo</span></p><p class="mt-2 text-body">Up to 5 brands</p></div>
         <div class="card border-ink"><p class="font-semibold">Pro+</p><p class="mt-2 text-4xl font-extrabold tracking-tight">${PRICES.plus}<span class="text-base font-medium text-soft">/mo</span></p><p class="mt-2 text-body">Up to 10 brands</p></div>
-        <div class="card"><p class="font-semibold">Agency</p><p class="mt-2 text-4xl font-extrabold tracking-tight">Custom</p><p class="mt-2 text-body">More than 10 brands · <a href={TALK} class="font-semibold text-emerald-deep hover:underline">Talk to us</a></p></div>
+        <div class="card"><p class="font-semibold">Agency</p><p class="mt-2 text-4xl font-extrabold tracking-tight">Custom</p><p class="mt-2 text-body">More than 10 brands · <a href={TALK} class="font-semibold text-accent hover:underline">Talk to us</a></p></div>
       </div>
-      <p class="mt-8 text-center text-body"><B t="Every plan includes the Forrestry OTM Sales Platform, FunnelStudio, AudienceAnswered and BrandStory. 14-day money-back guarantee." /></p>
+      <p class="mt-8 text-center text-body"><B t="Every plan includes the Forrestry OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory. 14-day money-back guarantee." /></p>
       <div class="mt-6 flex justify-center gap-3"><a href="/pricing" class="btn btn-ghost">See pricing</a><a href={GET_STARTED} class="btn btn-primary">Get started</a></div>
     </div>
   </section>

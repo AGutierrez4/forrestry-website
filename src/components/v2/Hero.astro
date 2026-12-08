@@ -7,9 +7,9 @@ interface Props { eyebrow?: string; app?: AppId; role?: string; title: string; s
 const { eyebrow, app, role, title, sub, primary = ['Get started', GET_STARTED], secondary, note, center = false } = Astro.props
 ---
 <section class="relative overflow-hidden">
-  <div class="absolute inset-0 -z-10" style="background:radial-gradient(60% 60% at 50% 0%, #ECFDF5 0%, rgba(255,255,255,0) 70%)"></div>
+  <div class="absolute inset-0 -z-10" style="background:radial-gradient(60% 60% at 50% 0%, var(--glow) 0%, rgba(255,255,255,0) 70%)"></div>
   <div class={`wrap pt-20 pb-16 md:pt-28 md:pb-20 ${center ? 'text-center' : ''}`}>
-    {app && <div class={`mb-6 flex items-center gap-3 ${center ? 'justify-center' : ''}`}><Mark id={app} size={44} />{role && <span class="rounded-full border border-line px-3 py-1 text-sm font-semibold text-body">{role}</span>}</div>}
+    {app && <div class={`mb-6 flex items-center gap-3 ${center ? 'justify-center' : ''}`}><Mark id={app} size={44} byline={false} />{role && <span class="rounded-full border border-line px-3 py-1 text-sm font-semibold text-body">{role}</span>}</div>}
     {eyebrow && <p class="eyebrow mb-5"><B t={eyebrow} /></p>}
     <h1 class={`h1 max-w-4xl ${center ? 'mx-auto' : ''}`}><B t={title} /></h1>
     <p class={`lead mt-6 max-w-2xl ${center ? 'mx-auto' : ''}`}><B t={sub} /></p>

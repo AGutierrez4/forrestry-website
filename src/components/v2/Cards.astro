@@ -9,7 +9,7 @@ const grid = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-2 lg:g
     <div class="card">
       <h3 class="h3"><B t={c.title} /></h3>
       <p class="mt-3 text-body"><B t={c.body} /></p>
-      {c.href && <a href={c.href} class="mt-4 inline-block font-semibold text-emerald-deep hover:underline">{c.link ?? 'Learn more'} →</a>}
+      {c.href && <a href={c.href} class="mt-4 inline-block font-semibold text-accent hover:underline">{c.link ?? 'Learn more'} →</a>}
     </div>
   ))}
 </div>

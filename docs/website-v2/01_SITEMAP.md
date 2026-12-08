@@ -1,5 +1,7 @@
 # Forrestry website v2: sitemap
 **Built on staging 2026-12-08** (www.forrestry.dev). Changes from this plan, per the owner's decisions: the overview page is `/how-it-works`, the CRM page is `/sales-platform` and is named "Forrestry OTM Sales Platform" (forrestry.ai wordmark + "OTM Sales Platform"), every brand and product name is drawn as its wordmark, the masterclass pages are retired (redirect to /), monthly billing only, and the 14-day refund stays. Live check: `docs/website-v2/sitev2.mjs`.
+
+**Owner feedback 2026-12-08, applied:** U.S. English spelling and serial commas throughout; brand and product names are plain text in sentences, and wordmarks appear only where a name stands alone as a label (menu, footer, card headers, Explore links, page tops), with no "by forrestry.ai" line; Explore links keep the wordmark's natural colors; product pages use their own accent for the hero glow, buttons, eyebrows and links (FunnelStudio indigo, AudienceAnswered sky, BrandStory orange); How it works shows the forrestry.ai mark at the top. Old blog posts archived to `docs/blog-archive/` (to be rewritten with new images); the Learning Center is out of the menu, footer and sitemap until new articles exist.
 Phase 1 is the launch set: everything a buyer needs to understand Forrestry, trust it and pay for it. Phase 2 adds pages that bring in search traffic and proof once the platform is live.
 
 ## Navigation
@@ -75,7 +77,7 @@ Under the columns: "© 2026 Forrestry.ai", and the trademark line updated to nam
 ## Phase 2 pages (after launch)
 | Page | Address | Why |
 |---|---|---|
-| Launch playbooks (6) | `/playbooks/webinar-launch`, `/playbooks/5-day-challenge`, `/playbooks/product-launch`, `/playbooks/free-download`, `/playbooks/evergreen-webinar`, `/playbooks/onboarding` | Each matches a Funnel Kit template. Each shows the pages, emails and timeline Forrestry sets up. These bring in strong search traffic ("how to run a 5-day challenge"). |
+| Launch playbooks (6) | `/playbooks/webinar-launch`, `/playbooks/5-day-challenge`, `/playbooks/product-launch`, `/playbooks/free-download`, `/playbooks/evergreen-webinar`, `/playbooks/onboarding` | Each matches a Funnel Kit template. Each shows the pages, emails, and timeline Forrestry sets up. These bring in strong search traffic ("how to run a 5-day challenge"). |
 | Comparisons | `/compare/clickfunnels`, `/compare/kajabi`, `/compare/gohighlevel`, `/compare/hubspot` | Buyers search for these. Written honestly, including where the other tool is the better choice. Prices are checked on the day of publishing. |
 | Customer stories | `/customers` | As soon as there is permission-backed proof. |
 | Help center | `/help` | Setup guides (sending domain, Stripe, own domain). Cuts support email. |

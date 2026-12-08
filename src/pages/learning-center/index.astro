@@ -5,12 +5,13 @@ import B from '../../components/v2/B.astro'
 import { getCollection } from 'astro:content'
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
 ---
-<Site title="Learning Center | Forrestry" description="Webinars, challenges, launches, content and websites: honest answers for people who sell by teaching.">
+<Site title="Learning Center | Forrestry" description="Webinars, challenges, launches, content, and websites: honest answers for people who sell by teaching.">
   <section class="wrap pt-20 pb-12">
     <p class="eyebrow mb-5">Learning Center</p>
     <h1 class="h1 max-w-3xl">Answers for people who sell by teaching.</h1>
-    <p class="lead mt-6 max-w-2xl">Webinars, challenges, launches, content and websites: honest answers to the questions that keep you stuck.</p>
+    <p class="lead mt-6 max-w-2xl">Webinars, challenges, launches, content, and websites: honest answers to the questions that keep you stuck.</p>
   </section>
+  {posts.length === 0 && <section class="wrap pb-24"><div class="card max-w-2xl"><p class="h3">The first articles are on their way.</p><p class="mt-2 text-body">New guides on webinars, challenges, launches, and selling to many are being written now.</p></div></section>}
   <section class="wrap pb-24 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {posts.map((p) => (
       <a href={`/learning-center/${p.id}`} class="card group flex flex-col !p-0 overflow-hidden hover:border-ink">
@@ -24,5 +25,5 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
       </a>
     ))}
   </section>
-  <Cta title="Put the answers to work." body="Forrestry turns what you learn here into a funnel, a launch and a website, in your voice." />
+  <Cta title="Put the answers to work." body="Forrestry turns what you learn here into a funnel, a launch, and a website, in your voice." />
 </Site>

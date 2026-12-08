@@ -17,18 +17,18 @@ const kits = [
   ['After-purchase onboarding', 'Welcome new buyers so they stay and succeed.', '#DB2777'],
 ]
 ---
-<Site title="How Forrestry works | One platform for one-to-many selling" description="Your sales platform, funnel, content and website share one Brand Kit, one offer and one voice. See how Forrestry connects every step of a launch.">
-  <Hero eyebrow="How Forrestry works" title="Four products. One business brain." sub="Most tools make you explain your business over and over. Forrestry learns it once, from your offer, your Brand Kit and your real proof, and every product uses it.">
-    <div class="mt-14"><Slot id="P1 · animated diagram" what="Brain Dump and Brand Kit at the top, flowing into FunnelStudio, AudienceAnswered and BrandStory, which feed the OTM Sales Platform. Lines light up in sequence." /></div>
+<Site title="How Forrestry works | One platform for one-to-many selling" description="Your sales platform, funnel, content, and website share one Brand Kit, one offer, and one voice. See how Forrestry connects every step of a launch.">
+  <Hero app="forrestry" role="How it works" title="Four products. One business brain." sub="Most tools make you explain your business over and over. Forrestry learns it once, from your offer, your Brand Kit, and your real proof, and every product uses it.">
+    <div class="mt-14"><Slot id="P1 · animated diagram" what="Brain Dump and Brand Kit at the top, flowing into FunnelStudio, AudienceAnswered, and BrandStory, which feed the OTM Sales Platform. Lines light up in sequence." /></div>
   </Hero>
   <section class="sec sec-mist">
     <div class="wrap">
       <Head title="What every product knows about you" />
       <Cards cols={4} items={[
-        { title: 'Your offer', body: 'Shaped in the FunnelStudio Brain Dump: your audience, promise, price and story.' },
-        { title: 'Your Brand Kit', body: 'Logo, colours, fonts, voice, business details and social links.' },
+        { title: 'Your offer', body: 'Shaped in the FunnelStudio Brain Dump: your audience, promise, price, and story.' },
+        { title: 'Your Brand Kit', body: 'Logo, colors, fonts, voice, business details, and social links.' },
         { title: 'Your Proof Library', body: 'Testimonials and results you have permission to use. Nothing else.' },
-        { title: 'Your contacts', body: 'Every sign-up, buyer and note, in your Forrestry OTM Sales Platform.' },
+        { title: 'Your contacts', body: 'Every sign-up, buyer, and note, in your Forrestry OTM Sales Platform.' },
       ]} />
     </div>
   </section>
@@ -37,13 +37,13 @@ const kits = [
       <Head eyebrow="Example" title="A webinar launch, start to finish" lead="Here is how one launch moves through Forrestry. Every step happens in the product named on it, and each one hands its work to the next." />
       <Steps items={[
         { title: 'Brain Dump', body: 'In FunnelStudio, a guided conversation by voice or text about your offer and audience.' },
-        { title: 'Funnel and webinar', body: 'FunnelStudio designs and writes the registration, VIP upgrade and thank-you pages, plus the webinar script, slides and email sequence, all from the same plan.' },
-        { title: 'Send to your sales platform', body: 'One click creates a Funnel Kit in your Forrestry OTM Sales Platform with the pages, emails and timeline in place.' },
+        { title: 'Funnel and webinar', body: 'FunnelStudio designs and writes the registration, VIP upgrade, and thank-you pages, plus the webinar script, slides, and email sequence, all from the same plan.' },
+        { title: 'Send to your sales platform', body: 'One click creates a Funnel Kit in your Forrestry OTM Sales Platform with the pages, emails, and timeline in place.' },
         { title: 'Sign-up form', body: 'Registrants become contacts and move to Registered automatically.' },
         { title: 'Publish', body: 'FunnelStudio puts the pages live on a Forrestry-hosted address, then on your own domain.' },
-        { title: 'Run the event', body: 'Reminders, replay and offer-deadline emails go out on schedule from your own sending domain.' },
-        { title: 'Sell', body: 'Checkout through your Stripe account: one-time, payment plan or subscription, with an order bump.' },
-        { title: 'Follow up', body: 'Automations treat attendees, no-shows and buyers differently. Your pipeline updates itself.' },
+        { title: 'Run the event', body: 'Reminders, replay, and offer-deadline emails go out on schedule from your own sending domain.' },
+        { title: 'Sell', body: 'Checkout through your Stripe account: one-time, payment plan, or subscription, with an order bump.' },
+        { title: 'Follow up', body: 'Automations treat attendees, no-shows, and buyers differently. Your pipeline updates itself.' },
       ]} />
       <div class="mt-10"><Slot id="P2 · timeline graphic" what="The eight steps on one line with a small real screen at each step (vertical on phones)." ratio="21/9" /></div>
     </div>
@@ -55,7 +55,7 @@ const kits = [
   </section>
   <section class="sec">
     <div class="wrap">
-      <Head eyebrow="Funnel Kits" title="Six launches, ready to start." lead="Pick a kit and Forrestry sets up the pages, emails and timeline that launch needs." />
+      <Head eyebrow="Funnel Kits" title="Six launches, ready to start." lead="Pick a kit and Forrestry sets up the pages, emails, and timeline that launch needs." />
       <div class="grid gap-5 md:grid-cols-3">
         {kits.map(([t, d, c]) => <div class="card" style={`border-top:4px solid ${c}`}><h3 class="h3">{t}</h3><p class="mt-2 text-body">{d}</p></div>)}
       </div>

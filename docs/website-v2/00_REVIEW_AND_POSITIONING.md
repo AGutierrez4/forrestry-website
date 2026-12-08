@@ -11,9 +11,9 @@ Files in this folder:
 
 ### Messaging
 1. **The site sells FunnelStudio, not Forrestry.** Every call to action reads "Get Access to Funnel Studio". The page titles, the pricing page and the FAQ are all about FunnelStudio. Forrestry shows up only as the logo.
-2. **AudienceAnswered and BrandStory are marked "Coming Soon".** Both are built, and so is the CRM, which the site never mentions. The CRM is the part that turns Forrestry from a set of writing tools into a sales platform, so it should be the centre of the site.
+2. **AudienceAnswered and BrandStory are marked "Coming Soon".** Both are built, and so is the CRM, which the site never mentions. The CRM is the part that turns Forrestry from a set of writing tools into a sales platform, so it should be the center of the site.
 3. **The price is wrong.** The site says $97/mo. The plan is $197/mo (Pro, 5 brands), $347/mo (Pro+, 10 brands) and Agency (talk to us), with every app included.
-4. **The audience is "entrepreneurs".** That is too broad to feel written for anyone. Your new line names three groups: coaches, consultants and vibe coders.
+4. **The audience is "entrepreneurs".** That is too broad to feel written for anyone. Your new line names three groups: coaches, consultants, and vibe coders.
 5. **The hero has no "who" and no "what".** "Stop guessing. Start launching." could belong to any tool. A visitor can't tell in five seconds what Forrestry is or whether it's for them.
 6. **Some claims need checking or removing:**
    - "14-day money-back guarantee": is this still your policy under the new billing? (Decision 2.)
@@ -32,12 +32,12 @@ Files in this folder:
    - The masterclass pages are for April 21, 2026, which has passed.
 3. **Empty bands and a stray menu bar.** In a full-page capture, several sections stayed blank (fade-in animations that never fired) and a second menu bar appeared above the footer. Visitors on slow phones may see the same. v2 drops scroll-triggered fade-ins for body content.
 4. **The Vercel project is set to the "Vite" framework, but the site is Astro.** It builds today, but I'll set it to Astro on the staging branch first.
-5. **Product names are inconsistent.** The site uses "Funnel Studio" (two words), "Answer Your Audience" and "audienceanswered". v2 uses FunnelStudio, AudienceAnswered and BrandStory in text, and the brand-kit wordmarks wherever a product is shown.
+5. **Product names are inconsistent.** The site uses "Funnel Studio" (two words), "Answer Your Audience" and "audienceanswered". v2 uses FunnelStudio, AudienceAnswered, and BrandStory in text, and the brand-kit wordmarks wherever a product is shown.
 
 ## 2. Positioning
 
 ### The idea in one line
-**Forrestry is the one-to-many sales platform for coaches, consultants and vibe coders.**
+**Forrestry is the one-to-many sales platform for coaches, consultants, and vibe coders.**
 
 "One-to-many" means selling to a room instead of one call at a time: a webinar, a 5-day challenge, a product launch, a free download that leads to an offer. Forrestry covers that whole motion:
 - getting found;
@@ -61,7 +61,7 @@ The main difference from HubSpot is a selling point: **HubSpot sells each hub se
 
 ### Brand and product hierarchy
 - **Forrestry is the brand and the service.** Every page title, button and price says Forrestry. A visitor buys Forrestry.
-- **FunnelStudio, AudienceAnswered and BrandStory are products inside Forrestry.** Each gets the "by forrestry.ai" lockup, its own accent colour, and its own page. They are never sold alone.
+- **FunnelStudio, AudienceAnswered, and BrandStory are products inside Forrestry.** Each gets the "by forrestry.ai" lockup, its own accent color, and its own page. They are never sold alone.
 - **The CRM is named "Forrestry CRM" in text.** Following your rule, the mark itself is always the plain forrestry.ai wordmark, with no "CRM" after it. (Decision 6.)
 
 ### The sales loop (the site's main diagram)
@@ -69,7 +69,7 @@ Five steps that every page can point back to:
 1. **Be found:** AudienceAnswered articles and posts answer real questions. BrandStory gives them a home.
 2. **Earn trust:** a website and articles in your voice, with only real proof.
 3. **Fill the room:** FunnelStudio pages and a Forrestry form put every sign-up in the CRM.
-4. **Make the offer:** the webinar, challenge or launch, with emails that send themselves.
+4. **Make the offer:** the webinar, challenge, or launch, with emails that send themselves.
 5. **Get paid and follow up:** checkout through your own Stripe, payment plans, and automations that follow up with whoever didn't buy yet.
 
 ### Who it's for, and the job each group hires Forrestry for
