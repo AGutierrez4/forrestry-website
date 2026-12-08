@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro'
+interface Props { title: string; description: string; h1: string; updated: string; sections: [string, string[]][] }
+const { title, description, h1, updated, sections } = Astro.props
+const staging = import.meta.env.PUBLIC_STAGING === '1'
+---
+<Site title={title} description={description}>
+  <section class="wrap max-w-3xl pt-20 pb-24">
+    {staging && <p class="mb-8 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">Draft for legal review (shown on staging only). Not yet in force.</p>}
+    <h1 class="h1 text-[44px]">{h1}</h1>
+    <p class="mt-3 text-soft">Last updated {updated}</p>
+    <div class="mt-12 space-y-10">
+      {sections.map(([h, ps]) => (
+        <div><h2 class="text-xl font-bold">{h}</h2>{ps.map((p) => <p class="mt-3 leading-relaxed text-body">{p}</p>)}</div>
+      ))}
+    </div>
+  </section>
+</Site>

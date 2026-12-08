@@ -1,0 +1,15 @@
+---
+import B from './B.astro'
+interface Props { items: { title: string; body: string; href?: string; link?: string }[]; cols?: 2 | 3 | 4 }
+const { items, cols = 3 } = Astro.props
+const grid = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' }[cols]
+---
+<div class={`grid gap-5 ${grid}`}>
+  {items.map((c) => (
+    <div class="card">
+      <h3 class="h3"><B t={c.title} /></h3>
+      <p class="mt-3 text-body"><B t={c.body} /></p>
+      {c.href && <a href={c.href} class="mt-4 inline-block font-semibold text-emerald-deep hover:underline">{c.link ?? 'Learn more'} →</a>}
+    </div>
+  ))}
+</div>

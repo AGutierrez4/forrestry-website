@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro'
+const FORM = (import.meta.env.PUBLIC_CONTACT_FORM_URL || '').trim()
+const field = 'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text-base focus:border-ink focus:outline-none'
+---
+<Site title="Contact Forrestry" description="Questions about Forrestry, help with your account, or an agency plan. Talk to a person.">
+  <section class="wrap pt-20 pb-24 grid gap-12 md:grid-cols-[2fr_3fr]">
+    <div>
+      <p class="eyebrow mb-5">Contact</p>
+      <h1 class="h1">Talk to a person.</h1>
+      <p class="lead mt-6">Questions about Forrestry, help with your account, or an agency plan. Andrew reads these.</p>
+      <div class="mt-8 space-y-2 text-body">
+        <p>Support: <a href="mailto:support@forrestry.ai" class="font-semibold text-emerald-deep hover:underline">support@forrestry.ai</a></p>
+        <p>Agencies and partnerships: <a href="mailto:andrew@forrestry.ai" class="font-semibold text-emerald-deep hover:underline">andrew@forrestry.ai</a></p>
+      </div>
+    </div>
+    {FORM ? (
+      <form method="post" action={FORM} class="card space-y-5" id="contact">
+        <label class="block font-semibold">Your name<input name="first_name" required autocomplete="given-name" class={field} /></label>
+        <label class="block font-semibold">Email<input name="email" type="email" required autocomplete="email" class={field} /></label>
+        <label class="block font-semibold">What is it about?
+          <select name="topic" required class={field}>
+            <option>Support</option><option>Agency plan</option><option>Partnership</option><option>Something else</option>
+          </select>
+        </label>
+        <label class="block font-semibold">Message<textarea name="message" required rows="6" class={field}></textarea></label>
+        <label class="flex gap-3 text-sm text-body"><input type="checkbox" name="consent" value="yes" class="mt-1" />Yes, Forrestry can email me about my question and occasional updates. I can unsubscribe at any time.</label>
+        <button type="submit" class="btn btn-primary w-full">Send</button>
+      </form>
+    ) : (
+      <div class="card"><p class="h3">Email us</p><p class="mt-2 text-body">Write to support@forrestry.ai and we’ll get back to you.</p></div>
+    )}
+  </section>
+  <script is:inline>
+    // Agency links arrive as /contact?topic=agency: pick that topic.
+    (function () { var t = new URLSearchParams(location.search).get('topic'); var s = document.querySelector('select[name=topic]'); if (t === 'agency' && s) s.value = 'Agency plan'; })();
+  </script>
+</Site>

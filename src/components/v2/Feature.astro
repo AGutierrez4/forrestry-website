@@ -1,0 +1,17 @@
+---
+/** Text beside an image or video; flip alternates sides. */
+import B from './B.astro'
+import Slot from './Slot.astro'
+interface Props { title: string; body?: string; bullets?: string[]; asset?: [string, string]; flip?: boolean; eyebrow?: string }
+const { title, body, bullets = [], asset, flip = false, eyebrow } = Astro.props
+---
+<div class={`grid items-center gap-10 md:gap-16 ${asset ? 'md:grid-cols-2' : ''}`}>
+  <div class={flip ? 'md:order-2' : ''}>
+    {eyebrow && <p class="eyebrow mb-3"><B t={eyebrow} /></p>}
+    <h3 class="text-[28px] leading-tight font-bold tracking-tight"><B t={title} /></h3>
+    {body && <p class="mt-4 text-lg text-body"><B t={body} /></p>}
+    {bullets.length > 0 && <ul class="mt-5 space-y-3 text-body">{bullets.map((b) => <li class="check"><span><B t={b} /></span></li>)}</ul>}
+    <slot />
+  </div>
+  {asset && <Slot id={asset[0]} what={asset[1]} />}
+</div>

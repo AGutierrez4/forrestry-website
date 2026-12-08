@@ -1,0 +1,9 @@
+---
+/** "Works with the rest of Forrestry": what flows in and out of this product. */
+import B from './B.astro'
+interface Props { items: string[] }
+---
+<div class="card">
+  <p class="h3"><B t="Works with the rest of Forrestry" /></p>
+  <ul class="mt-4 grid gap-3 md:grid-cols-3 text-body">{Astro.props.items.map((i) => <li class="check"><span><B t={i} /></span></li>)}</ul>
+</div>

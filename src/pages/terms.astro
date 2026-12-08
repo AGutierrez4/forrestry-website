@@ -1,120 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
-import Navbar from '../components/Navbar'
-import FadeUp from '../components/FadeUp'
-import Footer from '../components/Footer'
+import Legal from '../components/v2/Legal.astro'
 ---
-
-<BaseLayout title="Terms of Service | Forrestry.ai" description="Terms of service for Forrestry.ai and Funnel Studio.">
-  <Navbar client:load links={[{label:'Product',href:'/#studio'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'}]} ctaText="Get Access to Funnel Studio" ctaHref="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02" signInHref="https://app.funnelstudio.forrestry.ai" logoHref="/" />
-  <div class="pt-32 pb-24 px-6">
-    <div class="max-w-[700px] mx-auto">
-      <FadeUp client:visible>
-        <h1 class="text-3xl font-bold mb-2">Terms of Service</h1>
-        <p class="text-muted text-sm mb-12">Last updated: April 15, 2026</p>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.1}>
-        <div class="space-y-8 text-muted leading-relaxed">
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">1. Acceptance of Terms</h2>
-            <p>
-              By accessing or using Forrestry.ai and Funnel Studio™, you agree to be
-              bound by these Terms of Service. If you do not agree, do not use the service.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">2. Service Description</h2>
-            <p>
-              Funnel Studio™ is an AI-powered content generation tool that creates
-              marketing funnel assets including landing page copy, webinar scripts,
-              email sequences, and ad copy. The service is provided as a one-time purchase.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">3. Purchase & Access</h2>
-            <p>
-              Access to Funnel Studio is available for $97/mo processed
-              through Stripe. You receive immediate, full access to all tools upon purchase.
-              You may cancel your subscription at any time.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">4. 14-Day Guarantee</h2>
-            <p>
-              If you are not satisfied with Funnel Studio™, you may request a full
-              refund within 14 days of purchase. Contact support@forrestry.ai to
-              initiate a refund.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">5. Your Content</h2>
-            <p>
-              You retain full ownership of all content generated using Funnel Studio™.
-              You grant Forrestry.ai no rights to your generated content beyond what
-              is necessary to provide the service.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">6. Acceptable Use</h2>
-            <p>
-              You agree not to use the service to generate content that is illegal,
-              harmful, deceptive, or infringes on the rights of others. We reserve
-              the right to suspend accounts that violate this policy.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">7. Intellectual Property & Proprietary Rights</h2>
-            <p class="mb-4">
-              All intellectual property associated with Forrestry.ai and its products, including
-              but not limited to the Funnel Studio™ and Brain Dump™ names, logos, product designs,
-              user interface layouts, software architecture, AI methodologies, prompt engineering
-              techniques, content generation workflows, marketing frameworks, and all related
-              documentation, is the exclusive property of Forrestry.ai.
-            </p>
-            <p class="mb-4">
-              The names "Funnel Studio," "Brain Dump," and "Forrestry.ai" are trademarks of
-              Forrestry.ai. Use of the ™ symbol indicates a claim of common-law trademark rights.
-              You may not use these marks without prior written permission.
-            </p>
-            <p class="mb-4">
-              You may not copy, reproduce, reverse engineer, decompile, disassemble, or create
-              derivative works based on any part of the Forrestry.ai platform, its underlying
-              technology, proprietary processes, or product methodology.
-            </p>
-            <p>
-              Forrestry.ai reserves the right to pursue all available legal remedies against any
-              individual or entity that infringes upon its intellectual property rights, including
-              but not limited to injunctive relief, actual damages, and recovery of legal fees.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">8. Limitation of Liability</h2>
-            <p>
-              Forrestry.ai provides the service "as is" without warranties of any kind.
-              We are not liable for any indirect, incidental, or consequential damages
-              arising from your use of the service. Our total liability is limited to
-              the amount you paid in the 12 months preceding the claim.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">9. Changes to Terms</h2>
-            <p>
-              We may update these terms from time to time. We will notify you of
-              material changes via email. Continued use of the service after changes
-              constitutes acceptance.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">10. Contact</h2>
-            <p>
-              Questions about these terms? Contact us at
-              <a href="mailto:support@forrestry.ai" class="text-green hover:underline ml-1">support@forrestry.ai</a>.
-            </p>
-          </div>
-        </div>
-      </FadeUp>
-    </div>
-  </div>
-  <Footer links={[{label:'Product',href:'/#studio'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'},{label:'Privacy',href:'/privacy'},{label:'Terms',href:'/terms'}]} tagline="Enterprise-grade strategy and connected tools for entrepreneurs who are ready to launch." />
-</BaseLayout>
+<Legal title="Terms of Service | Forrestry" description="The terms for using Forrestry." h1="Terms of Service" updated="[date of release]" sections={[
+  ['1. Agreement', ['By creating an account or using Forrestry (the OTM Sales Platform, FunnelStudio, AudienceAnswered and BrandStory), you agree to these terms and to the Acceptable Use Policy.']],
+  ['2. Your subscription', ['Forrestry is a monthly subscription. Every plan includes every product; plans differ by the number of brands (businesses) you can run. Prices are shown on the pricing page. You can cancel at any time from your account settings, and your access continues to the end of the period you have paid for.']],
+  ['3. 14-day money-back guarantee', ['If you are not satisfied, email support@forrestry.ai within 14 days of your first payment for a full refund.']],
+  ['4. Fair use', ['AI writing is included in every plan. If an account’s use is far above normal, we will contact you before changing anything, and we may limit AI features until the next billing month if use stays extreme.']],
+  ['5. Your content and your contacts', ['You own what you create with Forrestry and the information you store about your contacts. You give us only the rights we need to run the service for you, for example to store your content, publish pages you choose to publish, and send emails you choose to send.']],
+  ['6. Your payments', ['Payments from your customers go to your own Stripe account under Stripe’s terms. Forrestry does not take a fee on your sales and is not a party to your sales.']],
+  ['7. Published pages and email', ['You are responsible for the pages you publish and the emails you send, including having permission to email each contact and following the laws that apply to you. We may take down pages or pause sending that break the Acceptable Use Policy.']],
+  ['8. Our products', ['The Forrestry, FunnelStudio, AudienceAnswered, BrandStory and Brain Dump names and logos, and the software, are ours. You may not copy, resell or reverse engineer the service.']],
+  ['9. Availability and changes', ['We work to keep Forrestry available and improving, and we may change features over time. We will tell you before changes that significantly reduce what your plan includes.']],
+  ['10. Limitation of liability', ['Forrestry is provided as is. To the extent the law allows, we are not liable for indirect or consequential losses, and our total liability is limited to what you paid us in the 12 months before the claim.']],
+  ['11. Changes to these terms', ['We will email you about material changes before they take effect. Continuing to use Forrestry after that means you accept them.']],
+  ['12. Contact', ['support@forrestry.ai']],
+]} />

@@ -1,95 +1,42 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
-import Navbar from '../components/Navbar'
-import FadeUp from '../components/FadeUp'
-import Footer from '../components/Footer'
+import Site from '../layouts/Site.astro'
+import Cards from '../components/v2/Cards.astro'
+import Cta from '../components/v2/Cta.astro'
+import Slot from '../components/v2/Slot.astro'
+import B from '../components/v2/B.astro'
+const story = [
+  'Before funnels, I co-owned a trucking company. When we sold it, I dove headfirst into online marketing and hit the wall hard. The strategy made sense. The frameworks made sense. But execution meant copy, pages, emails, ads and tech, all at once. I burned through savings and put my dream on pause, taking a marketing job to rebuild.',
+  'Over the next seven years I worked with B2B brands operating around the world (aerospace, defense, MedTech and healthcare), plus small businesses, coaches and consultants. I learned what actually makes marketing convert.',
+  'When I came back to build my own funnel in 2025, I thought AI would solve my old struggles. It didn’t. The output was generic, and I was still staring down 80 hours of real work. Asking a general AI to write for my business was like buying a suit off the rack and expecting a custom fit.',
+  'So I built the system I wished I’d had. It started as FunnelStudio. Then came AudienceAnswered, for the questions buyers ask; BrandStory, for the website; and the Forrestry OTM Sales Platform, so every sign-up and sale lands in one place.',
+]
 ---
-
-<BaseLayout title="About | Forrestry.ai" description="Built by a founder who refused to quit. Forrestry.ai exists because the tools that were supposed to make launching easy never actually did.">
-  <Navbar client:load links={[{label:'Product',href:'/#studio'},{label:'Learning Center',href:'/learning-center'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'}]} ctaText="Get Access to Funnel Studio" ctaHref="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02" signInHref="https://app.funnelstudio.forrestry.ai" logoHref="/" />
-  <div class="pt-32 pb-24 px-6">
-    <div class="max-w-[800px] mx-auto">
-      <FadeUp client:visible>
-        <p class="text-green text-sm font-semibold tracking-wide uppercase mb-4 text-center">
-          About Forrestry.ai
-        </p>
-        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-extrabold text-center leading-[1.1] mb-6">
-          Built by a founder who refused to quit.
-        </h1>
-        <p class="text-muted text-lg text-center max-w-[600px] mx-auto mb-16 leading-relaxed">
-          Forrestry.ai exists because the tools that were supposed to make launching
-          easy never actually did.
-        </p>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.1}>
-        <div class="flex flex-col items-center mb-16">
-          <img
-            src="/founder.webp"
-            alt="Andrew Gutierrez, Founder of Forrestry.ai"
-            width="160"
-            height="160"
-            loading="lazy"
-            class="w-40 h-40 rounded-full object-cover border-2 border-green/30 mb-6"
-          />
-          <h2 class="text-xl font-bold text-white mb-1">Andrew Gutierrez</h2>
-          <p class="text-green text-sm font-medium mb-8">Founder, Forrestry.ai</p>
-        </div>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.15}>
-        <div class="space-y-6 text-muted text-lg leading-relaxed">
-          <p>
-            I found the funnel world in 2019 and the learning curve stopped me cold.
-            The copy, the design, the tech, the strategy. All of it, at once. I walked
-            away and spent the next several years earning my stripes in marketing with
-            global brands, local businesses, and everyone in between.
-          </p>
-          <p>
-            When I came back in 2025, ready to launch my own offer, I sat down with
-            the best AI tools available and felt my heart sink. The output was thin.
-            Generic. And I was still staring down 80 hours of real work.
-          </p>
-          <p>
-            So I stopped building my funnel and started building the tool that should
-            have existed already.
-          </p>
-        </div>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.2}>
-        <div class="mt-12 space-y-6">
-          <h3 class="text-2xl font-bold text-white">The mission</h3>
-          <p class="text-muted text-lg leading-relaxed">
-            Forrestry.ai is an ecosystem of AI-powered launch tools for entrepreneurs
-            who are done waiting. Funnel Studio™ is the first product. It turns a
-            single 15-minute Brain Dump™ conversation into a complete launch stack:
-            squeeze pages, webinar scripts, email sequences, ad copy, and promo scripts.
-            Built in order, from your story, so nothing gets missed.
-          </p>
-          <p class="text-muted text-lg leading-relaxed">
-            This is not a magic button. It takes real work from you. But the 80 hours
-            of writing, designing, and second-guessing? That part is over.
-          </p>
-        </div>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.25}>
-        <div class="mt-16 text-center">
-          <a
-            href="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-10 py-4 rounded-xl bg-green text-white font-bold text-lg no-underline shadow-[0_0_40px_rgba(16,185,129,0.2)] hover:bg-green/90 hover:shadow-[0_0_60px_rgba(16,185,129,0.4)] transition-all"
-          >
-            Get Access to Funnel Studio — $97/mo
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </FadeUp>
+<Site title="About Forrestry | Built by a founder who refused to quit" description="Why Forrestry exists, who built it, and why it never invents your proof.">
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10" style="background:radial-gradient(60% 60% at 50% 0%, #ECFDF5 0%, rgba(255,255,255,0) 70%)"></div>
+    <div class="wrap pt-20 pb-16 grid gap-12 md:grid-cols-[3fr_2fr] items-start">
+      <div>
+        <p class="eyebrow mb-5"><B t="About Forrestry" /></p>
+        <h1 class="h1">Built by a founder who hit the wall, and kept going.</h1>
+        <div class="mt-10 space-y-6 text-lg leading-relaxed text-body">{story.map((p) => <p><B t={p} /></p>)}</div>
+        <p class="mt-8 font-semibold">Andrew Gutierrez, Founder · <a href="mailto:andrew@forrestry.ai" class="text-emerald-deep hover:underline">andrew@forrestry.ai</a></p>
+      </div>
+      <div class="space-y-5 md:sticky md:top-24">
+        <img src="/founder.webp" alt="Andrew Gutierrez, founder of Forrestry" width="560" height="560" class="w-full rounded-2xl object-cover aspect-square" />
+        <Slot id="A5 · 30-second video" what="Andrew tells the trucking-to-Forrestry story in his own words." ratio="16/9" />
+      </div>
     </div>
-  </div>
-  <Footer links={[{label:'Product',href:'/#studio'},{label:'Learning Center',href:'/learning-center'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'},{label:'Privacy',href:'/privacy'},{label:'Terms',href:'/terms'}]} tagline="Enterprise-grade strategy and connected tools for entrepreneurs who are ready to launch." />
-</BaseLayout>
+  </section>
+  <section class="sec sec-mist">
+    <div class="wrap">
+      <h2 class="h2 mb-12">What we believe</h2>
+      <Cards cols={4} items={[
+        { title: 'One message, everywhere', body: 'Your offer should sound the same on your page, in your webinar, in your emails and on your site.' },
+        { title: 'Your proof, or none', body: 'We’d rather leave a spot empty than invent a testimonial.' },
+        { title: 'Your name on everything', body: 'Your domain, your Stripe account, your list.' },
+        { title: 'Plain words', body: 'If we can’t explain it simply, we haven’t finished building it.' },
+      ]} />
+    </div>
+  </section>
+  <Cta title="Build your next launch with us." />
+</Site>

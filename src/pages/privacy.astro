@@ -1,80 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
-import Navbar from '../components/Navbar'
-import FadeUp from '../components/FadeUp'
-import Footer from '../components/Footer'
+import Legal from '../components/v2/Legal.astro'
 ---
-
-<BaseLayout title="Privacy Policy | Forrestry.ai" description="Privacy policy for Forrestry.ai and Funnel Studio.">
-  <Navbar client:load links={[{label:'Product',href:'/#studio'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'}]} ctaText="Get Access to Funnel Studio" ctaHref="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02" signInHref="https://app.funnelstudio.forrestry.ai" logoHref="/" />
-  <div class="pt-32 pb-24 px-6">
-    <div class="max-w-[700px] mx-auto">
-      <FadeUp client:visible>
-        <h1 class="text-3xl font-bold mb-2">Privacy Policy</h1>
-        <p class="text-muted text-sm mb-12">Last updated: April 8, 2026</p>
-      </FadeUp>
-
-      <FadeUp client:visible delay={0.1}>
-        <div class="space-y-8 text-muted leading-relaxed">
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">1. Information We Collect</h2>
-            <p>
-              When you use Forrestry.ai, we collect information you provide directly:
-              your name, email address, and payment information when you subscribe.
-              We also collect usage data such as pages visited, features used, and
-              session duration to improve the product.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">2. How We Use Your Information</h2>
-            <p>
-              We use your information to provide and improve Funnel Studio™, process
-              payments, send account-related communications, and provide customer
-              support. We do not sell your personal information to third parties.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">3. Data Storage & Security</h2>
-            <p>
-              Your data is stored securely using industry-standard encryption. Payment
-              processing is handled by Stripe, which is PCI-DSS compliant. We do not
-              store your credit card information on our servers.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">4. Your Content</h2>
-            <p>
-              Content you create using Funnel Studio™ (funnel copy, scripts, emails)
-              belongs to you. We do not use your generated content to train AI models
-              or share it with other users.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">5. Cookies</h2>
-            <p>
-              We use essential cookies to keep you logged in and analytics cookies to
-              understand how the site is used. You can disable non-essential cookies
-              in your browser settings.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">6. Third-Party Services</h2>
-            <p>
-              We use Stripe for payments, Vercel for hosting, and Supabase for data
-              storage. Each of these services has their own privacy policies and
-              security practices.
-            </p>
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-white mb-3">7. Contact</h2>
-            <p>
-              If you have questions about this privacy policy, contact us at
-              <a href="mailto:support@forrestry.ai" class="text-green hover:underline ml-1">support@forrestry.ai</a>.
-            </p>
-          </div>
-        </div>
-      </FadeUp>
-    </div>
-  </div>
-  <Footer links={[{label:'Product',href:'/#studio'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'},{label:'Privacy',href:'/privacy'},{label:'Terms',href:'/terms'}]} tagline="Enterprise-grade strategy and connected tools for entrepreneurs who are ready to launch." />
-</BaseLayout>
+<Legal title="Privacy Policy | Forrestry" description="How Forrestry collects, uses and protects information." h1="Privacy Policy" updated="[date of release]" sections={[
+  ['1. Who we are', ['Forrestry.ai (“Forrestry”, “we”) provides the Forrestry OTM Sales Platform, FunnelStudio, AudienceAnswered and BrandStory. Contact: support@forrestry.ai.']],
+  ['2. Information about you', ['When you create an account we collect your name, email address and sign-in details. When you subscribe, Stripe processes your payment; we receive your billing status but never your full card number. We also record how the products are used (for example, which features you use and how much AI writing an account uses) to run, secure and improve the service.']],
+  ['3. Information you store about your contacts', ['When you use the OTM Sales Platform, you store information about your own contacts: names, email addresses, form answers, purchases, notes and email activity. You decide what is collected and why, and you are responsible for having permission to contact them. We process this information only to provide the service to you, and we never sell it or use it to contact your contacts for our own purposes.']],
+  ['4. Email sending and tracking', ['Emails you send go out from your own verified domain through Amazon Simple Email Service. To show you delivery, opens and clicks, emails contain tracking links and a tracking pixel. Every marketing email includes an unsubscribe link, and unsubscribes are honoured automatically.']],
+  ['5. AI processing', ['When you use AI features, the content you provide (for example, your Brain Dump answers or an article draft) is sent to Google’s Gemini models to produce the result. We do not use your content to train AI models, and we do not share it with other customers.']],
+  ['6. Service providers', ['We use Supabase (database and sign-in), Vercel (hosting, including pages you publish), Amazon Web Services (email sending), Stripe (payments) and Google (AI). Each processes data only to provide its part of the service.']],
+  ['7. Cookies', ['We use essential cookies to keep you signed in across Forrestry products. This website does not use advertising cookies.']],
+  ['8. Keeping and deleting data', ['We keep your data while your account is open. Each product has a Delete my data option, and you can ask us to delete your account at any time. Some records (such as billing records) are kept as long as the law requires.']],
+  ['9. Your rights', ['You can ask to see, correct, export or delete your personal information by emailing support@forrestry.ai. If you are in the EU, UK or another region with data-protection laws, you have the rights those laws give you.']],
+  ['10. Changes', ['We will tell you by email before material changes to this policy take effect.']],
+]} />

@@ -1,0 +1,11 @@
+---
+import B from './B.astro'
+import { GET_STARTED, PRICES } from '../../lib/brand'
+---
+<div class="card md:flex md:items-center md:justify-between gap-8">
+  <div>
+    <p class="h3"><B t="Included in every Forrestry plan" /></p>
+    <p class="mt-2 text-body">From ${PRICES.pro}/mo. All four products, no add-ons, no fee on your sales. 14-day money-back guarantee.</p>
+  </div>
+  <div class="mt-5 md:mt-0 flex shrink-0 gap-3"><a href="/pricing" class="btn btn-ghost">See pricing</a><a href={GET_STARTED} class="btn btn-primary">Get started</a></div>
+</div>

@@ -1,0 +1,23 @@
+---
+import B from './B.astro'
+import Mark from './Mark.astro'
+import { GET_STARTED } from '../../lib/brand'
+import type { AppId } from '../../lib/brand'
+interface Props { eyebrow?: string; app?: AppId; role?: string; title: string; sub: string; primary?: [string, string]; secondary?: [string, string]; note?: string; center?: boolean }
+const { eyebrow, app, role, title, sub, primary = ['Get started', GET_STARTED], secondary, note, center = false } = Astro.props
+---
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10" style="background:radial-gradient(60% 60% at 50% 0%, #ECFDF5 0%, rgba(255,255,255,0) 70%)"></div>
+  <div class={`wrap pt-20 pb-16 md:pt-28 md:pb-20 ${center ? 'text-center' : ''}`}>
+    {app && <div class={`mb-6 flex items-center gap-3 ${center ? 'justify-center' : ''}`}><Mark id={app} size={44} />{role && <span class="rounded-full border border-line px-3 py-1 text-sm font-semibold text-body">{role}</span>}</div>}
+    {eyebrow && <p class="eyebrow mb-5"><B t={eyebrow} /></p>}
+    <h1 class={`h1 max-w-4xl ${center ? 'mx-auto' : ''}`}><B t={title} /></h1>
+    <p class={`lead mt-6 max-w-2xl ${center ? 'mx-auto' : ''}`}><B t={sub} /></p>
+    <div class={`mt-9 flex flex-wrap gap-3 ${center ? 'justify-center' : ''}`}>
+      <a href={primary[1]} class="btn btn-primary">{primary[0]}</a>
+      {secondary && <a href={secondary[1]} class="btn btn-ghost">{secondary[0]}</a>}
+    </div>
+    {note && <p class={`mt-5 text-sm text-soft ${center ? '' : ''}`}><B t={note} /></p>}
+    <slot />
+  </div>
+</section>

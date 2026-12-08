@@ -1,6 +1,6 @@
 ---
 title: "Why Is My Funnel Not Converting? The 7 Content Problems That Kill Funnels"
-description: "Most funnel conversion problems aren't traffic or tech issues — they're content problems. Learn how to diagnose and fix the 7 most common funnel content gaps."
+description: "Most funnel conversion problems are content problems. Learn how to diagnose and fix the 7 most common funnel content gaps."
 publishDate: 2026-05-01
 author: "Andrew Gutierrez"
 category: "Problems"
@@ -138,7 +138,7 @@ There are two paths forward.
 
 **Path one: Rebuild the content manually.** Start with a strategic brief. Define your audience, offer, origin story, core objections, and the beliefs you need to shift. Then rewrite your webinar, pages, emails, and ads from that single document. This works. It takes most people 4 to 8 weeks if they are doing it themselves, longer if they are hiring a copywriter who needs to learn your business first. ([Here's what that actually costs](/learning-center/how-much-does-it-cost-to-build-a-funnel)) Not sure whether to hire a copywriter or use an AI tool? We wrote an [honest comparison to help you decide](/learning-center/copywriter-vs-ai-tool). Ready to choose a specific AI tool? We break down [the 5 best AI tools for funnel content](/learning-center/best-ai-tools-for-funnel-content).
 
-**Path two: Use a tool that was designed to solve this exact problem.** This is what we built [Funnel Studio](https://forrestry.ai) to do. You go through one strategic conversation (we call it the Brain Dump), and that conversation generates a Strategic Blueprint that feeds every content tool in the platform. Your webinar script, your four-page funnel copy, your video scripts, your 12-email sequence, your social ads, your registration page — all of it generated from one shared strategic foundation, using proven frameworks from Brunson, Edwards, Cardone, Miller, Sheridan, and Voss.
+**Path two: Use a tool that was designed to solve this exact problem.** This is what we built [Funnel Studio](https://forrestry.ai) to do. You go through one strategic conversation (we call it the Brain Dump), and that conversation generates a Strategic Blueprint that feeds every content tool in the platform. Your webinar script, your four-page funnel copy, your video scripts, your 12-email sequence, your social ads, your registration page: all of it generated from one shared strategic foundation, using proven frameworks from Brunson, Edwards, Cardone, Miller, Sheridan, and Voss.
 
 The content is consistent because it was born from the same conversation. The messaging aligns because every tool reads from the same Blueprint. And the Audit Tool scores each piece quantitatively so you know where the gaps are before you launch.
 

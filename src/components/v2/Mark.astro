@@ -1,0 +1,16 @@
+---
+/** The brand-kit lockup: icon + wordmark, with "by forrestry.ai" under the products. */
+import { APPS, type AppId } from '../../lib/brand'
+interface Props { id: AppId; dark?: boolean; size?: number; byline?: boolean }
+const { id, dark = false, size = 40, byline = true } = Astro.props
+const a = APPS[id], f = APPS.forrestry
+const core = dark ? '#FFFFFF' : '#0F172A', muted = dark ? '#94A3B8' : '#64748B'
+const word = Math.round(size / 2)
+---
+<span class="inline-flex items-center" style={`gap:${Math.round(size / 4)}px`} aria-label={a.name}>
+  <svg viewBox="0 0 100 100" width={size} height={size} fill="none" aria-hidden="true" style="flex-shrink:0" set:html={a.icon[dark ? 'dark' : 'light']} />
+  <span class="flex flex-col" style="gap:4px">
+    <span style={`font-size:${word}px;line-height:1;letter-spacing:-0.04em;white-space:nowrap`}><span style={`font-weight:900;color:${core}`}>{a.prefix}</span><span style={`font-weight:${a.suffixWeight};color:${a.accent}`}>{a.suffix}</span></span>
+    {id !== 'forrestry' && byline && <span style={`font-size:${Math.max(10, Math.round(word * 0.58))}px;line-height:1;color:${muted};white-space:nowrap`}>by <span style="letter-spacing:-0.02em"><span style={`font-weight:900;color:${core}`}>{f.prefix}</span><span style={`font-weight:${f.suffixWeight};color:${f.accent}`}>{f.suffix}</span></span></span>}
+  </span>
+</span>

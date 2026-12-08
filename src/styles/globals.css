@@ -1,542 +1,84 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+/* Forrestry website v2: light, calm, product-first. Brand kit: core #0F172A, Forrestry Emerald
+   #10B981, Funnel Indigo #6366F1, Audience Sky #38BDF8, Brandstory Orange #FB923C. */
 @theme {
-  /* Elite SaaS: Deep Slate & Electric Mint */
-  --color-bg: #09090B;
-  --color-bg-elevated: #161B22;
-  --color-bg-alt: #111318;
-  --color-bg-footer: #050505;
-  --color-green: #10B981;
-  --color-green-bright: #34D399;
-  --color-purple: #7C3AED;
-  --color-text: #FFFFFF;
-  --color-muted: #A1A1AA;
-  --color-card-bg: #161B22;
-  --color-card-border: #2A2F38;
-  --color-forest-haze: #16261C;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-
-  /* Alternating section backgrounds */
-  --color-bg-section-a: #09090B;
-  --color-bg-section-b: #111318;
-
-  /* Section layout */
-  --spacing-section-y: 120px;
-  --spacing-section-y-mobile: 64px;
-  --spacing-section-max-w: 1200px;
-
-  /* Light-mode homepage tokens */
-  --color-bg-light: #FAFAF9;
-  --color-bg-warm: #F5F5F4;
-  --color-text-dark: #1C1917;
-  --color-text-body: #4B5563;
-
-  /* Radius */
-  --radius: 0.625rem;
+  --color-ink: #0F172A;
+  --color-body: #475569;
+  --color-soft: #64748B;
+  --color-line: #E2E8F0;
+  --color-paper: #FFFFFF;
+  --color-mist: #F8FAFC;
+  --color-mint: #ECFDF5;
+  --color-emerald: #10B981;
+  --color-emerald-deep: #047857;
+  --color-indigo: #6366F1;
+  --color-sky: #38BDF8;
+  --color-orange: #FB923C;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Reusable eyebrow label */
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  color: var(--color-green);
-  text-transform: uppercase;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  overflow-x: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.75;
-}
-
-/* Hero gradient glow */
-.hero-gradient {
-  background:
-    radial-gradient(ellipse 60% 50% at 50% -10%, rgba(16, 185, 129, 0.12), transparent),
-    radial-gradient(ellipse 40% 40% at 80% 0%, rgba(16, 185, 129, 0.06), transparent),
-    radial-gradient(ellipse 40% 30% at 20% 10%, rgba(16, 185, 129, 0.04), transparent);
-}
-
-/* Disable expensive blur effects on mobile for performance */
-@media (max-width: 768px) {
-  .blur-\[150px\],
-  .blur-\[120px\],
-  .blur-\[100px\] {
-    display: none !important;
-  }
-}
-
-/* Section alt background */
-.section-alt {
-  background-color: var(--color-bg-alt);
-}
-
-/* Subtle section divider — a soft gradient line between sections */
-.section-divider-top {
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.section-divider-bottom {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-/* Pulse glow animation */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.2); }
-}
-
-/* ===== Article Content Typography ===== */
-
-.article-content {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-}
-
-/* Headings */
-.article-content h2 {
-  color: #fff;
-  font-size: 1.625rem;
-  font-weight: 800;
-  line-height: 1.25;
-  margin-top: 3.5rem;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
-}
-
-.article-content h3 {
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.article-content h4 {
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-/* Paragraphs */
-.article-content p {
-  margin-bottom: 1.5rem;
-}
-
-/* Links */
-.article-content a {
-  color: var(--color-green);
-  text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.15s;
-}
-
-.article-content a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* Bold */
-.article-content strong {
-  color: #fff;
-  font-weight: 700;
-}
-
-/* Italic */
-.article-content em {
-  font-style: italic;
-}
-
-/* Unordered Lists */
-.article-content ul {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 1.75rem;
-}
-
-.article-content ul li {
-  position: relative;
-  padding-left: 1.75rem;
-  margin-bottom: 0.625rem;
-}
-
-.article-content ul li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-green);
-}
-
-/* Ordered Lists */
-.article-content ol {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 1.75rem;
-  counter-reset: article-counter;
-}
-
-.article-content ol li {
-  position: relative;
-  padding-left: 2.25rem;
-  margin-bottom: 0.75rem;
-  counter-increment: article-counter;
-}
-
-.article-content ol li::before {
-  content: counter(article-counter);
-  position: absolute;
-  left: 0;
-  top: 0.1em;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background-color: rgba(74, 222, 128, 0.1);
-  color: var(--color-green);
-  font-size: 0.75rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Nested lists */
-.article-content ul ul,
-.article-content ol ol,
-.article-content ul ol,
-.article-content ol ul {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-/* Blockquotes */
-.article-content blockquote {
-  border-left: 3px solid var(--color-green);
-  padding: 1rem 1.5rem;
-  margin: 2rem 0;
-  background: rgba(74, 222, 128, 0.03);
-  border-radius: 0 0.75rem 0.75rem 0;
-}
-
-.article-content blockquote p {
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-style: italic;
-}
-
-/* Horizontal Rules — section dividers, not ugly lines */
-.article-content hr {
-  border: none;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
-  margin: 3.5rem 0;
-}
-
-/* Tables */
-.article-content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 2rem 0;
-  font-size: 0.9rem;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.article-content thead {
-  background: rgba(74, 222, 128, 0.06);
-}
-
-.article-content th {
-  color: #fff;
-  font-weight: 700;
-  text-align: left;
-  padding: 0.875rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.article-content td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.article-content tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.article-content tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-/* Code (inline) */
-.article-content code {
-  background: rgba(255, 255, 255, 0.06);
-  padding: 0.15em 0.4em;
-  border-radius: 0.25rem;
-  font-size: 0.875em;
-  color: var(--color-green);
-}
-
-/* Code blocks */
-.article-content pre {
-  background: #111;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.75rem;
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;
-  margin: 2rem 0;
-}
-
-.article-content pre code {
-  background: none;
-  padding: 0;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* Images within articles */
-.article-content img {
-  border-radius: 0.75rem;
-  margin: 2rem 0;
-  max-width: 100%;
-  height: auto;
-}
-
-/* HubSpot Form Container — the lead magnet card */
-.article-content .not-prose {
-  all: unset;
-  display: block;
-}
-
-.article-content .hs-form-frame,
-.article-content div:has(> .hs-form-frame) {
-  margin: 3rem 0;
-  padding: 2.5rem;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgba(74, 222, 128, 0.04), rgba(74, 222, 128, 0.01));
-  border: 1px solid rgba(74, 222, 128, 0.12);
-  position: relative;
-}
-
-/* First paragraph/heading before the form (the CTA text) */
-.article-content .not-prose + .hs-form-frame,
-.article-content div.not-prose {
-  margin: 3rem 0;
-  padding: 2.5rem;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgba(74, 222, 128, 0.04), rgba(74, 222, 128, 0.01));
-  border: 1px solid rgba(74, 222, 128, 0.12);
-}
-
-/* FAQ section styling — when H2 contains "FAQ" */
-.article-content h3 + p,
-.article-content h3 + p + p {
-  /* Normal styling, no special treatment needed */
-}
-
-/* Make the first paragraph after the title (the intro/lede) slightly larger */
-.article-content > p:first-child {
-  font-size: 1.15rem;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-
-/* Lead Magnet Card */
-.article-content .lead-magnet-card {
-  margin: 3.5rem 0;
-  padding: 2.5rem;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgba(74, 222, 128, 0.05), rgba(74, 222, 128, 0.01));
-  border: 1px solid rgba(74, 222, 128, 0.15);
-  position: relative;
-  overflow: hidden;
-}
-
-.article-content .lead-magnet-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(to right, var(--color-green), transparent);
-  border-radius: 1rem 1rem 0 0;
-}
-
-.article-content .lead-magnet-card .lead-magnet-title {
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-}
-
-.article-content .lead-magnet-card .lead-magnet-description {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.95rem;
   line-height: 1.6;
-  margin-bottom: 1.5rem;
 }
 
-/* HubSpot form overrides inside lead magnet card */
-.article-content .lead-magnet-card .hs-form-frame {
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: none;
-  border-radius: 0;
-}
+/* Wordmarks inside sentences: prefix takes the text colour, suffix the brand accent. */
+.wm { letter-spacing: -0.04em; white-space: nowrap; }
+.wm-p { font-weight: 900; }
 
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-emerald-deep); }
+.dark .eyebrow { color: #6EE7B7; }
 
-/* ===== HubSpot Form Style Overrides ===== */
+.h1 { font-size: clamp(40px, 6.2vw, 68px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+.h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+.h3 { font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; }
+.lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--color-body); }
+.dark .lead { color: #CBD5E1; }
 
-/* Target HubSpot's rendered form inside our lead magnet card */
-.article-content .lead-magnet-card form,
-.article-content .lead-magnet-card .hs-form,
-.article-content .lead-magnet-card .hs-form-private {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
+.sec { padding: 104px 0; }
+@media (max-width: 768px) { .sec { padding: 64px 0; } }
+.sec-mist { background: var(--color-mist); }
+.dark { background: var(--color-ink); color: #FFFFFF; }
 
-/* Input fields */
-.article-content .lead-magnet-card input[type="text"],
-.article-content .lead-magnet-card input[type="email"],
-.article-content .lead-magnet-card input[type="tel"],
-.article-content .lead-magnet-card input[type="number"],
-.article-content .lead-magnet-card textarea,
-.article-content .lead-magnet-card select,
-.article-content .lead-magnet-card .hs-input {
-  width: 100%;
-  padding: 0.875rem 1rem;
-  border-radius: 0.625rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.3);
-  color: #fff;
-  font-size: 0.95rem;
-  font-family: var(--font-sans);
-  transition: border-color 0.2s, box-shadow 0.2s;
-  outline: none;
-}
+/* Buttons: emerald with core text (7.9:1 contrast). */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 14px 22px; font-weight: 700; font-size: 16px; line-height: 1; transition: background .15s, border-color .15s, transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--color-emerald); color: var(--color-ink); }
+.btn-primary:hover { background: #34D399; }
+.btn-ghost { border: 1.5px solid var(--color-line); color: var(--color-ink); background: #FFFFFF; }
+.btn-ghost:hover { border-color: var(--color-ink); }
+.dark .btn-ghost { background: transparent; color: #FFFFFF; border-color: #334155; }
+.dark .btn-ghost:hover { border-color: #FFFFFF; }
+.btn-sm { padding: 10px 16px; font-size: 14px; }
 
-.article-content .lead-magnet-card input[type="text"]:focus,
-.article-content .lead-magnet-card input[type="email"]:focus,
-.article-content .lead-magnet-card input[type="tel"]:focus,
-.article-content .lead-magnet-card input[type="number"]:focus,
-.article-content .lead-magnet-card textarea:focus,
-.article-content .lead-magnet-card select:focus,
-.article-content .lead-magnet-card .hs-input:focus {
-  border-color: var(--color-green);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
-}
+.card { min-width: 0; background: #FFFFFF; border: 1px solid var(--color-line); border-radius: 16px; padding: 28px; }
+.dark .card { background: #111C33; border-color: #1E293B; }
+.check { display: flex; gap: 10px; align-items: flex-start; }
+.check::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 999px; background: var(--color-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23047857' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
 
-.article-content .lead-magnet-card input::placeholder,
-.article-content .lead-magnet-card textarea::placeholder {
-  color: rgba(255, 255, 255, 0.35);
-}
+/* Asset slots: shown on staging until the real image or video is in. */
+.slot { border: 2px dashed #CBD5E1; border-radius: 16px; background: repeating-linear-gradient(135deg, #F8FAFC 0 14px, #F1F5F9 14px 28px); color: var(--color-soft); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-size: 14px; }
+.dark .slot { background: repeating-linear-gradient(135deg, #111C33 0 14px, #0F1A30 14px 28px); border-color: #334155; color: #94A3B8; }
 
-/* Labels */
-.article-content .lead-magnet-card label,
-.article-content .lead-magnet-card .hs-form-field > label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-bottom: 0.25rem;
-  display: block;
-}
+/* Menu (no JavaScript): hover/focus panels on desktop, a checkbox-driven drawer on phones. */
+.nav-item { position: relative; }
+.nav-panel { position: absolute; top: 100%; left: -16px; padding-top: 12px; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.nav-item:hover .nav-panel, .nav-item:focus-within .nav-panel { opacity: 1; visibility: visible; transform: none; }
+#menu-toggle:checked ~ .drawer { display: block; }
+.drawer { display: none; }
 
-/* Submit button */
-.article-content .lead-magnet-card input[type="submit"],
-.article-content .lead-magnet-card button[type="submit"],
-.article-content .lead-magnet-card .hs-button {
-  width: 100%;
-  padding: 0.9rem 2rem;
-  border-radius: 0.625rem;
-  border: none;
-  background: var(--color-green);
-  color: #000;
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
-}
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
 
-.article-content .lead-magnet-card input[type="submit"]:hover,
-.article-content .lead-magnet-card button[type="submit"]:hover,
-.article-content .lead-magnet-card .hs-button:hover {
-  background: #3fcf72;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(74, 222, 128, 0.3);
-}
+.prose-forrestry { --tw-prose-body: #334155; --tw-prose-headings: #0F172A; --tw-prose-links: #047857; --tw-prose-bold: #0F172A; }
 
-.article-content .lead-magnet-card input[type="submit"]:active,
-.article-content .lead-magnet-card button[type="submit"]:active,
-.article-content .lead-magnet-card .hs-button:active {
-  transform: translateY(0);
-}
-
-/* Error messages */
-.article-content .lead-magnet-card .hs-error-msgs,
-.article-content .lead-magnet-card .hs-error-msg {
-  color: #f87171;
-  font-size: 0.8rem;
-  margin-top: 0.25rem;
-}
-
-/* Field groups */
-.article-content .lead-magnet-card .hs-form-field {
-  margin-bottom: 0.5rem;
-}
-
-/* Legal consent / GDPR text */
-.article-content .lead-magnet-card .legal-consent-container,
-.article-content .lead-magnet-card .hs-richtext {
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-/* Hide HubSpot branding if present */
-.article-content .lead-magnet-card .hs-form__virality-link {
-  display: none;
-}
-
-/* Submitted message */
-.article-content .lead-magnet-card .submitted-message {
-  color: var(--color-green);
-  font-size: 1rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 1rem 0;
-}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+.prose table { display: block; overflow-x: auto; max-width: 100%; }

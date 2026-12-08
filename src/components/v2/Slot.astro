@@ -1,0 +1,8 @@
+---
+/** Where an image or video goes (see docs/website-v2/03_ASSETS.md). Shows the brief until the asset is in. */
+interface Props { id: string; what: string; ratio?: string; class?: string }
+const { id, what, ratio = '16/10', class: cls = '' } = Astro.props
+---
+<div class={`slot ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={what}>
+  <span><strong class="block text-ink/70">{id}</strong>{what}</span>
+</div>

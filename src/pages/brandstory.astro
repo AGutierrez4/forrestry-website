@@ -1,0 +1,60 @@
+---
+import Site from '../layouts/Site.astro'
+import Hero from '../components/v2/Hero.astro'
+import Head from '../components/v2/Head.astro'
+import Cards from '../components/v2/Cards.astro'
+import Steps from '../components/v2/Steps.astro'
+import Feature from '../components/v2/Feature.astro'
+import Faq from '../components/v2/Faq.astro'
+import Cta from '../components/v2/Cta.astro'
+import Honest from '../components/v2/Honest.astro'
+import WorksWith from '../components/v2/WorksWith.astro'
+import PriceStrip from '../components/v2/PriceStrip.astro'
+import Slot from '../components/v2/Slot.astro'
+---
+<Site title="BrandStory by Forrestry | A website built around your customer’s story" description="A complete, story-led website on your own domain: your customer as the hero, your business as the guide, forms that feed your contacts, and a blog fed by your articles. Included in every Forrestry plan.">
+  <Hero app="brandstory" role="Website" title="A website that makes your customer the hero." sub="BrandStory interviews you about who you help and how, then builds a complete site around their story, in a design that doesn’t look like a template." secondary={['How Forrestry works', '/how-it-works']}>
+    <div class="mt-14"><Slot id="B1 · loop, 15 s" what="The interview, then the site appearing, then one Site Partner change." /></div>
+  </Hero>
+  <section class="sec sec-mist">
+    <div class="wrap">
+      <Head eyebrow="The problem" title="Most small-business sites lose the visitor in seconds." />
+      <Cards items={[
+        { title: 'Sites about you, not them', body: 'Visitors leave because the page talks about the business instead of their problem.' },
+        { title: 'Template sameness', body: 'The same hero, the same three cards, the same stock photos.' },
+        { title: 'A site that’s a dead end', body: 'Contact forms that land in an inbox nobody checks.' },
+      ]} />
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <Head eyebrow="How it works" title="From interview to live site." />
+      <Steps items={[
+        { title: 'The interview', body: 'A guided chat about your customer, their problem, your plan and what success looks like for them.' },
+        { title: 'Pick a direction', body: 'Choose one of six design directions, or let BrandStory pick for you.' },
+        { title: 'Build and refine', body: 'BrandStory builds the whole site. Ask the Site Partner for changes in plain words, edit text directly, and swap photos from your library.' },
+        { title: 'Publish', body: 'One click puts it live. Connect your own domain, and every form sends to your Forrestry contacts.' },
+      ]} />
+      <div class="mt-10"><Slot id="B2 · six directions" what="The same business in all six design directions, in phone frames." ratio="21/9" /></div>
+    </div>
+  </section>
+  <section class="sec sec-mist">
+    <div class="wrap space-y-24">
+      <Feature title="Change anything by asking." body="Tell the Site Partner what you want, like “make the hero about fleet owners”, and it changes the site. Edit text directly, swap photos from your media library, or try another style version and compare before you choose." asset={['B3 · loop, 8 s', 'Make the hero about fleet owners, and the hero changes.']} />
+      <Feature flip title="Built to be found, and to work." bullets={['**Forms to your contacts:** one click creates a matching Forrestry form for any site form.', '**A blog fed by AudienceAnswered:** articles appear under /blog in your site’s look and join your sitemap.', '**Checks before you publish:** forms that aren’t connected, broken links, a phone number or address that differs between pages, leftover sample text and images without descriptions.', '**Your own domain**, with the exact records to add shown for you.', '**Your code, if you want it:** download the site any time.']} asset={['B4 · screenshot', 'The Publish menu with a connected domain, next to the Forms panel.']} />
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap space-y-8">
+      <Honest body="BrandStory only uses testimonials from your Proof Library. No proof yet? The site simply doesn’t show testimonials until you add real ones." />
+      <WorksWith items={['Uses your Brand Kit, Proof Library and photos.', 'Sends every form to your Forrestry OTM Sales Platform.', 'Publishes your AudienceAnswered articles as its blog.']} />
+      <PriceStrip />
+    </div>
+  </section>
+  <Faq items={[
+    ['Can I use my own domain?', 'Yes. BrandStory shows the exact records to add.'],
+    ['Can I edit it myself?', 'Yes: by asking the Site Partner, by editing text directly, or by downloading the code.'],
+    ['What if I have more than one business?', 'Each business is its own brand with its own Brand Kit and site. Pro covers 5 brands.'],
+  ]} />
+  <Cta title="Give your buyers a reason to stay." />
+</Site>

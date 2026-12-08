@@ -1,189 +1,47 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
-import BlogLeadForm from '../../components/BlogLeadForm'
+import Site from '../../layouts/Site.astro'
+import Cta from '../../components/v2/Cta.astro'
+import B from '../../components/v2/B.astro'
 import { getCollection, render } from 'astro:content'
-
 export async function getStaticPaths() {
-  const posts = await getCollection('blog')
-  return posts.map((post) => ({
-    params: { id: post.id },
-    props: { post },
-  }))
+  const posts = await getCollection('blog', ({ data }) => !data.draft)
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }))
 }
-
 const { post } = Astro.props
 const { Content } = await render(post)
-
-const formattedDate = post.data.publishDate.toLocaleDateString('en-US', {
-  year: 'numeric', month: 'long', day: 'numeric',
-})
-
-const isoDate = post.data.publishDate.toISOString().split('T')[0]
-const readingTime = Math.ceil(post.body.split(/\s+/).length / 230)
-
-// Article Schema
-const articleSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": post.data.title,
-  "author": {
-    "@type": "Person",
-    "name": post.data.author,
-    "jobTitle": "Founder",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Forrestry.ai"
-    }
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Forrestry.ai"
-  },
-  "datePublished": isoDate,
-  "description": post.data.description,
-  "image": post.data.heroImage ? {
-    "@type": "ImageObject",
-    "url": `https://www.forrestry.ai${post.data.heroImage}`,
-    "width": 1200,
-    "height": 630
-  } : undefined,
-  "wordCount": post.body.split(/\s+/).length,
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": `https://www.forrestry.ai/learning-center/${post.id}`
-  }
-})
-
-// FAQ Schema (only if post has faq data)
-const faqSchema = post.data.faq ? JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": post.data.faq.map(item => ({
-    "@type": "Question",
-    "name": item.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": item.answer
-    }
-  }))
-}) : null
-
-// BreadcrumbList Schema
-const breadcrumbSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://www.forrestry.ai/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Learning Center",
-      "item": "https://www.forrestry.ai/learning-center/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": post.data.title
-    }
-  ]
-})
+const d = post.data
+const date = d.publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+const minutes = Math.ceil((post.body ?? '').split(/\s+/).length / 230)
+const site = 'https://www.forrestry.ai'
+const schema: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, datePublished: d.publishDate.toISOString().slice(0, 10), author: { '@type': 'Person', name: d.author, jobTitle: 'Founder' }, publisher: { '@type': 'Organization', name: 'Forrestry' }, image: d.heroImage ? `${site}${d.heroImage}` : undefined, mainEntityOfPage: `${site}/learning-center/${post.id}` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Learning Center', item: `${site}/learning-center` }, { '@type': 'ListItem', position: 2, name: d.title, item: `${site}/learning-center/${post.id}` }] },
+]
+if (d.faq) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) })
 ---
-
-<BaseLayout title={`${post.data.title} | Learning Center`} description={post.data.description} ogImage={post.data.heroImage}>
-  <script type="application/ld+json" set:html={articleSchema} slot="head" />
-  {faqSchema && <script type="application/ld+json" set:html={faqSchema} slot="head" />}
-  <script type="application/ld+json" set:html={breadcrumbSchema} slot="head" />
-  <Navbar client:load links={[{label:'Product',href:'/#studio'},{label:'Learning Center',href:'/learning-center'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'}]} ctaText="Claim Founders Spot" ctaHref="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02" signInHref="https://app.funnelstudio.forrestry.ai" logoHref="/" />
-
-  <article class="pt-28 pb-24">
-    <!-- Breadcrumb -->
-    <div class="max-w-[800px] mx-auto px-6 mb-8">
-      <nav>
-        <a href="/learning-center" class="text-green text-sm font-medium no-underline hover:underline inline-flex items-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Learning Center
-        </a>
-      </nav>
-    </div>
-
-    <!-- Hero Section -->
-    <header class="max-w-[800px] mx-auto px-6 mb-12">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="inline-block px-3 py-1 rounded-full bg-green/10 text-green text-xs font-semibold tracking-wide uppercase">{post.data.category}</span>
-        <span class="text-muted/60 text-xs">·</span>
-        <span class="text-muted/60 text-xs">{readingTime} min read</span>
+<Site title={`${d.title} | Forrestry Learning Center`} description={d.description} ogImage={d.heroImage} schema={schema}>
+  <article class="wrap max-w-3xl pt-16 pb-20">
+    <a href="/learning-center" class="text-sm font-semibold text-emerald-deep hover:underline">← Learning Center</a>
+    <p class="eyebrow mt-8">{d.category}</p>
+    <h1 class="mt-4 text-[clamp(32px,5vw,48px)] font-extrabold leading-[1.1] tracking-tight"><B t={d.title} /></h1>
+    <p class="mt-5 text-soft">{d.author} · {date} · {minutes} min read</p>
+    {d.heroImage && <img src={d.heroImage} alt="" class="mt-10 w-full rounded-2xl" />}
+    <div class="prose prose-lg prose-forrestry mt-10 max-w-none"><Content /></div>
+    {d.leadMagnet && (
+      <div class="card mt-12 bg-mint border-emerald-200">
+        <p class="h3">{d.leadMagnet.title}</p>
+        <p class="mt-2 text-body">{d.leadMagnet.description}</p>
+        <a href={d.leadMagnet.downloadUrl} class="btn btn-primary mt-5" rel="noopener">{d.leadMagnet.buttonText}</a>
       </div>
-      <h1 class="text-[clamp(1.75rem,4.5vw,2.75rem)] font-extrabold leading-[1.15] mb-6">{post.data.title}</h1>
-      <p class="text-muted text-lg leading-relaxed mb-6">{post.data.description}</p>
-      <div class="flex items-center gap-3 text-sm">
-        <div class="w-8 h-8 rounded-full bg-green/20 flex items-center justify-center">
-          <span class="text-green font-bold text-xs">AG</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-white font-medium text-sm">{post.data.author}</span>
-          <time datetime={post.data.publishDate.toISOString()} class="text-muted/60 text-xs">{formattedDate}</time>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Image -->
-    {post.data.heroImage && (
-      <div class="max-w-[900px] mx-auto px-6 mb-14">
-        <div class="rounded-2xl overflow-hidden border border-white/[0.06]">
-          <img
-            src={post.data.heroImage}
-            alt={post.data.title}
-            class="w-full h-auto object-cover"
-            loading="eager"
-          />
+    )}
+    {d.faq && (
+      <div class="mt-14">
+        <h2 class="text-2xl font-bold">Questions</h2>
+        <div class="mt-4 divide-y divide-line border-y border-line">
+          {d.faq.map((f) => <details class="py-5"><summary class="text-lg font-semibold">{f.question}</summary><p class="mt-3 text-body">{f.answer}</p></details>)}
         </div>
       </div>
     )}
-
-    <!-- Article Body -->
-    <div class="max-w-[800px] mx-auto px-6">
-      <div class="bg-[#111111] border border-[#1f1f1f] rounded-2xl p-8 md:p-12 shadow-[0_0_80px_rgba(0,0,0,0.4)]">
-        <div class="article-content">
-          <Content />
-        </div>
-
-        <!-- Lead Magnet Form (inside the content card) -->
-        {post.data.leadMagnet && (
-          <div class="mt-14">
-            <BlogLeadForm
-              client:visible
-              title={post.data.leadMagnet.title}
-              description={post.data.leadMagnet.description}
-              buttonText={post.data.leadMagnet.buttonText}
-              downloadUrl={post.data.leadMagnet.downloadUrl}
-            />
-          </div>
-        )}
-      </div>
-    </div>
-
-    <!-- Bottom CTA -->
-    <div class="max-w-[800px] mx-auto px-6 mt-20">
-      <div class="relative rounded-2xl bg-gradient-to-br from-[#059669] via-[#047857] to-[#065F46] p-10 sm:p-16 text-center overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,255,255,0.1),_transparent_60%)]"></div>
-        <div class="relative z-10">
-          <h3 class="text-2xl font-bold text-white mb-3">Ready to launch your funnel?</h3>
-          <p class="text-white/80 text-base mb-8 max-w-md mx-auto leading-relaxed">Funnel Studio turns one conversation into a complete funnel ecosystem. Strategy, copy, emails, ads, all from one Brain Dump.</p>
-          <a href="https://buy.stripe.com/fZu28s3GX5zZaUk3HwfrW02" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#047857] font-bold text-base no-underline shadow-lg hover:bg-white/90 hover:scale-[1.02] transition-all">
-            Get Access to Funnel Studio — $97/mo
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
   </article>
-
-  <Footer links={[{label:'Product',href:'/#studio'},{label:'Learning Center',href:'/learning-center'},{label:'Pricing',href:'/pricing'},{label:'About',href:'/about'},{label:'Privacy',href:'/privacy'},{label:'Terms',href:'/terms'}]} tagline="Stop Building. Start Launching." />
-</BaseLayout>
+  <Cta title="Put this to work in your next launch." />
+</Site>

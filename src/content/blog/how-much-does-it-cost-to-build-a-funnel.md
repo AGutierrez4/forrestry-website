@@ -1,6 +1,6 @@
 ---
 title: "How Much Does It Cost to Build a Funnel? The Real Numbers for 2026"
-description: "Complete breakdown of funnel build costs in 2026. Real pricing for DIY, hiring a copywriter, hiring an agency, and using AI tools — plus the cost nobody talks about."
+description: "Complete breakdown of funnel build costs in 2026. Real pricing for DIY, hiring a copywriter, hiring an agency, and using AI tools, plus the cost nobody talks about."
 publishDate: 2026-05-01
 author: "Andrew Gutierrez"
 category: "Pricing & Costs"

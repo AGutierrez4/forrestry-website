@@ -1,0 +1,35 @@
+---
+import Site from '../../layouts/Site.astro'
+import Hero from './Hero.astro'
+import Head from './Head.astro'
+import Slot from './Slot.astro'
+import Cta from './Cta.astro'
+import PriceStrip from './PriceStrip.astro'
+import B from './B.astro'
+import Mark from './Mark.astro'
+import type { AppId } from '../../lib/brand'
+interface Props { title: string; description: string; eyebrow: string; h1: string; sub: string; asset: [string, string]; gains: { t: string; b: string; app: AppId }[]; cta: string; primary?: [string, string]; secondary?: [string, string]; extra?: string }
+const p = Astro.props
+---
+<Site title={p.title} description={p.description}>
+  <Hero eyebrow={p.eyebrow} title={p.h1} sub={p.sub} primary={p.primary} secondary={p.secondary ?? ['See pricing', '/pricing']}>
+    <div class="mt-14"><Slot id={p.asset[0]} what={p.asset[1]} /></div>
+  </Hero>
+  <section class="sec sec-mist">
+    <div class="wrap">
+      <Head title="What changes for you" />
+      <div class="grid gap-5 md:grid-cols-2">
+        {p.gains.map((g) => (
+          <div class="card">
+            <Mark id={g.app} size={28} byline={false} />
+            <h3 class="h3 mt-4"><B t={g.t} /></h3>
+            <p class="mt-2 text-body"><B t={g.b} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <slot />
+  <section class="sec"><div class="wrap"><PriceStrip /></div></section>
+  <Cta title={p.cta} primary={p.primary} />
+</Site>

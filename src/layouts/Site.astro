@@ -1,0 +1,41 @@
+---
+import '../styles/globals.css'
+import Nav from '../components/v2/Nav.astro'
+import Footer from '../components/v2/Footer.astro'
+interface Props { title: string; description: string; ogImage?: string; schema?: object[] }
+const { title, description, ogImage = '/logo.png', schema = [] } = Astro.props
+const site = 'https://www.forrestry.ai'
+const canonical = new URL(Astro.url.pathname, site).href
+const og = ogImage.startsWith('http') ? ogImage : new URL(ogImage, site).href
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Forrestry', alternateName: 'forrestry.ai', url: site, logo: `${site}/logo.png`, email: 'support@forrestry.ai', founder: { '@type': 'Person', name: 'Andrew Gutierrez' } }
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Forrestry" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import B from './B.astro'
+import { GET_STARTED } from '../../lib/brand'
+interface Props { title: string; body?: string; primary?: [string, string]; secondary?: [string, string] }
+const { title, body, primary = ['Get started', GET_STARTED], secondary } = Astro.props
+---
+<section class="dark sec">
+  <div class="wrap text-center">
+    <h2 class="h2 mx-auto max-w-3xl"><B t={title} /></h2>
+    {body && <p class="lead mx-auto mt-5 max-w-2xl"><B t={body} /></p>}
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href={primary[1]} class="btn btn-primary">{primary[0]}</a>
+      {secondary && <a href={secondary[1]} class="btn btn-ghost">{secondary[0]}</a>}
+    </div>
+    <p class="mt-5 text-sm text-slate-400">Every product included · 14-day money-back guarantee · Cancel any time</p>
+  </div>
+</section>

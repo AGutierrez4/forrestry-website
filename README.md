@@ -1,6 +1,8 @@
 # Forrestry.ai Marketing Website
 
-Marketing site for Forrestry.ai and Funnel Studio. Built with Astro 5, React 19, and Tailwind CSS 4.
+Marketing site for Forrestry: the one-to-many sales platform (OTM Sales Platform, FunnelStudio, AudienceAnswered, BrandStory). Built with Astro 5 and Tailwind CSS 4; pages are static HTML (v2 plan and copy: docs/website-v2/).
+
+Branches: `main` deploys to https://www.forrestry.ai; `staging` deploys to https://www.forrestry.dev (Vercel login, never indexed). Staging env: PUBLIC_ACCOUNT_ORIGIN, PUBLIC_CONTACT_FORM_URL, PUBLIC_STAGING=1.
 
 ## Quick Start
 

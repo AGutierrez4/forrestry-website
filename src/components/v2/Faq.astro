@@ -1,0 +1,20 @@
+---
+import B from './B.astro'
+interface Props { items: [string, string][]; title?: string }
+const { items, title = 'Questions, answered' } = Astro.props
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*/g, '') } })) }
+---
+<section class="sec">
+  <div class="wrap grid gap-10 md:grid-cols-[1fr_2fr]">
+    <h2 class="h2">{title}</h2>
+    <div class="divide-y divide-line border-y border-line">
+      {items.map(([q, a]) => (
+        <details class="group py-5">
+          <summary class="flex items-start justify-between gap-6 text-lg font-semibold"><span><B t={q} /></span><span class="faq-plus mt-1 text-2xl leading-none text-emerald-deep transition-transform" aria-hidden="true">+</span></summary>
+          <p class="mt-3 text-body"><B t={a} /></p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

@@ -1,0 +1,11 @@
+---
+/** A section heading: eyebrow, title and lead. */
+import B from './B.astro'
+interface Props { eyebrow?: string; title: string; lead?: string; center?: boolean }
+const { eyebrow, title, lead, center = false } = Astro.props
+---
+<div class={`max-w-3xl ${center ? 'mx-auto text-center' : ''} mb-12`}>
+  {eyebrow && <p class="eyebrow mb-4"><B t={eyebrow} /></p>}
+  <h2 class="h2"><B t={title} /></h2>
+  {lead && <p class="lead mt-5"><B t={lead} /></p>}
+</div>

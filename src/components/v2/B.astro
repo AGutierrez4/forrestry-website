@@ -1,0 +1,10 @@
+---
+/** Text with every brand and product name drawn as its wordmark, and **bold** kept. */
+import { APPS, splitBrand } from '../../lib/brand'
+interface Props { t: string }
+const parts = splitBrand(Astro.props.t)
+const bold = (s: string) => s.split(/(\*\*[^*]+\*\*)/g).map((x) => (x.startsWith('**') ? { b: x.slice(2, -2) } : { s: x }))
+---
+{parts.map((p) => 'app' in p
+  ? <span class="wm" aria-label={APPS[p.app].name}><span class="wm-p">{APPS[p.app].prefix}</span><span style={`font-weight:${APPS[p.app].suffixWeight};color:${APPS[p.app].accent}`}>{APPS[p.app].suffix}</span></span>
+  : bold(p.text).map((x) => ('b' in x ? <strong>{x.b}</strong> : x.s)))}

@@ -1,0 +1,82 @@
+---
+import Mark from './Mark.astro'
+import B from './B.astro'
+import { APPS, GET_STARTED, SIGN_IN } from '../../lib/brand'
+const products = [
+  { id: 'forrestry', title: 'Forrestry OTM Sales Platform', line: 'Contacts, email, forms, payments', href: '/sales-platform' },
+  { id: 'funnelstudio', title: 'FunnelStudio', line: 'Launch: offer, funnel, webinar, emails', href: '/funnelstudio' },
+  { id: 'audienceanswered', title: 'AudienceAnswered', line: 'Authority: answers that earn trust', href: '/audienceanswered' },
+  { id: 'brandstory', title: 'BrandStory', line: 'Website: your story, your domain', href: '/brandstory' },
+] as const
+const who = [
+  { t: 'Coaches', href: '/for/coaches', line: 'Webinars and challenges that enrol' },
+  { t: 'Consultants', href: '/for/consultants', line: 'Workshops that book strategy sessions' },
+  { t: 'Vibe coders', href: '/for/vibe-coders', line: 'Launch and sell the app you built' },
+  { t: 'Agencies', href: '/for/agencies', line: 'Every client brand, one account' },
+]
+const path = Astro.url.pathname
+---
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-line">
+  <input type="checkbox" id="menu-toggle" class="peer sr-only" />
+  <div class="wrap flex h-16 items-center gap-8">
+    <a href="/" aria-label="Forrestry home" class="shrink-0"><Mark id="forrestry" size={32} /></a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-ink" aria-label="Main">
+      <div class="nav-item">
+        <button class="py-5 hover:text-emerald-deep" aria-haspopup="true">Products</button>
+        <div class="nav-panel">
+          <div class="w-[620px] rounded-2xl border border-line bg-white p-6 shadow-xl grid grid-cols-2 gap-x-6 gap-y-1">
+            <a href="/how-it-works" class="col-span-2 mb-2 rounded-xl bg-mint px-4 py-3 hover:bg-emerald-100">
+              <span class="block font-semibold"><B t="How Forrestry works" /></span>
+              <span class="block text-sm text-body">Four products, one business brain</span>
+            </a>
+            {products.map((p) => (
+              <a href={p.href} class="rounded-xl px-4 py-3 hover:bg-mist">
+                <span class="block font-semibold"><B t={p.title} /></span>
+                <span class="block text-sm text-body">{p.line}</span>
+              </a>
+            ))}
+            <p class="col-span-2 mt-3 border-t border-line pt-3 text-sm text-soft">Every product is included in every plan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="py-5 hover:text-emerald-deep" aria-haspopup="true">Solutions</button>
+        <div class="nav-panel">
+          <div class="w-[420px] rounded-2xl border border-line bg-white p-6 shadow-xl">
+            <p class="eyebrow mb-2 px-4">By who you are</p>
+            {who.map((w) => (
+              <a href={w.href} class="block rounded-xl px-4 py-3 hover:bg-mist">
+                <span class="block font-semibold">{w.t}</span>
+                <span class="block text-sm text-body">{w.line}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <a href="/pricing" class={`py-5 hover:text-emerald-deep ${path.startsWith('/pricing') ? 'text-emerald-deep' : ''}`}>Pricing</a>
+      <a href="/learning-center" class={`py-5 hover:text-emerald-deep ${path.startsWith('/learning-center') ? 'text-emerald-deep' : ''}`}>Learning Center</a>
+      <a href="/about" class={`py-5 hover:text-emerald-deep ${path.startsWith('/about') ? 'text-emerald-deep' : ''}`}>About</a>
+    </nav>
+    <div class="ml-auto hidden lg:flex items-center gap-3">
+      <a href={SIGN_IN} class="px-3 py-2 text-[15px] font-medium hover:text-emerald-deep">Sign in</a>
+      <a href={GET_STARTED} class="btn btn-primary btn-sm">Get started</a>
+    </div>
+    <label for="menu-toggle" class="ml-auto lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line cursor-pointer" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </label>
+  </div>
+  <div class="drawer lg:hidden border-t border-line bg-white max-h-[calc(100vh-64px)] overflow-y-auto">
+    <div class="wrap py-4 space-y-1">
+      <a href="/how-it-works" class="block rounded-lg px-3 py-3 font-semibold"><B t="How Forrestry works" /></a>
+      {products.map((p) => <a href={p.href} class="block rounded-lg px-3 py-3"><span class="font-semibold"><B t={p.title} /></span><span class="block text-sm text-body">{p.line}</span></a>)}
+      <p class="eyebrow px-3 pt-4 pb-1">Solutions</p>
+      {who.map((w) => <a href={w.href} class="block rounded-lg px-3 py-2.5 font-medium">{w.t}</a>)}
+      <div class="border-t border-line my-3"></div>
+      <a href="/pricing" class="block rounded-lg px-3 py-2.5 font-medium">Pricing</a>
+      <a href="/learning-center" class="block rounded-lg px-3 py-2.5 font-medium">Learning Center</a>
+      <a href="/about" class="block rounded-lg px-3 py-2.5 font-medium">About</a>
+      <a href={SIGN_IN} class="block rounded-lg px-3 py-2.5 font-medium">Sign in</a>
+      <a href={GET_STARTED} class="btn btn-primary w-full mt-3">Get started</a>
+    </div>
+  </div>
+</header>
