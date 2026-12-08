@@ -1,4 +1,5 @@
 # Forrestry website v2: sitemap
+**Built on staging 2026-12-08** (www.forrestry.dev). Changes from this plan, per the owner's decisions: the overview page is `/how-it-works`, the CRM page is `/sales-platform` and is named "Forrestry OTM Sales Platform" (forrestry.ai wordmark + "OTM Sales Platform"), every brand and product name is drawn as its wordmark, the masterclass pages are retired (redirect to /), monthly billing only, and the 14-day refund stays. Live check: `docs/website-v2/sitev2.mjs`.
 Phase 1 is the launch set: everything a buyer needs to understand Forrestry, trust it and pay for it. Phase 2 adds pages that bring in search traffic and proof once the platform is live.
 
 ## Navigation
