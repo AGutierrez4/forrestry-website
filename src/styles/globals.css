@@ -59,6 +59,7 @@ main[data-accent=brandstory] { --btn: #FB923C; --btn-hover: #FDBA74; --btn-text:
 @media (max-width: 768px) { .sec { padding: 64px 0; } }
 .sec-mist { background: var(--color-mist); }
 .dark { background: var(--color-ink); color: #FFFFFF; }
+.cta-panel { background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--btn) 24%, transparent) 0%, transparent 70%), var(--color-ink); }
 
 /* Buttons: emerald with core text (7.9:1 contrast). */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 14px 22px; font-weight: 700; font-size: 16px; line-height: 1; transition: background .15s, border-color .15s, transform .15s; }

@@ -8,6 +8,7 @@ import Mark from '../components/v2/Mark.astro'
 import B from '../components/v2/B.astro'
 import Honest from '../components/v2/Honest.astro'
 import Cta from '../components/v2/Cta.astro'
+import PlanCards from '../components/v2/PlanCards.astro'
 import { APPS, GET_STARTED, PRICES, TALK } from '../lib/brand'
 
 const loop = [
@@ -131,14 +132,23 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 
   <section class="sec sec-mist">
     <div class="wrap">
-      <Head center eyebrow="Pricing" title="One subscription. Everything included." />
-      <div class="grid gap-5 md:grid-cols-3">
-        <div class="card"><p class="font-semibold">Pro</p><p class="mt-2 text-4xl font-extrabold tracking-tight">${PRICES.pro}<span class="text-base font-medium text-soft">/mo</span></p><p class="mt-2 text-body">Up to 5 brands</p></div>
-        <div class="card border-ink"><p class="font-semibold">Pro+</p><p class="mt-2 text-4xl font-extrabold tracking-tight">${PRICES.plus}<span class="text-base font-medium text-soft">/mo</span></p><p class="mt-2 text-body">Up to 10 brands</p></div>
-        <div class="card"><p class="font-semibold">Agency</p><p class="mt-2 text-4xl font-extrabold tracking-tight">Custom</p><p class="mt-2 text-body">More than 10 brands · <a href={TALK} class="font-semibold text-accent hover:underline">Talk to us</a></p></div>
+      <Head center eyebrow="Pricing" title="One subscription. Everything included." lead="Every plan includes all four products. Plans differ only by how many brands (businesses) you run, and there’s no fee on your sales." />
+      <PlanCards />
+      <div class="mt-10 card">
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-semibold">In every plan</p>
+          <a href="/pricing" class="font-semibold text-accent hover:underline">See full pricing →</a>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((p) => (
+            <a href={p.href} class="rounded-xl border border-line px-4 py-3 hover:border-ink">
+              <Mark id={p.id} size={26} byline={false} />
+              <span class="mt-2 block text-sm text-body">{APPS[p.id].role}</span>
+            </a>
+          ))}
+        </div>
       </div>
-      <p class="mt-8 text-center text-body"><B t="Every plan includes the Forrestry OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory. 14-day money-back guarantee." /></p>
-      <div class="mt-6 flex justify-center gap-3"><a href="/pricing" class="btn btn-ghost">See pricing</a><a href={GET_STARTED} class="btn btn-primary">Get started</a></div>
+      <p class="mt-8 text-center text-body">A brand is one business with its own Brand Kit, sending domain, contacts, funnels, and website. 14-day money-back guarantee; billed monthly; cancel any time.</p>
     </div>
   </section>
 

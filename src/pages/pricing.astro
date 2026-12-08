@@ -5,19 +5,9 @@ import Faq from '../components/v2/Faq.astro'
 import Cta from '../components/v2/Cta.astro'
 import Slot from '../components/v2/Slot.astro'
 import B from '../components/v2/B.astro'
-import Mark from '../components/v2/Mark.astro'
-import { GET_STARTED, PRICES, TALK } from '../lib/brand'
-const plans = [
-  { name: 'Pro', price: `$${PRICES.pro}`, per: '/mo', who: 'For a coach, consultant, or founder with one or a few businesses.', items: ['Up to 5 brands', 'All four Forrestry products', 'Your own sending domain, website domain, and Stripe account'], cta: ['Get started', GET_STARTED], top: false },
-  { name: 'Pro+', price: `$${PRICES.plus}`, per: '/mo', who: 'For operators and small agencies running more businesses.', items: ['Up to 10 brands', 'Everything in Pro'], cta: ['Get started', GET_STARTED], top: true },
-  { name: 'Agency', price: 'Custom', per: '', who: 'For agencies running many client brands.', items: ['More than 10 brands', 'Everything in Pro+', 'Pricing to fit your client count'], cta: ['Talk to us', TALK], top: false },
-]
-const included = [
-  { id: 'forrestry', label: 'OTM Sales Platform', items: ['Contacts and pipeline', 'Funnel Kits', 'Broadcasts, automations, segments', 'Forms', 'Stripe checkout and payment plans', 'Brand Kit and Proof Library', 'Social Profiles'] },
-  { id: 'funnelstudio', label: '', items: ['Brain Dump and Blueprint', '7 funnel types', 'Designed pages', 'Webinar script and slides', 'Emails, ads, video scripts', 'Grading and Fix this', 'Hosting and your own domain'] },
-  { id: 'audienceanswered', label: '', items: ['Brand & Voice', 'Question bank', 'Expert interview', 'Trust check', 'Posts, video scripts, email', 'Planning calendar', 'Publish to your site'] },
-  { id: 'brandstory', label: '', items: ['Guided interview', '6 design directions', 'Site Partner edits', 'Media library', 'Forms to your contacts', 'Blog and your own domain', 'Download your code'] },
-] as const
+import PlanCards from '../components/v2/PlanCards.astro'
+import Included from '../components/v2/Included.astro'
+import { PRICES, TALK } from '../lib/brand'
 const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Forrestry', description: 'The one-to-many sales platform: OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory in one subscription.', offers: [{ '@type': 'Offer', name: 'Pro', price: PRICES.pro, priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro+', price: PRICES.plus, priceCurrency: 'USD' }] }
 ---
 <Site title="Forrestry pricing | Every product included, from $197/mo" description="One subscription includes the OTM Sales Platform, FunnelStudio, AudienceAnswered, and BrandStory. Plans differ only by how many brands you run. 14-day money-back guarantee." schema={[offers]}>
@@ -30,18 +20,15 @@ const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Fo
     </div>
   </section>
   <section class="pb-20">
-    <div class="wrap grid gap-6 md:grid-cols-3">
-      {plans.map((p) => (
-        <div class={`card flex flex-col ${p.top ? 'border-2 border-ink' : ''}`}>
-          <div class="flex items-center justify-between"><p class="text-lg font-bold">{p.name}</p>{p.top && <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-accent">Most room to grow</span>}</div>
-          <p class="mt-4 text-5xl font-extrabold tracking-tight">{p.price}<span class="text-lg font-medium text-soft">{p.per}</span></p>
-          <p class="mt-3 text-body">{p.who}</p>
-          <ul class="mt-6 space-y-3 text-body flex-1">{p.items.map((i) => <li class="check"><span>{i}</span></li>)}</ul>
-          <a href={p.cta[1]} class={`btn mt-8 ${p.top ? 'btn-primary' : 'btn-ghost'}`}>{p.cta[0]}</a>
-        </div>
-      ))}
+    <div class="wrap">
+      <PlanCards />
+      <div class="mt-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-center">Everything included, in every plan</h2>
+        <p class="mt-3 text-center text-body">No product is held back for a higher plan. The only difference is how many brands you run.</p>
+        <div class="mt-8"><Included /></div>
+      </div>
+      <p class="mt-10 text-center text-body">14-day money-back guarantee. Billed monthly in US dollars; cancel any time. Stripe’s normal processing fees apply to your own sales, and Forrestry adds nothing.</p>
     </div>
-    <div class="wrap"><p class="mt-8 text-center text-body">14-day money-back guarantee. Billed monthly in US dollars; cancel any time. Stripe’s normal processing fees apply to your own sales, and Forrestry adds nothing.</p></div>
   </section>
   <section class="sec sec-mist">
     <div class="wrap grid gap-10 md:grid-cols-2 items-center">
@@ -50,19 +37,6 @@ const offers = { '@context': 'https://schema.org', '@type': 'Product', name: 'Fo
         <p class="lead mt-5">A brand is one business: its own Brand Kit, sending domain, contacts, funnels, articles, and website. Run a coaching business and a software product? That’s two brands.</p>
       </div>
       <div class="card"><p class="h3">Going past your plan?</p><p class="mt-2 text-body">You’ll be asked to move up a plan before adding another brand. Nothing you’ve made is ever removed.</p></div>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap">
-      <Head center title="Everything included, in every plan" />
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {included.map((c) => (
-          <div class="card">
-            <div class="flex items-center gap-2 flex-wrap"><Mark id={c.id} size={30} byline={false} />{c.label && <span class="text-sm font-semibold text-body">{c.label}</span>}</div>
-            <ul class="mt-5 space-y-2.5 text-[15px] text-body">{c.items.map((i) => <li class="check"><span><B t={i} /></span></li>)}</ul>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
   <section class="sec sec-mist">

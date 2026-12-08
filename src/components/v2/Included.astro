@@ -1,0 +1,12 @@
+---
+import Mark from './Mark.astro'
+import { INCLUDED } from '../../lib/plans'
+---
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+  {INCLUDED.map((c) => (
+    <div class="card">
+      <div class="flex items-center gap-2 flex-wrap"><Mark id={c.id} size={30} byline={false} />{c.label && <span class="text-sm font-semibold text-body">{c.label}</span>}</div>
+      <ul class="mt-5 space-y-2.5 text-[15px] text-body">{c.items.map((i) => <li class="check"><span>{i}</span></li>)}</ul>
+    </div>
+  ))}
+</div>
