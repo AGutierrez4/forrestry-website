@@ -97,7 +97,7 @@ The honesty itself is a selling point: "Forrestry never invents a testimonial or
 - Short, direct sentences, written to "you".
 
 ## 3. Product gap found during this review (before launch)
-**The CRM only works with the first brand in an account.** Plans are sold by brand count (5, 10, agency), and BrandStory and AudienceAnswered already create a new brand for each new business. But the CRM screens always open the first brand, and there is no way to add a brand or switch between brands. The CRM's server is already organised per brand, so the fix is in the screens:
+**The CRM only works with the first brand in an account.** Plans are sold by brand count (5, 10, agency), and BrandStory and AudienceAnswered already create a new brand for each new business. But the CRM screens always open the first brand, and there is no way to add a brand or switch between brands. The CRM's server is already organized per brand, so the fix is in the screens:
 - a brand switcher in the sidebar;
 - "Add a brand", within the plan limit;
 - remembering the last brand used.

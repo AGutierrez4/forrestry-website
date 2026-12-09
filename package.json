@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/check-us-english.mjs --shipping . && astro build",
+    "preview": "astro preview",
+    "check:us-english": "node scripts/check-us-english.mjs ."
   },
   "dependencies": {
     "astro": "^5.7.0",

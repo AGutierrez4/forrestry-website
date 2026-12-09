@@ -312,7 +312,7 @@ Each comes with the right pages, the right emails, and its own grading checklist
 
 ### FAQ
 **Will it sound like me?** It learns from your writing samples and the way you talk in your Brain Dump, and every article is built from your interview answers.
-**Will Google penalise AI content?** Search engines reward helpful, original content. Articles built from your own expertise and real answers are exactly that. [CONFIRM: keep or remove this question]
+**Will Google penalize AI content?** Search engines reward helpful, original content. Articles built from your own expertise and real answers are exactly that. [CONFIRM: keep or remove this question]
 **Do I need a BrandStory site?** No. You can copy any article to another site. Publishing in one click works with BrandStory sites.
 **How many articles can I make?** As many as you need, within fair use.
 
@@ -512,7 +512,7 @@ They still write everything themselves and connect it all by hand. Forrestry is 
 [ASSET R1], a simple "the usual stack" graphic without competitor prices. Competitor prices go on the phase 2 comparison pages, checked on the day they're published.
 
 ### FAQ
-- **Can I cancel any time?** Yes, from your account settings. [CONFIRM: what happens to data and live pages after cancelling]
+- **Can I cancel any time?** Yes, from your account settings. [CONFIRM: what happens to data and live pages after canceling]
 - **Do I need all four products?** No. Use what you need; they're all there when you want them.
 - **Can I add team members?** [CONFIRM: workspace members are planned for after launch]
 - **Is there a contract?** No. Month to month.

@@ -29,6 +29,9 @@ description: Enforced writing rules for all user-facing copy. No em dashes, no v
 | "Cancel anytime — no contracts" | "Cancel anytime. No contracts." |
 | "General AI — you write the prompts" | "General AI. You write the prompts." |
 
+## Spelling
+- **U.S. English only** (American spelling, serial commas). See `us-english.md`; the build fails on British spelling.
+
 ## General Copy Voice
 
 - Clear, direct, short sentences
