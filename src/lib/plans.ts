@@ -5,7 +5,7 @@ export const PLANS = [
   { name: 'Agency', price: 'Custom', per: '', who: 'For agencies running many client brands.', items: ['More than 10 brands', 'Everything in Pro+', 'Pricing to fit your client count'], cta: ['Talk to us', TALK], top: false },
 ] as const
 export const INCLUDED = [
-  { id: 'forrestry', label: 'OTM Sales Platform', items: ['Contacts and pipeline', 'Funnel Kits', 'Broadcasts, automations, and segments', 'Forms', 'Stripe checkout and payment plans', 'Brand Kit and Proof Library', 'Social Profiles'] },
+  { id: 'forrestry', label: 'OTM Sales Platform', items: ['Contacts and pipeline', 'Funnel Kits', 'One-time emails, sequences, and groups', 'Forms', 'Stripe checkout and payment plans', 'Brand Kit and Proof Library', 'Social Profiles'] },
   { id: 'funnelstudio', label: '', items: ['Brain Dump and Blueprint', '7 funnel types', 'Designed pages', 'Webinar script and slides', 'Emails, ads, and video scripts', 'Grading and Fix this', 'Hosting and your own domain'] },
   { id: 'audienceanswered', label: '', items: ['Brand & Voice', 'Question bank', 'Expert interview', 'Trust check', 'Posts, video scripts, and email', 'Planning calendar', 'Publish to your site'] },
   { id: 'brandstory', label: '', items: ['Guided interview', '6 design directions', 'Site Partner edits', 'Media library', 'Forms to your contacts', 'Blog and your own domain', 'Download your code'] },

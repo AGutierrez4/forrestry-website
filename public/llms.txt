@@ -4,7 +4,7 @@
 
 One subscription includes four products. Plans differ only by the number of brands (businesses): Pro $197/month (5 brands), Pro+ $347/month (10 brands), Agency (custom). 14-day money-back guarantee. Monthly billing.
 
-- Forrestry OTM Sales Platform: contacts, a pipeline that moves itself (Lead, Registered, Attended, Customer), Funnel Kits (webinar launch, evergreen webinar, 5-day challenge, product launch, free download + nurture, after-purchase onboarding), email broadcasts, automations, and segments from the customer's own domain, forms, Stripe checkout in the customer's own account (one-time, payment plans, subscriptions; no Forrestry fee), Brand Kit, Proof Library, Social Profiles.
+- Forrestry OTM Sales Platform: contacts, a pipeline that moves itself (Lead, Registered, Attended, Customer), Funnel Kits (webinar launch, evergreen webinar, 5-day challenge, product launch, free download + nurture, after-purchase onboarding), email (one-time emails, sequences, and groups) from the customer's own domain, forms, Stripe checkout in the customer's own account (one-time, payment plans, subscriptions; no Forrestry fee), Brand Kit, Proof Library, Social Profiles.
 - FunnelStudio: a Brain Dump conversation becomes a Strategic Blueprint, designed funnel pages for seven funnel types, a webinar script and slides, email sequences, ads, and video scripts; one-click hosting and own domain.
 - AudienceAnswered: articles, posts, and emails that answer buyers' questions, written from the owner's own knowledge through an expert interview, with a trust check; publishes to a BrandStory site.
 - BrandStory: a story-led website from a guided interview, six design directions, edits by asking, own domain, forms into the sales platform, blog from AudienceAnswered.

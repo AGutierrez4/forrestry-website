@@ -10,9 +10,9 @@ import WorksWith from '../components/v2/WorksWith.astro'
 import PriceStrip from '../components/v2/PriceStrip.astro'
 import Slot from '../components/v2/Slot.astro'
 ---
-<Site title="Forrestry OTM Sales Platform | Contacts, email, forms, and payments for launches" description="A sales platform built for selling to many: contacts, a pipeline that moves itself, Funnel Kits, email automations, forms, and Stripe checkout. Included in every Forrestry plan.">
+<Site title="Forrestry OTM Sales Platform | Contacts, email, forms, and payments for launches" description="A sales platform built for selling to many: contacts, a pipeline that moves itself, Funnel Kits, email sequences, forms, and Stripe checkout. Included in every Forrestry plan.">
   <Hero app="forrestry" role="OTM Sales Platform" title="The home base for every launch." sub="Contacts, pipeline, email, forms, and payments, built around how you actually sell: by webinar, challenge, and launch. OTM stands for one-to-many." secondary={['How Forrestry works', '/how-it-works']}>
-    <div class="mt-14"><Slot id="C1 · 60-second tour video" what="Home, Contacts, a contact’s history, Pipeline, a Funnel Kit, an automation, Payments." /></div>
+    <div class="mt-14"><Slot id="C1 · 60-second tour video" what="Home, Contacts, a contact’s history, Pipeline, a Funnel Kit, an email sequence, Payments." /></div>
   </Hero>
   <section class="sec sec-mist">
     <div class="wrap">
@@ -29,7 +29,7 @@ import Slot from '../components/v2/Slot.astro'
       <Feature eyebrow="Contacts" title="Everyone, and everything they did." body="Everyone you’re in touch with, in one list. Open anyone to see their sign-ups, emails, purchases, and notes. Bring in a CSV of people you already know." asset={['C2 · screenshot', 'The contact list and one contact’s timeline.']} />
       <Feature flip eyebrow="Pipeline" title="A pipeline that moves itself." body="Lead, Registered, Attended, Customer. People move forward on their own as they sign up, attend, and buy." asset={['C3 · loop, 8 s', 'A card moving from Registered to Attended to Customer on its own.']} />
       <Feature eyebrow="Funnel Kits" title="One card per offer." body="Each kit holds its pages, emails, social posts, media, and notes, connected to its event, forms, and products. Start from a template, or from what FunnelStudio sends." asset={['C4 · screenshot', 'A Webinar launch kit with pages, emails, posts, and the event.']} />
-      <Feature flip eyebrow="Email" title="Email that sends itself." bullets={['**Broadcasts:** one-off emails to a group, sent now or later.', '**Automations:** emails and actions when someone joins, registers, or buys, with if/then branches.', '**Segments:** saved groups like “attended but didn’t buy” that keep themselves up to date.', 'Everything sends from your own verified domain.']} asset={['C5 · screenshot', 'The webinar automation with an if/then branch.']} />
+      <Feature flip eyebrow="Email" title="Email that sends itself." bullets={['**One-time emails:** one email to a group, sent now or later.', '**Sequences:** a series of emails (and actions) when someone joins, registers, or buys, with if/then branches.', '**Groups:** saved lists like “attended but didn’t buy” that keep themselves up to date.', 'Everything sends from your own verified domain.']} asset={['C5 · screenshot', 'The webinar email sequence with an if/then branch.']} />
       <Feature eyebrow="Payments" title="Get paid in your own Stripe account." body="Sell one-time purchases, payment plans, and subscriptions, with a free trial if you like. Add an order bump at checkout, accept coupons, and issue refunds. Money goes straight to you, and Forrestry takes no fee." asset={['C6 · screenshot', 'A product with a payment plan, and the order bump at checkout.']} />
     </div>
   </section>
@@ -52,7 +52,7 @@ import Slot from '../components/v2/Slot.astro'
     </div>
   </section>
   <Faq items={[
-    ['Do I need a separate email tool?', 'No. Broadcasts, automations, and segments are built in, sending from your own domain.'],
+    ['Do I need a separate email tool?', 'No. One-time emails, sequences, and groups are built in, sending from your own domain.'],
     ['Do I need a separate webinar tool?', 'Run the live session on the platform you already use, such as Zoom. Forrestry handles registration, reminders, the replay email, and the offer deadline.'],
     ['Can I bring my list?', 'Yes. Import a CSV of people who agreed to hear from you.'],
     ['Does Forrestry take a cut of my sales?', 'No. You pay Stripe’s normal processing fees to Stripe, and nothing extra to Forrestry.'],
