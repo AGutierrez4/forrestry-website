@@ -11,6 +11,8 @@
 // Usage: node scripts/check-us-english.mjs [--shipping] [dir ...]   (default: the repo). Exit 1 on any finding.
 // --shipping (used by every build): only what ships, so docs and notes never block a deploy; the
 // tests run the full check, docs included.
+// Also in --shipping: the name "StoryBrand" belongs to another company (owner rule, 2026-12-10). Our framework
+// is always "BrandStory", in screens, AI instructions, and code that ships.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +30,8 @@ const WORDS = [
 ];
 const BRITISH = new RegExp(`\\b(${WORDS.join('|')})\\b`, 'gi');
 // Proper names that are spelled this way on purpose (product/color names customers chose).
+// Another company's trademark: never in anything that ships (owner rule 2026-12-10). Write BrandStory.
+const TRADEMARK = /\bStory ?Brand\b/g;
 const ALLOWED = [/Sniper Grey/i, /Greystone/i, /Greyhound/i, /\bus-english-ok\b/];
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.vercel', '.astro', '.next', 'coverage', '.turbo', 'experiments', 'blog-archive', 'inspiration', 'design-inspiration', 'reference', 'screens', 'generated-samples', '.kiro-reference']);
 const SKIP_FILES = new Set(['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'check-us-english.mjs']);
@@ -75,6 +79,10 @@ export function scan(roots, { shipping = false } = {}) {
           if (ALLOWED.some((a) => a.test(around)) || ALLOWED.some((a) => a.test(text))) continue;
           findings.push(`${relative(root, p)}:${line}: "${m[0]}" in: ${text.trim().slice(0, 120)}`);
         }
+        if (shipping) for (const m of text.matchAll(TRADEMARK)) {
+          if (ALLOWED.some((x) => x.test(text))) continue;
+          findings.push(`${relative(root, p)}:${line}: "${m[0]}" is another company's name; write BrandStory. In: ${text.trim().slice(0, 120)}`);
+        }
       }
     }
   };
@@ -87,7 +95,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dirs = args.filter((a) => a !== '--shipping');
   const f = scan(dirs.length ? dirs : [process.cwd()], { shipping });
   if (f.length) {
-    console.error(`U.S. English check: ${f.length} British spelling${f.length === 1 ? '' : 's'} found. Use U.S. spelling (color, center, canceled, organize, enrollment, gray, ...).\n` + f.join('\n'));
+    console.error(`U.S. English check: ${f.length} finding${f.length === 1 ? '' : 's'}. Use U.S. spelling (color, center, canceled, organize, enrollment, gray, ...) and always write BrandStory, never StoryBrand.\n` + f.join('\n'));
     process.exit(1);
   }
   console.log('U.S. English check: no British spellings found.');
