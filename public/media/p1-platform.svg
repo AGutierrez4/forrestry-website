@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="Your Brain Dump and Brand Kit feed FunnelStudio, AudienceAnswered, and BrandStory, which all feed the Forrestry OTM Sales Platform">
+  <style>
+    .t{font-family:Inter,system-ui,sans-serif;fill:#0F172A}
+    .s{font-family:Inter,system-ui,sans-serif;fill:#475569;font-size:17px}
+    .box{fill:#fff;stroke:#E2E8F0;stroke-width:2}
+    .ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:14 12;animation:flow 1.6s linear infinite}
+    .glow{animation:pulse 4.8s ease-in-out infinite}
+    @keyframes flow{to{stroke-dashoffset:-52}}
+    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+    .d1{animation-delay:0s}.d2{animation-delay:.8s}.d3{animation-delay:1.6s}.d4{animation-delay:2.4s}
+    @media (prefers-reduced-motion:reduce){.ln,.glow{animation:none}.glow{opacity:1}}
+  </style>
+  <rect width="1200" height="640" rx="28" fill="#F8FAFC"/>
+  <!-- Inputs -->
+  <g><rect class="box" x="300" y="40" width="270" height="96" rx="18"/><text class="t" x="435" y="82" text-anchor="middle" font-size="24" font-weight="800">Your Brain Dump</text><text class="s" x="435" y="112" text-anchor="middle">Offer, audience, story</text></g>
+  <g><rect class="box" x="630" y="40" width="270" height="96" rx="18"/><text class="t" x="765" y="82" text-anchor="middle" font-size="24" font-weight="800">Your Brand Kit</text><text class="s" x="765" y="112" text-anchor="middle">Logo, colors, voice, proof</text></g>
+  <!-- Lines to products -->
+  <path class="ln d1" stroke="#6366F1" d="M435 136 C435 190 200 190 200 250"/>
+  <path d="M570 88 H630" stroke="#CBD5E1" stroke-width="4"/><path class="ln d2" stroke="#38BDF8" d="M600 88 L600 250"/>
+  <path class="ln d3" stroke="#FB923C" d="M765 136 C765 190 1000 190 1000 250"/>
+  <!-- Products -->
+  <g><rect class="glow d1" x="60" y="250" width="280" height="120" rx="20" fill="#EEF2FF"/><rect x="60" y="250" width="280" height="120" rx="20" fill="none" stroke="#6366F1" stroke-width="2"/>
+    <text class="t" x="200" y="300" text-anchor="middle" font-size="28" font-weight="900" letter-spacing="-1">funnel<tspan fill="#6366F1" font-weight="500">studio</tspan></text><text class="s" x="200" y="334" text-anchor="middle">Launch: pages, webinar, emails</text></g>
+  <g><rect class="glow d2" x="460" y="250" width="280" height="120" rx="20" fill="#E0F2FE"/><rect x="460" y="250" width="280" height="120" rx="20" fill="none" stroke="#38BDF8" stroke-width="2"/>
+    <text class="t" x="600" y="300" text-anchor="middle" font-size="28" font-weight="900" letter-spacing="-1">audience<tspan fill="#0EA5E9" font-weight="500">answered</tspan></text><text class="s" x="600" y="334" text-anchor="middle">Authority: articles and posts</text></g>
+  <g><rect class="glow d3" x="860" y="250" width="280" height="120" rx="20" fill="#FFF7ED"/><rect x="860" y="250" width="280" height="120" rx="20" fill="none" stroke="#FB923C" stroke-width="2"/>
+    <text class="t" x="1000" y="300" text-anchor="middle" font-size="28" font-weight="900" letter-spacing="-1">brand<tspan fill="#FB923C" font-weight="500">story</tspan></text><text class="s" x="1000" y="334" text-anchor="middle">Website: your story, your domain</text></g>
+  <!-- Lines to the platform -->
+  <path class="ln d2" stroke="#10B981" d="M200 370 C200 440 520 430 560 470"/>
+  <path class="ln d3" stroke="#10B981" d="M600 370 L600 470"/>
+  <path class="ln d4" stroke="#10B981" d="M1000 370 C1000 440 680 430 640 470"/>
+  <!-- Platform -->
+  <g><rect class="glow d4" x="300" y="470" width="600" height="130" rx="24" fill="#ECFDF5"/><rect x="300" y="470" width="600" height="130" rx="24" fill="none" stroke="#10B981" stroke-width="2.5"/>
+    <text class="t" x="600" y="524" text-anchor="middle" font-size="32" font-weight="900" letter-spacing="-1.2">forrestry<tspan fill="#10B981">.ai</tspan></text>
+    <text class="s" x="600" y="560" text-anchor="middle" font-size="18">OTM Sales Platform: contacts, pipeline, email, payments</text></g>
+</svg>

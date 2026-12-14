@@ -1,8 +1,28 @@
 ---
-/** Where an image or video goes (see docs/website-v2/03_ASSETS.md). Shows the brief until the asset is in. */
-interface Props { id: string; what: string; ratio?: string; class?: string }
-const { id, what, ratio = '16/10', class: cls = '' } = Astro.props
+/**
+ * Where an image or video goes (see docs/website-v2/03_ASSETS.md).
+ * With `src` (image) or `video` (base path to .mp4/.webm/-poster.jpg) it shows the asset; otherwise the brief.
+ * Product screens show an example business, so they carry a small caption saying so.
+ */
+interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
+const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
+const caption = note === false ? null : note ?? 'Example business shown. Not a customer.'
 ---
-<div class={`slot ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={what}>
-  <span><strong class="block text-ink/70">{id}</strong>{what}</span>
-</div>
+{video ? (
+  <figure class={`media ${cls}`}>
+    <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg`} aria-label={what}>
+      <source src={`${video}.webm`} type="video/webm" />
+      <source src={`${video}.mp4`} type="video/mp4" />
+    </video>
+    {caption && <figcaption class="media-note">{caption}</figcaption>}
+  </figure>
+) : src ? (
+  <figure class={`media ${cls}`}>
+    <img class="media-frame" src={src} alt={what} loading="lazy" decoding="async" />
+    {caption && <figcaption class="media-note">{caption}</figcaption>}
+  </figure>
+) : (
+  <div class={`slot ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={what}>
+    <span><strong class="block text-ink/70">{id}</strong>{what}</span>
+  </div>
+)}

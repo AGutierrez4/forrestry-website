@@ -36,7 +36,7 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 ---
 <Site title="Forrestry | The one-to-many sales platform for coaches, consultants, vibe coders, and agencies" description="Shape your offer, build the funnel, run the webinar or launch, take payment, and follow up, all in one place and one voice. Every product included, from $197/mo." schema={[software]}>
   <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants, vibe coders, and agencies everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout, and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Your own domain and Stripe · No Forrestry fee on your sales">
-    <div class="mt-14"><Slot id="A2 · hero loop, 12 s" what="Four real screens cross-fading in a browser frame: OTM Sales Platform home with the launch plan, a FunnelStudio page, an AudienceAnswered article, a BrandStory site." /></div>
+    <div class="mt-14"><Slot src="/media/crm-home.webp" id="A2 · hero loop, 12 s" what="Four real screens cross-fading in a browser frame: OTM Sales Platform home with the launch plan, a FunnelStudio page, an AudienceAnswered article, a BrandStory site." /></div>
   </Hero>
 
   <section class="border-y border-line bg-mist">
@@ -84,7 +84,7 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
               <span class="rounded-full px-3 py-1 text-sm font-semibold" style={`background:${APPS[p.id].accent}1A;color:#0F172A`}>{APPS[p.id].role}</span>
             </div>
             <p class="mt-5 text-body"><B t={p.body} /></p>
-            <div class="mt-6"><Slot id="A6" what={p.shot} ratio="16/9" /></div>
+            <div class="mt-6"><Slot id="A6" what={p.shot} ratio="16/9" src={({ forrestry: "/media/crm-pipeline.webp", funnelstudio: "/media/fs-page.webp", audienceanswered: "/media/aa-article.webp", brandstory: "/media/bs-site.webp" } as Record<string, string>)[p.id]} /></div>
             <span class="mt-5 inline-block font-semibold text-accent group-hover:underline break-words">Explore <B marks natural t={p.title} /> →</span>
           </a>
         ))}
@@ -100,7 +100,7 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
         <h2 class="h2">Tell Forrestry once.</h2>
         <p class="lead mt-5"><B t="Your logo, colors, fonts, voice, business details, and real testimonials live in one Brand Kit, and every product reads it. Change your colors once and your next funnel, email, and website use them. Your offer, shaped once in a FunnelStudio Brain Dump, carries into your articles and your site." /></p>
       </div>
-      <Slot id="A4 · loop, 10 s" what="A color changed in the Brand Kit appears on a funnel page, an email, and the website." />
+      <Slot src="/media/crm-brand-kit.webp" id="A4 · loop, 10 s" what="A color changed in the Brand Kit appears on a funnel page, an email, and the website." />
     </div>
   </section>
 

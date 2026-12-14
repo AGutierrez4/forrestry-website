@@ -15,7 +15,7 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
 ---
 <Site accent="funnelstudio" title="FunnelStudio by Forrestry | From one conversation to a published funnel" description="A Brain Dump conversation becomes your offer plan, designed funnel pages, webinar script and slides, email sequence, and ads. Publish in one click. Included in every Forrestry plan.">
   <Hero app="funnelstudio" role="Launch" title="Talk through your offer. Get a funnel ready to publish." sub="FunnelStudio asks the questions a launch strategist would, then writes and designs everything your launch needs, in your voice, from one plan." secondary={['How Forrestry works', '/how-it-works']}>
-    <div class="mt-14"><Slot id="F1 · Brain Dump loop, 15 s" what="The Brain Dump conversation, voice input lighting up, then the Strategic Blueprint appearing." /></div>
+    <div class="mt-14"><Slot video="/media/f1-brain-dump" id="F1 · Brain Dump loop, 15 s" what="The Brain Dump conversation, voice input lighting up, then the Strategic Blueprint appearing." /></div>
   </Hero>
   <section class="sec sec-mist">
     <div class="wrap">
@@ -42,14 +42,14 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
     <div class="wrap">
       <Head eyebrow="Seven funnels, one plan" title="Whatever you’re launching, the right pages and emails." lead="Each funnel type comes with the right pages, the right emails, and its own grading checklist. Funnels without a date never show a countdown or a date." />
       <div class="flex flex-wrap gap-3">{funnels.map((f) => <span class="rounded-full border border-line bg-white px-4 py-2 font-medium">{f}</span>)}</div>
-      <div class="mt-10"><Slot id="F3 · carousel" what="Real FunnelStudio pages in different design directions and funnel types, in phone and desktop frames. The strongest proof on the site." ratio="21/9" /></div>
+      <div class="mt-10"><Slot src="/media/f3-funnels.webp" note="Seven real FunnelStudio funnels for example businesses: webinar, 5-day challenge, evergreen webinar, application, free download, product launch, and onboarding." id="F3 · carousel" what="Real FunnelStudio pages in different design directions and funnel types, in phone and desktop frames. The strongest proof on the site." ratio="21/9" /></div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap space-y-24">
       <Feature title="Everything from the same Blueprint." bullets={['**Designed funnel pages** in five design directions, with real typography and color, built for phones first.', '**Webinar script and slides:** a complete script and a clean slide deck (.pptx) with your script in the speaker notes.', '**Email sequences** that refer back to what you taught.', '**Ads** for cold, warm, and hot audiences, each with its own angle.', '**Video scripts and a 60-second pitch** for page videos and short social clips.']} asset={['F5 · image', 'Three slides from a webinar deck, fanned out.']} />
-      <Feature flip title="Your event, live on the page." body="Set your event date and spots once. Countdown timers, dates, and visitor time zones update on every page by themselves. Value stacks use real reference prices that you confirm." asset={['F2 · screenshot', 'The Event and offer panel next to a page with a live countdown.']} />
-      <Feature title="Edit without starting over." bullets={['Change one part (a page, a section, or a single email) with a plain instruction.', 'Edit text directly on the page.', 'Every change is saved as a version, so you can always go back.', 'Grading checks each piece against a checklist for its type, and Fix this rewrites only what fell short.']} asset={['F4 · loop, 10 s', 'Change one part: an instruction, only that section changes, then the version list.']} />
+      <Feature flip title="Your event, live on the page." body="Set your event date and spots once. Countdown timers, dates, and visitor time zones update on every page by themselves. Value stacks use real reference prices that you confirm." asset={['F2 · screenshot', 'The Event and offer panel next to a page with a live countdown.', '/media/fs-build-card.webp']} />
+      <Feature title="Edit without starting over." bullets={['Change one part (a page, a section, or a single email) with a plain instruction.', 'Edit text directly on the page.', 'Every change is saved as a version, so you can always go back.', 'Grading checks each piece against a checklist for its type, and Fix this rewrites only what fell short.']} asset={['F4 · loop, 10 s', 'Change one part: an instruction, only that section changes, then the version list.', '/media/fs-change-part.webp']} />
     </div>
   </section>
   <section class="sec sec-mist">

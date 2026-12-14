@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Six separate tools tangled together, next to one Forrestry subscription">
+  <style>.t{font-family:Inter,system-ui,sans-serif;fill:#334155;font-size:17px;font-weight:600}.w{font-family:Inter,system-ui,sans-serif}</style>
+  <rect width="800" height="600" rx="28" fill="#F8FAFC"/>
+  <g fill="none" stroke="#CBD5E1" stroke-width="2.5">
+    <path d="M130 120 C 260 200, 120 330, 270 420"/><path d="M270 120 C 140 230, 280 300, 130 420"/><path d="M130 270 C 250 120, 300 380, 270 270"/>
+    <path d="M270 270 C 120 180, 160 460, 130 120"/><path d="M130 420 C 300 400, 90 240, 270 120"/><path d="M270 420 C 200 300, 330 210, 130 270"/>
+  </g>
+  <g>
+    <rect x="60" y="88" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="130" y="125" text-anchor="middle">Page builder</text>
+    <rect x="210" y="88" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="280" y="125" text-anchor="middle">Email tool</text>
+    <rect x="60" y="238" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="130" y="275" text-anchor="middle">CRM</text>
+    <rect x="210" y="238" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="280" y="275" text-anchor="middle">Checkout</text>
+    <rect x="60" y="388" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="130" y="417" text-anchor="middle">Website</text><text class="t" x="130" y="437" text-anchor="middle">builder</text>
+    <rect x="210" y="388" width="140" height="62" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/><text class="t" x="280" y="425" text-anchor="middle">AI writer</text>
+  </g>
+  <text class="w" x="205" y="520" text-anchor="middle" font-size="16" fill="#64748B">Six logins, six bills, copy and paste between them</text>
+  <path d="M390 270 h50" stroke="#94A3B8" stroke-width="3" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"/></marker></defs>
+  <rect x="470" y="150" width="270" height="240" rx="24" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text class="w" x="605" y="238" text-anchor="middle" font-size="38" font-weight="900" letter-spacing="-1.5" fill="#0F172A">forrestry<tspan fill="#10B981">.ai</tspan></text>
+  <text class="w" x="605" y="280" text-anchor="middle" font-size="17" fill="#334155">One login</text>
+  <text class="w" x="605" y="306" text-anchor="middle" font-size="17" fill="#334155">One subscription</text>
+  <text class="w" x="605" y="332" text-anchor="middle" font-size="17" fill="#334155">Everything shares your offer</text>
+</svg>
