@@ -6,19 +6,21 @@
  */
 interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
 const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
+// Bump when media files are replaced, so browsers and the CDN fetch the new ones.
+const V = '?v=20261214c'
 const caption = note === false ? null : note ?? null
 ---
 {video ? (
   <figure class={`media ${cls}`}>
-    <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg`} aria-label={what}>
-      <source src={`${video}.webm`} type="video/webm" />
-      <source src={`${video}.mp4`} type="video/mp4" />
+    <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
+      <source src={`${video}.webm${V}`} type="video/webm" />
+      <source src={`${video}.mp4${V}`} type="video/mp4" />
     </video>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : src ? (
   <figure class={`media ${cls}`}>
-    <img class="media-frame" src={src} alt={what} loading="lazy" decoding="async" />
+    <img class="media-frame" src={src + V} alt={what} loading="lazy" decoding="async" />
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : (
