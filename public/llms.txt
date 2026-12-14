@@ -1,6 +1,6 @@
 # Forrestry
 
-> Forrestry (forrestry.ai) is the one-to-many sales platform for coaches, consultants, and vibe coders: everything to sell to many people at once (webinars, 5-day challenges, product launches, free downloads), in one subscription.
+> Forrestry (forrestry.ai) is the one-to-many sales platform for coaches, consultants, vibe coders, and agencies: everything to sell to many people at once (webinars, 5-day challenges, product launches, free downloads), in one subscription.
 
 One subscription includes four products. Plans differ only by the number of brands (businesses): Pro $197/month (5 brands), Pro+ $347/month (10 brands), Agency (custom). 14-day money-back guarantee. Monthly billing.
 
