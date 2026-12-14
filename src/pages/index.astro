@@ -16,7 +16,7 @@ const loop = [
   { n: 'Earn trust', app: 'brandstory', body: 'BrandStory builds the website those answers live on, with your customer’s story at the center.' },
   { n: 'Fill the room', app: 'funnelstudio', body: 'FunnelStudio writes, designs, and publishes your funnel. Every sign-up lands in your Forrestry OTM Sales Platform.' },
   { n: 'Make the offer', app: 'forrestry', body: 'Your webinar, challenge, or launch runs on a timeline Forrestry sets up: reminders, replay, and offer deadline included.' },
-  { n: 'Get paid and follow up', app: 'forrestry', body: 'Checkout through your own Stripe account, payment plans included. Email sequences follow up with everyone who hasn’t bought yet.' },
+  { n: 'Get paid and follow up', app: 'forrestry', accent: '#F5B301', body: 'Checkout through your own Stripe account, payment plans included. Email sequences follow up with everyone who hasn’t bought yet.' },
 ] as const
 
 const products = [
@@ -35,17 +35,24 @@ const who = [
 const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Forrestry', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: [{ '@type': 'Offer', name: 'Pro', price: PRICES.pro, priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro+', price: PRICES.plus, priceCurrency: 'USD' }] }
 ---
 <Site title="Forrestry | The one-to-many sales platform for coaches, consultants, vibe coders, and agencies" description="Shape your offer, build the funnel, run the webinar or launch, take payment, and follow up, all in one place and one voice. Every product included, from $197/mo." schema={[software]}>
-  <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants, vibe coders, and agencies everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout, and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Your own domain and Stripe · No Forrestry fee on your sales">
+  <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants, vibe coders, and agencies everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout, and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Connect your own domain and Stripe · No Forrestry fee on your sales">
     <div class="mt-14"><Slot src="/media/crm-home.webp" id="A2 · hero loop, 12 s" what="Four real screens cross-fading in a browser frame: OTM Sales Platform home with the launch plan, a FunnelStudio page, an AudienceAnswered article, a BrandStory site." /></div>
   </Hero>
 
-  <section class="border-y border-line bg-mist">
-    <div class="wrap py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px]">
-      <span class="text-soft">Built for people who sell by teaching:</span>
-      {who.map((w) => <a href={w.href} class="font-semibold hover:text-accent">{w.title}</a>)}
+  <section class="who-bar border-y border-line">
+    <div class="wrap py-7 flex items-center gap-6 text-[17px] md:text-[19px]">
+      <span class="who-label shrink-0 font-medium text-ink/70">Built for people who sell by teaching:</span>
+      <div class="who-track" aria-label="Coaches, consultants, vibe coders, and agencies">
+        <div class="who-run">
+          {[0, 1].map((k) => (
+            <div class="who-set" aria-hidden={k === 1 ? 'true' : undefined}>
+              {who.map((w) => <a href={w.href} tabindex={k === 1 ? -1 : undefined} class="font-semibold text-ink hover:text-accent">{w.title}</a>)}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
-
   <section class="sec">
     <div class="wrap">
       <Head eyebrow="The problem" title="Selling one call at a time doesn’t scale." lead="You know your offer works when you explain it. The trouble is everything around the explaining." />
@@ -62,14 +69,13 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <Head eyebrow="The sales loop" title="One loop, from stranger to customer." lead="Each Forrestry product handles one part of the loop, and everything it learns flows into the next." />
       <ol class="grid gap-4 md:grid-cols-5">
         {loop.map((s, i) => (
-          <li class="card" style={`border-top:4px solid ${APPS[s.app].accent}`}>
+          <li class="card" style={`border-top:4px solid ${('accent' in s && s.accent) || APPS[s.app].accent}`}>
             <span class="text-sm font-semibold text-slate-400">Step {i + 1}</span>
             <h3 class="h3 mt-2">{s.n}</h3>
             <p class="mt-3 text-[15px] text-slate-300"><B t={s.body} /></p>
           </li>
         ))}
       </ol>
-      <p class="mt-8 text-sm text-slate-400">A3 · the loop as an animated diagram goes here once drawn.</p>
     </div>
   </section>
 
