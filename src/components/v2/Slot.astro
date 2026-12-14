@@ -2,11 +2,11 @@
 /**
  * Where an image or video goes (see docs/website-v2/03_ASSETS.md).
  * With `src` (image) or `video` (base path to .mp4/.webm/-poster.jpg) it shows the asset; otherwise the brief.
- * Product screens show an example business, so they carry a small caption saying so.
+ * A caption shows only when a page passes one (note).
  */
 interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
 const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
-const caption = note === false ? null : note ?? 'Example business shown. Not a customer.'
+const caption = note === false ? null : note ?? null
 ---
 {video ? (
   <figure class={`media ${cls}`}>
