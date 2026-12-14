@@ -13,5 +13,5 @@ const { title, body, bullets = [], asset, flip = false, eyebrow } = Astro.props
     {bullets.length > 0 && <ul class="mt-5 space-y-3 text-body">{bullets.map((b) => <li class="check"><span><B t={b} /></span></li>)}</ul>}
     <slot />
   </div>
-  {asset && <Slot id={asset[0]} what={asset[1]} src={asset[2]} />}
+  {asset && (/\.(webp|svg|png|jpg)$/.test(asset[2] ?? '') || !asset[2] ? <Slot id={asset[0]} what={asset[1]} src={asset[2]} /> : <Slot id={asset[0]} what={asset[1]} video={asset[2]} />)}
 </div>
