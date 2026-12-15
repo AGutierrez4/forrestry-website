@@ -3,7 +3,11 @@ import '../styles/globals.css'
 import Nav from '../components/v2/Nav.astro'
 import Footer from '../components/v2/Footer.astro'
 interface Props { title: string; description: string; ogImage?: string; schema?: object[]; accent?: 'forrestry' | 'funnelstudio' | 'audienceanswered' | 'brandstory' }
-const { title, description, ogImage = '/logo.png', schema = [], accent = 'forrestry' } = Astro.props
+const { title, description, ogImage: ogGiven, schema = [], accent = 'forrestry' } = Astro.props
+// Each page has its own share image (public/og/, made from the page's headline); others fall back to the logo.
+const ogFiles = Object.keys(import.meta.glob('/public/og/*.png'))
+const ogName = (Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home').replace(/\//g, '-') + '.png'
+const ogImage = ogGiven ?? (ogFiles.includes(`/public/og/${ogName}`) ? `/og/${ogName}` : '/logo.png')
 const site = 'https://www.forrestry.ai'
 const canonical = new URL(Astro.url.pathname, site).href
 const og = ogImage.startsWith('http') ? ogImage : new URL(ogImage, site).href
