@@ -7,7 +7,7 @@
 interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
 const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
-const V = '?v=20261215a'
+const V = '?v=20261215b'
 const caption = note === false ? null : note ?? null
 ---
 {video ? (
