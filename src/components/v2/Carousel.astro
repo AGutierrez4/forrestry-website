@@ -1,0 +1,53 @@
+---
+/**
+ * Swipeable image carousel (scroll-snap). Works with no JavaScript (swipe or scroll);
+ * a small inline script adds the arrows and dots.
+ */
+interface Slide { src: string; alt: string; label: string }
+interface Props { slides: Slide[]; label: string }
+const { slides, label } = Astro.props
+// Bump when the slide files are replaced.
+const V = '?v=20261215c'
+---
+<figure class="carousel media" aria-roledescription="carousel" aria-label={label} data-carousel>
+  <div class="carousel-track" tabindex="0">
+    {slides.map((s, i) => (
+      <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.label}`}>
+        <img class="media-frame" src={s.src + V} alt={s.alt} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+    ))}
+  </div>
+  <div class="carousel-bar">
+    <button type="button" class="carousel-btn" data-prev aria-label="Previous funnel">&#8592;</button>
+    <span class="carousel-label" data-label aria-live="polite">{slides[0].label}</span>
+    <button type="button" class="carousel-btn" data-next aria-label="Next funnel">&#8594;</button>
+  </div>
+  <div class="carousel-dots">
+    {slides.map((s, i) => <button type="button" class="carousel-dot" data-dot={i} aria-label={`Show ${s.label}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+  </div>
+</figure>
+<script is:inline>
+document.querySelectorAll('[data-carousel]').forEach((c) => {
+  const t = c.querySelector('.carousel-track'), s = [...t.children], d = [...c.querySelectorAll('[data-dot]')], l = c.querySelector('[data-label]');
+  const names = s.map((x) => x.getAttribute('aria-label').replace(/^\d+ of \d+: /, ''));
+  const at = () => Math.round(t.scrollLeft / t.clientWidth);
+  const go = (i) => t.scrollTo({ left: ((i + s.length) % s.length) * t.clientWidth, behavior: 'smooth' });
+  c.querySelector('[data-prev]').onclick = () => go(at() - 1);
+  c.querySelector('[data-next]').onclick = () => go(at() + 1);
+  d.forEach((b, i) => (b.onclick = () => go(i)));
+  t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1) } });
+  let r; t.addEventListener('scroll', () => { cancelAnimationFrame(r); r = requestAnimationFrame(() => { const i = at(); d.forEach((b, j) => b.toggleAttribute('aria-current', j === i)); l.textContent = names[i] }) });
+});
+</script>
+<style>
+  .carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+  .carousel-track::-webkit-scrollbar{display:none}
+  .carousel-slide{flex:0 0 100%;scroll-snap-align:center}
+  .carousel-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+  .carousel-label{flex:0 1 20rem;text-align:center;font-weight:600}
+  .carousel-btn{width:44px;height:44px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:18px;cursor:pointer}
+  .carousel-btn:hover{border-color:#94A3B8}
+  .carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .carousel-dot{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:#CBD5E1;cursor:pointer}
+  .carousel-dot[aria-current]{background:#0F172A;width:22px}
+</style>

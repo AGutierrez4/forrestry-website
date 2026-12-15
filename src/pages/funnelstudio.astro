@@ -5,6 +5,7 @@ import Head from '../components/v2/Head.astro'
 import Cards from '../components/v2/Cards.astro'
 import Steps from '../components/v2/Steps.astro'
 import Feature from '../components/v2/Feature.astro'
+import Carousel from '../components/v2/Carousel.astro'
 import Faq from '../components/v2/Faq.astro'
 import Cta from '../components/v2/Cta.astro'
 import Honest from '../components/v2/Honest.astro'
@@ -42,7 +43,16 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
     <div class="wrap">
       <Head eyebrow="Seven funnels, one plan" title="Whatever you’re launching, the right pages and emails." lead="Each funnel type comes with the right pages, the right emails, and its own grading checklist. Funnels without a date never show a countdown or a date." />
       <div class="flex flex-wrap gap-3">{funnels.map((f) => <span class="rounded-full border border-line bg-white px-4 py-2 font-medium">{f}</span>)}</div>
-      <div class="mt-10"><Slot src="/media/f3-funnels.webp" note="Seven real FunnelStudio funnels for example businesses: webinar, 5-day challenge, evergreen webinar, application, free download, product launch, and onboarding." id="F3 · carousel" what="Real FunnelStudio pages in different design directions and funnel types, in phone and desktop frames. The strongest proof on the site." ratio="21/9" /></div>
+      <div class="mt-10"><Carousel label="Real FunnelStudio pages for example businesses" slides={[
+        { src: '/media/f3-slide-01.webp', label: 'Webinar: registration page', alt: 'FunnelStudio webinar registration page for a coach, on desktop and phone.' },
+        { src: '/media/f3-slide-02.webp', label: '5-day challenge: sign-up page', alt: 'FunnelStudio 5-day challenge sign-up page for a coach, on desktop and phone.' },
+        { src: '/media/f3-slide-03.webp', label: 'Evergreen webinar: registration page', alt: 'FunnelStudio evergreen webinar registration page for a coach, on desktop and phone.' },
+        { src: '/media/f3-slide-04.webp', label: 'Application: apply page', alt: 'FunnelStudio application apply page for a manufacturing consultant, on desktop and phone.' },
+        { src: '/media/f3-slide-05.webp', label: 'Free download: sign-up page', alt: 'FunnelStudio free download sign-up page for a manufacturing consultant, on desktop and phone.' },
+        { src: '/media/f3-slide-06.webp', label: 'Product launch: sales page', alt: 'FunnelStudio product launch sales page for a scheduling app, on desktop and phone.' },
+        { src: '/media/f3-slide-07.webp', label: 'Onboarding: welcome page', alt: 'FunnelStudio onboarding welcome page for a coaching program, on desktop and phone.' },
+        { src: '/media/f3-slide-08.webp', label: 'Webinar: VIP upgrade page', alt: 'FunnelStudio webinar VIP upgrade page for a coach, on desktop and phone.' }
+      ]} /></div>
     </div>
   </section>
   <section class="sec">
