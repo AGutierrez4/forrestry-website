@@ -34,6 +34,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <slot name="head" />
   </head>
   <body>
@@ -41,5 +42,15 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     <Nav />
     <main id="main" data-accent={accent}><slot /></main>
     <Footer />
+    <script is:inline>
+      // Reveal sections as they scroll in (the page is fully readable without this).
+      (() => {
+        const items = document.querySelectorAll('[data-reveal]');
+        if (!items.length) return;
+        if (!('IntersectionObserver' in window)) { items.forEach((e) => e.classList.add('in')); return; }
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        items.forEach((e) => io.observe(e));
+      })();
+    </script>
   </body>
 </html>

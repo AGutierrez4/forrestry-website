@@ -4,23 +4,30 @@
  * With `src` (image) or `video` (base path to .mp4/.webm/-poster.jpg) it shows the asset; otherwise the brief.
  * A caption shows only when a page passes one (note).
  */
-interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
-const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
+interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false; stage?: boolean; tint?: string }
+const { id, what, ratio = '16/10', class: cls = '', src, video, note, stage = false, tint } = Astro.props
+// A product-colored backdrop behind the screenshot or loop (the page's accent, or `tint`).
+const stageStyle = tint ? `--stage:${tint}` : undefined
+const wrap = stage ? 'stage' : ''
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
 const V = '?v=20261215c'
 const caption = note === false ? null : note ?? null
 ---
 {video ? (
-  <figure class={`media ${cls}`}>
+  <figure class={`media ${cls}`} data-reveal>
+    <div class={wrap} style={stageStyle}>
     <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
       <source src={`${video}.webm${V}`} type="video/webm" />
       <source src={`${video}.mp4${V}`} type="video/mp4" />
     </video>
+    </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : src ? (
-  <figure class={`media ${cls}`}>
+  <figure class={`media ${cls}`} data-reveal>
+    <div class={wrap} style={stageStyle}>
     <img class="media-frame" src={src + V} alt={what} loading="lazy" decoding="async" />
+    </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : (
