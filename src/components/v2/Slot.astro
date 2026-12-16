@@ -4,15 +4,21 @@
  * With `src` (image) or `video` (base path to .mp4/.webm/-poster.jpg) it shows the asset; otherwise the brief.
  * A caption shows only when a page passes one (note).
  */
+import { existsSync } from 'node:fs'
+import sharp from 'sharp'
 interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false }
 const { id, what, ratio = '16/10', class: cls = '', src, video, note } = Astro.props
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
 const V = '?v=20261215c'
 const caption = note === false ? null : note ?? null
+// Reserve the real size up front (width/height from the file), so the page never jumps while media loads.
+const dims = async (path: string) => { try { const f = 'public' + path; return existsSync(f) ? await sharp(f).metadata() : null } catch { return null } }
+const meta = video ? await dims(`${video}-poster.jpg`) : src ? await dims(src) : null
+const wh = meta?.width && meta?.height ? { width: meta.width, height: meta.height } : {}
 ---
 {video ? (
   <figure class={`media ${cls}`}>
-    <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
+    <video class="media-frame" {...wh} autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
       <source src={`${video}.webm${V}`} type="video/webm" />
       <source src={`${video}.mp4${V}`} type="video/mp4" />
     </video>
@@ -20,7 +26,7 @@ const caption = note === false ? null : note ?? null
   </figure>
 ) : src ? (
   <figure class={`media ${cls}`}>
-    <img class="media-frame" src={src + V} alt={what} loading="lazy" decoding="async" />
+    <img class="media-frame" {...wh} src={src + V} alt={what} loading="lazy" decoding="async" />
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : (

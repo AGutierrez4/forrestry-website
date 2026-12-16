@@ -17,9 +17,9 @@ const who = [
 const path = Astro.url.pathname
 ---
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-line">
-  <input type="checkbox" id="menu-toggle" class="peer sr-only" />
+  <input type="checkbox" id="menu-toggle" class="peer sr-only" aria-label="Open menu" />
   <div class="wrap flex h-16 items-center gap-8">
-    <a href="/" aria-label="Forrestry home" class="shrink-0"><Mark id="forrestry" size={32} /></a>
+    <a href="/" aria-label="forrestry.ai home" class="shrink-0"><Mark id="forrestry" size={32} /></a>
     <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-ink" aria-label="Main">
       <div class="nav-item">
         <button class="py-5 hover:text-emerald-deep" aria-haspopup="true">Products</button>
