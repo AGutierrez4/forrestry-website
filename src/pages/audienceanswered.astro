@@ -4,6 +4,7 @@ import Hero from '../components/v2/Hero.astro'
 import Head from '../components/v2/Head.astro'
 import Cards from '../components/v2/Cards.astro'
 import Steps from '../components/v2/Steps.astro'
+import LoopTour from '../components/v2/LoopTour.astro'
 import Feature from '../components/v2/Feature.astro'
 import Faq from '../components/v2/Faq.astro'
 import Cta from '../components/v2/Cta.astro'
@@ -26,18 +27,13 @@ import Slot from '../components/v2/Slot.astro'
       ]} />
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap">
-      <Head eyebrow="How it works" title="From a buyer’s question to a published answer." />
-      <Steps items={[
-        { title: 'Brand & Voice', body: 'Bring in your offer from FunnelStudio and your Brand Kit, or start fresh. Add writing samples so it learns how you sound.' },
-        { title: 'Questions', body: 'Build a bank of what buyers ask about cost, problems, comparisons, reviews, and the best options. Find them in pasted emails, in your call notes, or by talking it through.' },
-        { title: 'Answer', body: 'A short expert interview pulls out what you actually know: your prices, your process, your stories. A trust check flags any claim it can’t back up.' },
-        { title: 'Share', body: 'Turn each article into LinkedIn, Facebook, Instagram, and X posts, a short-video script, and an email, in your voice, planned on dates.' },
-        { title: 'Publish and use it', body: 'Publish to your BrandStory site’s blog in one click. Tag each article with the sales stage it helps, and copy the link to send before a call.' },
-      ]} />
-    </div>
-  </section>
+  <LoopTour id="how" eyebrow="How it works" title="From a buyer’s question to a published answer."  links={false} steps={[
+    { n: 'Brand & Voice', app: 'audienceanswered', body: 'Bring in your offer from FunnelStudio and your Brand Kit, or start fresh. Add writing samples so it learns how you sound.', alt: 'AudienceAnswered’s Brand and Voice page with the FunnelStudio import', media: { video: '/media/aa-brand-voice' } },
+    { n: 'Questions', app: 'audienceanswered', body: 'Build a bank of what buyers ask about cost, problems, comparisons, reviews, and the best options. Find them in pasted emails, in your call notes, or by talking it through.', alt: 'The question bank', media: { video: '/media/aa-questions' } },
+    { n: 'Answer', app: 'audienceanswered', body: 'A short expert interview pulls out what you actually know: your prices, your process, your stories. A trust check flags any claim it can’t back up.', alt: 'An article written from a buyer’s question, then passing its trust check', media: { video: '/media/q1-article' } },
+    { n: 'Share', app: 'audienceanswered', body: 'Turn each article into LinkedIn, Facebook, Instagram, and X posts, a short-video script, and an email, in your voice, planned on dates.', alt: 'One article becoming posts for several channels', media: { video: '/media/q3-share' } },
+    { n: 'Publish and use it', app: 'audienceanswered', body: 'Publish to your BrandStory site’s blog in one click. Tag each article with the sales stage it helps, and copy the link to send before a call.', alt: 'Publishing an article to a BrandStory site', media: { video: '/media/q4-publish' } },
+  ]} />
   <section class="sec sec-mist">
     <div class="wrap space-y-24">
       <Feature title="One article, every channel." body="Every approved article becomes ready-to-post pieces for the places your buyers spend time, all in the same voice and all pointing back to the full answer." asset={['Q3 · loop', 'One approved article becomes a LinkedIn post, an Instagram caption, an X post, a short-video script, and an email, all in the same voice.', '/media/q3-share']} />

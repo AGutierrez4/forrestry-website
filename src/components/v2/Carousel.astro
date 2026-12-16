@@ -7,7 +7,7 @@ interface Slide { src: string; alt: string; label: string }
 interface Props { slides: Slide[]; label: string }
 const { slides, label } = Astro.props
 // Bump when the slide files are replaced.
-const V = '?v=20261215c'
+const V = '?v=20261216a'
 ---
 <figure class="carousel media" aria-roledescription="carousel" aria-label={label} data-carousel>
   <div class="carousel-track" tabindex="0">
@@ -18,9 +18,9 @@ const V = '?v=20261215c'
     ))}
   </div>
   <div class="carousel-bar">
-    <button type="button" class="carousel-btn" data-prev aria-label="Previous funnel">&#8592;</button>
+    <button type="button" class="carousel-btn" data-prev aria-label="Previous slide">&#8592;</button>
     <span class="carousel-label" data-label aria-live="polite">{slides[0].label}</span>
-    <button type="button" class="carousel-btn" data-next aria-label="Next funnel">&#8594;</button>
+    <button type="button" class="carousel-btn" data-next aria-label="Next slide">&#8594;</button>
   </div>
   <div class="carousel-dots">
     {slides.map((s, i) => <button type="button" class="carousel-dot" data-dot={i} aria-label={`Show ${s.label}`} aria-current={i === 0 ? 'true' : undefined}></button>)}

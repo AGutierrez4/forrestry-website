@@ -4,6 +4,7 @@ import Hero from '../components/v2/Hero.astro'
 import Head from '../components/v2/Head.astro'
 import Cards from '../components/v2/Cards.astro'
 import Steps from '../components/v2/Steps.astro'
+import LoopTour from '../components/v2/LoopTour.astro'
 import Feature from '../components/v2/Feature.astro'
 import Carousel from '../components/v2/Carousel.astro'
 import Faq from '../components/v2/Faq.astro'
@@ -28,17 +29,12 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
       ]} />
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap">
-      <Head eyebrow="How it works" title="Four steps from idea to live pages." />
-      <Steps items={[
-        { title: 'Brain Dump', body: 'A guided conversation, by voice or text, about your offer, your audience, and your story. No prompts to write.' },
-        { title: 'Strategic Blueprint', body: 'Your Big Domino, hook, promise, objections, and the words your audience uses, mapped before any copy is written.' },
-        { title: 'Build', body: 'Choose what you’re building and a design direction, or use your Brand Kit. Every page and every supporting piece comes from the same Blueprint.' },
-        { title: 'Publish', body: 'One click puts the pages live. Connect your own domain when you’re ready.' },
-      ]} />
-    </div>
-  </section>
+  <LoopTour id="how" eyebrow="How it works" title="Four steps from idea to live pages."  links={false} steps={[
+    { n: 'Brain Dump', app: 'funnelstudio', body: 'A guided conversation, by voice or text, about your offer, your audience, and your story. No prompts to write.', alt: 'The Brain Dump conversation', media: { video: '/media/f1-brain-dump' } },
+    { n: 'Strategic Blueprint', app: 'funnelstudio', body: 'Your Big Domino, hook, promise, objections, and the words your audience uses, mapped before any copy is written.', alt: 'One blueprint turning into pages, script, slides, and ads', media: { video: '/media/f5-blueprint' } },
+    { n: 'Build', app: 'funnelstudio', body: 'Choose what you’re building and a design direction, or use your Brand Kit. Every page and every supporting piece comes from the same Blueprint.', alt: 'Funnel pages built from the blueprint', media: { video: '/media/funnel-pages' } },
+    { n: 'Publish', app: 'funnelstudio', body: 'One click puts the pages live. Connect your own domain when you’re ready.', alt: 'A funnel page going live', media: { video: '/media/publish-page' } },
+  ]} />
   <section class="sec sec-mist">
     <div class="wrap">
       <Head eyebrow="Seven funnels, one plan" title="Whatever you’re launching, the right pages and emails." lead="Each funnel type comes with the right pages, the right emails, and its own grading checklist. Funnels without a date never show a countdown or a date." />

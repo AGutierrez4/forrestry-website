@@ -4,6 +4,7 @@ import Hero from '../components/v2/Hero.astro'
 import Head from '../components/v2/Head.astro'
 import Cards from '../components/v2/Cards.astro'
 import Steps from '../components/v2/Steps.astro'
+import LoopTour from '../components/v2/LoopTour.astro'
 import Slot from '../components/v2/Slot.astro'
 import Feature from '../components/v2/Feature.astro'
 import Cta from '../components/v2/Cta.astro'
@@ -32,22 +33,16 @@ const kits = [
       ]} />
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap">
-      <Head eyebrow="Example" title="A webinar launch, start to finish" lead="Here is how one launch moves through Forrestry. Every step happens in the product named on it, and each one hands its work to the next." />
-      <Steps items={[
-        { title: 'Brain Dump', body: 'In FunnelStudio, a guided conversation by voice or text about your offer and audience.' },
-        { title: 'Funnel and webinar', body: 'FunnelStudio designs and writes the registration, VIP upgrade, and thank-you pages, plus the webinar script, slides, and email sequence, all from the same plan.' },
-        { title: 'Send to your sales platform', body: 'One click creates a Funnel Kit in your Forrestry OTM Sales Platform with the pages, emails, and timeline in place.' },
-        { title: 'Sign-up form', body: 'Registrants become contacts and move to Registered automatically.' },
-        { title: 'Publish', body: 'FunnelStudio puts the pages live on a Forrestry-hosted address, then on your own domain.' },
-        { title: 'Run the event', body: 'Reminders, replay, and offer-deadline emails go out on schedule from your own sending domain.' },
-        { title: 'Sell', body: 'Checkout through your Stripe account: one-time, payment plan, or subscription, with an order bump.' },
-        { title: 'Follow up', body: 'Email sequences treat attendees, no-shows, and buyers differently. Your pipeline updates itself.' },
-      ]} />
-      <div class="mt-10"><Slot src="/media/p2-timeline.webp" id="P2 · timeline graphic" what="The eight steps on one line with a small real screen at each step (vertical on phones)." ratio="21/9" /></div>
-    </div>
-  </section>
+  <LoopTour id="example" eyebrow="Example" title="A webinar launch, start to finish" lead="Here is how one launch moves through Forrestry. Every step happens in the product named on it, and each one hands its work to the next." links={false} steps={[
+    { n: 'Brain Dump', app: 'funnelstudio', body: 'In FunnelStudio, a guided conversation by voice or text about your offer and audience.', alt: 'FunnelStudio’s Brain Dump conversation about an offer', media: { video: '/media/f1-brain-dump' } },
+    { n: 'Funnel and webinar', app: 'funnelstudio', body: 'FunnelStudio designs and writes the registration, VIP upgrade, and thank-you pages, plus the webinar script, slides, and email sequence, all from the same plan.', alt: 'Funnel pages written and designed by FunnelStudio', media: { video: '/media/funnel-pages' } },
+    { n: 'Send to your sales platform', app: 'forrestry', body: 'One click creates a Funnel Kit in your Forrestry OTM Sales Platform with the pages, emails, and timeline in place.', alt: 'A Funnel Kit in the Forrestry OTM Sales Platform', media: { video: '/media/crm-kit' } },
+    { n: 'Sign-up form', app: 'forrestry', body: 'Registrants become contacts and move to Registered automatically.', alt: 'A sign-up form filled in, then the new contact appearing in the contact list', media: { video: '/media/signup-contacts' } },
+    { n: 'Publish', app: 'funnelstudio', body: 'FunnelStudio puts the pages live on a Forrestry-hosted address, then on your own domain.', alt: 'A funnel page going live on a hosted address', media: { video: '/media/publish-page' } },
+    { n: 'Run the event', app: 'forrestry', body: 'Reminders, replay, and offer-deadline emails go out on schedule from your own sending domain.', alt: 'The email sequence timed from the webinar date', media: { video: '/media/crm-sequence' } },
+    { n: 'Sell', app: 'forrestry', body: 'Checkout through your Stripe account: one-time, payment plan, or subscription, with an order bump.', alt: 'Products and orders on the payments screen', media: { video: '/media/crm-payments' } },
+    { n: 'Follow up', app: 'forrestry', body: 'Email sequences treat attendees, no-shows, and buyers differently. Your pipeline updates itself.', alt: 'The pipeline with contacts in each stage', media: { video: '/media/crm-pipeline' } },
+  ]} />
   <section class="sec sec-mist">
     <div class="wrap">
       <Feature title="Always know the next step." body="Every Forrestry product shows the same launch plan on its home screen, from choosing your plan to publishing your first article. Steps tick themselves off as you finish them, and Go opens the right page in the right product." asset={['P3 · screenshot', 'The Your launch plan card with a few steps ticked.', '/media/crm-home.webp']} eyebrow="Your launch plan" />

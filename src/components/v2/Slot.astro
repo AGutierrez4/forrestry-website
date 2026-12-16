@@ -12,7 +12,7 @@ const { id, what, ratio = '16/10', class: cls = '', src, video, note, stage = fa
 const stageStyle = tint ? `--stage:${tint}` : undefined
 const wrap = stage ? 'stage' : ''
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
-const V = '?v=20261215c'
+const V = '?v=20261216a'
 const caption = note === false ? null : note ?? null
 // Reserve the real size up front (width/height from the file), so the page never jumps while media loads.
 const dims = async (path: string) => { try { const f = 'public' + path; return existsSync(f) ? await sharp(f).metadata() : null } catch { return null } }
