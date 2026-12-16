@@ -2,8 +2,10 @@
 /**
  * Where an image or video goes (see docs/website-v2/03_ASSETS.md).
  * With `src` (image) or `video` (base path to .mp4/.webm/-poster.jpg) it shows the asset; otherwise the brief.
- * A caption shows only when a page passes one (note).
+ * A caption shows only when a page passes one (note). `stage` puts it on a product-colored backdrop.
  */
+import { existsSync } from 'node:fs'
+import sharp from 'sharp'
 interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false; stage?: boolean; tint?: string }
 const { id, what, ratio = '16/10', class: cls = '', src, video, note, stage = false, tint } = Astro.props
 // A product-colored backdrop behind the screenshot or loop (the page's accent, or `tint`).
@@ -12,21 +14,25 @@ const wrap = stage ? 'stage' : ''
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
 const V = '?v=20261215c'
 const caption = note === false ? null : note ?? null
+// Reserve the real size up front (width/height from the file), so the page never jumps while media loads.
+const dims = async (path: string) => { try { const f = 'public' + path; return existsSync(f) ? await sharp(f).metadata() : null } catch { return null } }
+const meta = video ? await dims(`${video}-poster.jpg`) : src ? await dims(src) : null
+const wh = meta?.width && meta?.height ? { width: meta.width, height: meta.height } : {}
 ---
 {video ? (
   <figure class={`media ${cls}`} data-reveal>
     <div class={wrap} style={stageStyle}>
-    <video class="media-frame" autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
-      <source src={`${video}.webm${V}`} type="video/webm" />
-      <source src={`${video}.mp4${V}`} type="video/mp4" />
-    </video>
+      <video class="media-frame" {...wh} autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
+        <source src={`${video}.webm${V}`} type="video/webm" />
+        <source src={`${video}.mp4${V}`} type="video/mp4" />
+      </video>
     </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
 ) : src ? (
   <figure class={`media ${cls}`} data-reveal>
     <div class={wrap} style={stageStyle}>
-    <img class="media-frame" src={src + V} alt={what} loading="lazy" decoding="async" />
+      <img class="media-frame" {...wh} src={src + V} alt={what} loading="lazy" decoding="async" />
     </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
