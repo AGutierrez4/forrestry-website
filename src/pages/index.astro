@@ -8,7 +8,6 @@ import Mark from '../components/v2/Mark.astro'
 import B from '../components/v2/B.astro'
 import Honest from '../components/v2/Honest.astro'
 import Cta from '../components/v2/Cta.astro'
-import HeroTabs from '../components/v2/HeroTabs.astro'
 import LoopTour from '../components/v2/LoopTour.astro'
 import PlanCards from '../components/v2/PlanCards.astro'
 import { APPS, GET_STARTED, PRICES, TALK } from '../lib/brand'
@@ -31,7 +30,7 @@ const software = { '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 ---
 <Site title="Forrestry | The one-to-many sales platform for coaches, consultants, vibe coders, and agencies" description="Shape your offer, build the funnel, run the webinar or launch, take payment, and follow up, all in one place and one voice. Every product included, from $197/mo." schema={[software]}>
   <Hero eyebrow="The one-to-many (OTM) sales platform" title="Teach once. Sell to the whole room." sub="Forrestry gives coaches, consultants, vibe coders, and agencies everything to sell to many people at once: your funnel, your webinar or launch, your website, your emails, your checkout, and your contacts. One subscription, and one voice across all of it." secondary={['See how it works', '/how-it-works']} note="Every product included · Connect your own domain and Stripe · No Forrestry fee on your sales">
-    <HeroTabs />
+    <div class="mt-14"><Slot stage video="/media/a2-hero" id="A2 · hero loop, 12 s" what="Four real screens cross-fading in a browser frame: OTM Sales Platform home with the launch plan, a FunnelStudio page, an AudienceAnswered article, a BrandStory site." /></div>
   </Hero>
 
   <section class="who-bar border-y border-line">
