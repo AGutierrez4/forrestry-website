@@ -17,13 +17,13 @@ const home: Step[] = [
   { n: 'Shape your offer', app: 'funnelstudio', body: 'In FunnelStudio, talk through your idea in a Brain Dump. A half-formed idea is fine. It asks follow-up questions and turns your answers into a Funnel Profile.', alt: 'A FunnelStudio Brain Dump conversation about an offer', media: { video: '/media/f1-brain-dump' } },
   { n: 'Build the funnel', app: 'funnelstudio', body: 'One Strategic Blueprint becomes your pages, webinar script, slides, email sequence, and ads, all saying the same thing.', alt: 'A FunnelStudio Strategic Blueprint, then the funnel pages, webinar script, slides, and emails made from it', media: { video: '/media/fs-blueprint' } },
   { n: 'Give them a place to land', app: 'brandstory', body: 'When people look you up, BrandStory gives them a website that tells your customer’s story, separate from your funnel and on your own domain.', alt: 'BrandStory’s Site Partner changing a headline on a coaching website', media: { video: '/media/b3-partner' } },
-  { n: 'Answer what they’re asking', app: 'audienceanswered', body: 'AudienceAnswered turns the questions your buyers ask into articles and posts in your voice, for your blog, your socials, and anywhere else they look for answers. Each one points back to your event.', alt: 'AudienceAnswered writing an article from a buyer’s question, then passing its trust check', media: { video: '/media/q1-article' } },
+  { n: 'Answer what they’re asking', app: 'audienceanswered', body: 'AudienceAnswered turns the questions your buyers ask into articles and posts in your voice, for your blog, your socials, and anywhere else they look for answers. Each one points back to your event.', alt: 'AudienceAnswered writing an article from a buyer’s question, then passing its trust check', media: { video: '/media/aa-write' } },
   { n: 'Ensure they show up', app: 'forrestry', body: 'Confirmation, reminders, a live-now email, the replay, and the offer deadline go out on a timeline set from your event date, in each person’s own time zone.', alt: 'The email timeline for a webinar launch on the Forrestry OTM Sales Platform', media: { video: '/media/crm-showup' } },
   { n: 'Get paid and follow up', app: 'forrestry', color: '#F5B301', body: 'Checkout runs through your own Stripe account, payment plans included. Follow-up emails reach everyone who hasn’t bought yet, and your next articles bring in the next group of buyers.', alt: 'The payments screen with a payment-plan product and new orders', media: { video: '/media/crm-getpaid' } },
 ]
 const { steps = home, eyebrow = 'Your Forrestry journey', title = 'From first idea to paying customers, then again.', lead = 'This is how your business runs on Forrestry. You start with a plan, and each step hands what it learned to the next.', id = 'loop', links = true } = Astro.props as Props
 const accent = (s: Step) => s.color ?? APPS[s.app].accent
-const V = '?v=20261216b'
+const V = '?v=20261216c'
 ---
 <section class="dark sec" id={id}>
   <div class="wrap">
