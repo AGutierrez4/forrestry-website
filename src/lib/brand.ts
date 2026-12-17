@@ -40,4 +40,4 @@ export const ACCOUNT = (import.meta.env.PUBLIC_ACCOUNT_ORIGIN || 'https://accoun
 export const SIGN_IN = `${ACCOUNT}/signin`;
 export const GET_STARTED = `${ACCOUNT}/signup?return_to=${encodeURIComponent(`${ACCOUNT}/billing`)}`;
 export const TALK = '/contact?topic=agency';
-export const PRICES = { pro: 197, plus: 347 };
+export const PRICES = { pro: 197, plus: 397 };
