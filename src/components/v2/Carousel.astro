@@ -7,7 +7,7 @@ interface Slide { src: string; alt: string; label: string }
 interface Props { slides: Slide[]; label: string }
 const { slides, label } = Astro.props
 // Bump when the slide files are replaced.
-const V = '?v=20261216a'
+const V = '?v=20261216b'
 ---
 <figure class="carousel media" aria-roledescription="carousel" aria-label={label} data-carousel>
   <div class="carousel-track" tabindex="0">

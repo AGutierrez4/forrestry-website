@@ -6,13 +6,13 @@
  */
 import { existsSync } from 'node:fs'
 import sharp from 'sharp'
-interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false; stage?: boolean; tint?: string }
-const { id, what, ratio = '16/10', class: cls = '', src, video, note, stage = false, tint } = Astro.props
+interface Props { id: string; what: string; ratio?: string; class?: string; src?: string; video?: string; note?: string | false; stage?: boolean; tint?: string; eager?: boolean }
+const { id, what, ratio = '16/10', class: cls = '', src, video, note, stage = false, tint, eager = false } = Astro.props
 // A product-colored backdrop behind the screenshot or loop (the page's accent, or `tint`).
 const stageStyle = tint ? `--stage:${tint}` : undefined
 const wrap = stage ? 'stage' : ''
 // Bump when media files are replaced, so browsers and the CDN fetch the new ones.
-const V = '?v=20261216a'
+const V = '?v=20261216b'
 const caption = note === false ? null : note ?? null
 // Reserve the real size up front (width/height from the file), so the page never jumps while media loads.
 const dims = async (path: string) => { try { const f = 'public' + path; return existsSync(f) ? await sharp(f).metadata() : null } catch { return null } }
@@ -22,10 +22,22 @@ const wh = meta?.width && meta?.height ? { width: meta.width, height: meta.heigh
 {video ? (
   <figure class={`media ${cls}`} data-reveal>
     <div class={wrap} style={stageStyle}>
-      <video class="media-frame" {...wh} autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
-        <source src={`${video}.webm${V}`} type="video/webm" />
-        <source src={`${video}.mp4${V}`} type="video/mp4" />
-      </video>
+      {eager ? (<>
+        <link rel="preload" as="image" href={`${video}-poster.jpg${V}`} fetchpriority="high" />
+        <video class="media-frame" {...wh} autoplay muted loop playsinline preload="metadata" poster={`${video}-poster.jpg${V}`} aria-label={what}>
+          <source src={`${video}.webm${V}`} type="video/webm" />
+          <source src={`${video}.mp4${V}`} type="video/mp4" />
+        </video>
+      </>) : (
+        <!-- Below the hero: a lazy poster image, and the video loads and plays only while it is on screen (Site.astro). -->
+        <div class="slot-vid">
+          <img class="media-frame" {...wh} src={`${video}-poster.jpg${V}`} alt="" loading="lazy" decoding="async" />
+          <video class="media-frame" muted loop playsinline preload="none" aria-label={what} data-inview>
+            <source src={`${video}.webm${V}`} type="video/webm" />
+            <source src={`${video}.mp4${V}`} type="video/mp4" />
+          </video>
+        </div>
+      )}
     </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>

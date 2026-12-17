@@ -137,6 +137,10 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .tour-pane { display: none; }
 .tour-shot .tour-frame { border-radius: 18px; overflow: hidden; background: #0B1220; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 255, 255, 0.14); }
 .tour-shot img, .tour-shot video { display: block; width: 100%; height: auto; }
+/* The poster is a lazy image under the video (a video poster would load on page open); the video covers it once it plays. */
+.tour-frame { position: relative; }
+.tour-frame img.tour-poster { display: block; width: 100%; height: auto; }
+.tour-frame video[data-loop] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tour-stage { border-radius: 26px; padding: clamp(14px, 2.4vw, 28px);
   background:
     radial-gradient(75% 80% at 25% 5%, color-mix(in srgb, var(--stage) 60%, #0F172A) 0%, transparent 75%),
@@ -171,3 +175,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
   .js .tour-step { opacity: .6; } .js .tour-step.on { opacity: 1; border-left-color: var(--c); }
   .js .tour-shot { display: none; } .js .tour-shot.on { display: block; }
 }
+
+/* Videos below the hero: the poster image holds the size; the video sits on top once it plays. */
+.slot-vid { position: relative; }
+.slot-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

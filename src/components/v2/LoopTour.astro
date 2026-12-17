@@ -12,16 +12,18 @@ type Media = { video: string } | { img: string }
 type App = 'audienceanswered' | 'brandstory' | 'funnelstudio' | 'forrestry'
 type Step = { n: string; app: App; color?: string; body: string; alt: string; media: Media }
 interface Props { steps?: Step[]; eyebrow?: string; title?: string; lead?: string; id?: string; links?: boolean }
-const home: { n: string; app: 'audienceanswered' | 'brandstory' | 'funnelstudio' | 'forrestry'; color?: string; body: string; alt: string; media: Media }[] = [
-  { n: 'Be found', app: 'audienceanswered', body: 'AudienceAnswered turns the questions your buyers ask into articles and posts in your voice.', alt: 'AudienceAnswered writing an article from a buyer’s question, then passing its trust check', media: { video: '/media/q1-article' } },
-  { n: 'Earn trust', app: 'brandstory', body: 'BrandStory builds the website those answers live on, with your customer’s story at the center.', alt: 'BrandStory’s Site Partner changing a headline on a coaching website', media: { video: '/media/b3-partner' } },
-  { n: 'Fill the room', app: 'funnelstudio', body: 'FunnelStudio writes, designs, and publishes your funnel. Every sign-up lands in your Forrestry OTM Sales Platform.', alt: 'FunnelStudio turning one blueprint into funnel pages, a webinar script, slides, and ads', media: { video: '/media/f5-blueprint' } },
-  { n: 'Make the offer', app: 'forrestry', body: 'Your webinar, challenge, or launch runs on a timeline Forrestry sets up: reminders, replay, and offer deadline included.', alt: 'The Forrestry OTM Sales Platform email sequence timed from the webinar date', media: { video: '/media/crm-sequence' } },
-  { n: 'Get paid and follow up', app: 'forrestry', color: '#F5B301', body: 'Checkout through your own Stripe account, payment plans included. Email sequences follow up with everyone who hasn’t bought yet.', alt: 'The Forrestry OTM Sales Platform payments screen with products and orders', media: { video: '/media/crm-payments' } },
+const home: Step[] = [
+  { n: 'Start with the plan', app: 'forrestry', body: 'Your Forrestry OTM Sales Platform maps every step of your launch, ticks each one off as you finish it, and opens the right product when you press Go.', alt: 'The launch plan on the Forrestry OTM Sales Platform home screen, from the first step to the last', media: { video: '/media/crm-plan' } },
+  { n: 'Shape your offer', app: 'funnelstudio', body: 'In FunnelStudio, talk through your idea in a Brain Dump. A half-formed idea is fine. It asks follow-up questions and turns your answers into a Funnel Profile.', alt: 'A FunnelStudio Brain Dump conversation about an offer', media: { video: '/media/f1-brain-dump' } },
+  { n: 'Build the funnel', app: 'funnelstudio', body: 'One Strategic Blueprint becomes your pages, webinar script, slides, email sequence, and ads, all saying the same thing.', alt: 'A FunnelStudio Strategic Blueprint, then the funnel pages, webinar script, slides, and emails made from it', media: { video: '/media/fs-blueprint' } },
+  { n: 'Give them a place to land', app: 'brandstory', body: 'When people look you up, BrandStory gives them a website that tells your customer’s story, separate from your funnel and on your own domain.', alt: 'BrandStory’s Site Partner changing a headline on a coaching website', media: { video: '/media/b3-partner' } },
+  { n: 'Answer what they’re asking', app: 'audienceanswered', body: 'AudienceAnswered turns the questions your buyers ask into articles and posts in your voice, for your blog, your socials, and anywhere else they look for answers. Each one points back to your event.', alt: 'AudienceAnswered writing an article from a buyer’s question, then passing its trust check', media: { video: '/media/q1-article' } },
+  { n: 'Ensure they show up', app: 'forrestry', body: 'Confirmation, reminders, a live-now email, the replay, and the offer deadline go out on a timeline set from your event date, in each person’s own time zone.', alt: 'The email timeline for a webinar launch on the Forrestry OTM Sales Platform', media: { video: '/media/crm-showup' } },
+  { n: 'Get paid and follow up', app: 'forrestry', color: '#F5B301', body: 'Checkout runs through your own Stripe account, payment plans included. Follow-up emails reach everyone who hasn’t bought yet, and your next articles bring in the next group of buyers.', alt: 'The payments screen with a payment-plan product and new orders', media: { video: '/media/crm-getpaid' } },
 ]
-const { steps = home, eyebrow = 'The sales loop', title = 'One loop, from stranger to customer.', lead = 'Each Forrestry product handles one part of the loop, and everything it learns flows into the next.', id = 'loop', links = true } = Astro.props as Props
+const { steps = home, eyebrow = 'Your Forrestry journey', title = 'From first idea to paying customers, then again.', lead = 'This is how your business runs on Forrestry. You start with a plan, and each step hands what it learned to the next.', id = 'loop', links = true } = Astro.props as Props
 const accent = (s: Step) => s.color ?? APPS[s.app].accent
-const V = '?v=20261216a'
+const V = '?v=20261216b'
 ---
 <section class="dark sec" id={id}>
   <div class="wrap">
@@ -38,7 +40,7 @@ const V = '?v=20261216a'
               <div class="tour-stage">
                 <div class="tour-frame">
                   {'video' in s.media
-                    ? <video muted loop playsinline preload="none" poster={`${s.media.video}-poster.jpg${V}`} aria-label={s.alt} data-loop><source src={`${s.media.video}.webm${V}`} type="video/webm" /><source src={`${s.media.video}.mp4${V}`} type="video/mp4" /></video>
+                    ? <><img class="tour-poster" src={`${s.media.video}-poster.jpg${V}`} alt="" width="1280" height="800" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" aria-label={s.alt} data-loop><source src={`${s.media.video}.webm${V}`} type="video/webm" /><source src={`${s.media.video}.mp4${V}`} type="video/mp4" /></video></>
                     : <img src={s.media.img + V} alt={s.alt} loading="lazy" decoding="async" />}
                 </div>
               </div>
@@ -53,7 +55,7 @@ const V = '?v=20261216a'
               <div class="tour-stage">
                 <div class="tour-frame">
                   {'video' in s.media
-                    ? <video muted loop playsinline preload="none" poster={`${s.media.video}-poster.jpg${V}`} data-loop><source src={`${s.media.video}.webm${V}`} type="video/webm" /><source src={`${s.media.video}.mp4${V}`} type="video/mp4" /></video>
+                    ? <><img class="tour-poster" src={`${s.media.video}-poster.jpg${V}`} alt="" width="1280" height="800" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-loop><source src={`${s.media.video}.webm${V}`} type="video/webm" /><source src={`${s.media.video}.mp4${V}`} type="video/mp4" /></video></>
                     : <img src={s.media.img + V} alt="" loading="lazy" decoding="async" />}
                 </div>
               </div>

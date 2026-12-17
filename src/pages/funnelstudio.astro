@@ -17,7 +17,7 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
 ---
 <Site accent="funnelstudio" title="FunnelStudio by Forrestry | From one conversation to a published funnel" description="A Brain Dump conversation becomes your offer plan, designed funnel pages, webinar script and slides, email sequence, and ads. Publish in one click. Included in every Forrestry plan.">
   <Hero app="funnelstudio" role="Launch" title="Talk through your offer. Get a funnel ready to publish." sub="FunnelStudio asks the questions a launch strategist would, then writes and designs everything your launch needs, in your voice, from one plan." secondary={['How Forrestry works', '/how-it-works']}>
-    <div class="mt-14"><Slot video="/media/f1-brain-dump" id="F1 · Brain Dump loop, 15 s" what="The Brain Dump conversation, voice input lighting up, then the Strategic Blueprint appearing." /></div>
+    <div class="mt-14"><Slot eager video="/media/f1-brain-dump" id="F1 · Brain Dump loop, 15 s" what="The Brain Dump conversation, voice input lighting up, then the Strategic Blueprint appearing." /></div>
   </Hero>
   <section class="sec sec-mist">
     <div class="wrap">
@@ -31,9 +31,9 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
   </section>
   <LoopTour id="how" eyebrow="How it works" title="Four steps from idea to live pages."  links={false} steps={[
     { n: 'Brain Dump', app: 'funnelstudio', body: 'A guided conversation, by voice or text, about your offer, your audience, and your story. No prompts to write.', alt: 'The Brain Dump conversation', media: { video: '/media/f1-brain-dump' } },
-    { n: 'Strategic Blueprint', app: 'funnelstudio', body: 'Your Big Domino, hook, promise, objections, and the words your audience uses, mapped before any copy is written.', alt: 'One blueprint turning into pages, script, slides, and ads', media: { video: '/media/f5-blueprint' } },
-    { n: 'Build', app: 'funnelstudio', body: 'Choose what you’re building and a design direction, or use your Brand Kit. Every page and every supporting piece comes from the same Blueprint.', alt: 'Funnel pages built from the blueprint', media: { video: '/media/funnel-pages' } },
-    { n: 'Publish', app: 'funnelstudio', body: 'One click puts the pages live. Connect your own domain when you’re ready.', alt: 'A funnel page going live', media: { video: '/media/publish-page' } },
+    { n: 'Strategic Blueprint', app: 'funnelstudio', body: 'Your Big Domino, hook, promise, objections, and the words your audience uses, mapped before any copy is written.', alt: 'One blueprint turning into pages, script, slides, and ads', media: { video: '/media/fs-blueprint' } },
+    { n: 'Build', app: 'funnelstudio', body: 'Choose what you’re building and a design direction, or use your Brand Kit. Every page and every supporting piece comes from the same Blueprint.', alt: 'Funnel pages built from the blueprint', media: { video: '/media/fs-build' } },
+    { n: 'Publish', app: 'funnelstudio', body: 'One click puts the pages live. Connect your own domain when you’re ready.', alt: 'A funnel page going live', media: { video: '/media/fs-publish' } },
   ]} />
   <section class="sec sec-mist">
     <div class="wrap">
@@ -54,7 +54,7 @@ const funnels = ['Webinar launch', '5-day challenge', 'Free download', 'Product 
   <section class="sec">
     <div class="wrap space-y-24">
       <Feature title="Everything from the same Blueprint." bullets={['**Designed funnel pages** in five design directions, with real typography and color, built for phones first.', '**Webinar script and slides:** a complete script and a clean slide deck (.pptx) with your script in the speaker notes.', '**Email sequences** that refer back to what you taught.', '**Ads** for cold, warm, and hot audiences, each with its own angle.', '**Video scripts and a 60-second pitch** for page videos and short social clips.']} asset={['F5 · loop', 'One Blueprint, five outputs: the funnel page, the webinar script, the slides, the email sequence, and an ad, for the same example offer.', '/media/f5-blueprint']} />
-      <Feature flip title="Your event, live on the page." body="Set your event date and spots once. Countdown timers, dates, and visitor time zones update on every page by themselves. Value stacks use real reference prices that you confirm." asset={['F2 · loop', 'The same registration page seen by visitors in New York and Los Angeles: one event date, each sees their own local time, and the countdown ticks live.', '/media/f2-event']} />
+      <Feature flip title="Your event, live on the page." body="Set your event date and spots once. Countdown timers, dates, and visitor time zones update on every page by themselves. Value stacks use real reference prices that you confirm." asset={['F2 · loop', 'The same registration page seen by visitors in New York and Los Angeles: one event date, each sees their own local time, and the countdown ticks live.', '/media/fs-event']} />
       <Feature title="Edit without starting over." bullets={['Change one part (a page, a section, or a single email) with a plain instruction.', 'Edit text directly on the page.', 'Every change is saved as a version, so you can always go back.', 'Grading checks each piece against a checklist for its type, and Fix this rewrites only what fell short.']} asset={['F4 · loop', 'Change one part: a plain instruction rewrites only the headline, and the change is saved as a new version.', '/media/f4-change-part']} />
     </div>
   </section>
