@@ -1,0 +1,37 @@
+---
+import Site from '../../layouts/Site.astro'
+// Sends to a forrestry.ai CRM form (set PUBLIC_PRIVACY_FORM_URL); email is the fallback.
+const FORM = (import.meta.env.PUBLIC_PRIVACY_FORM_URL || '').trim()
+const staging = import.meta.env.PUBLIC_STAGING === '1'
+const field = 'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text-base focus:border-ink focus:outline-none'
+---
+<Site title="Privacy request | Forrestry" description="Ask to see, correct, or delete your personal information, or to opt out.">
+  <section class="wrap max-w-3xl pt-20 pb-24">
+    {staging && <p class="mb-8 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">Draft for legal review (shown on staging only). Not yet in force.</p>}
+    <h1 class="h1 text-[44px]">Privacy request</h1>
+    <p class="lead mt-6">Ask what personal information we have about you, get a copy, correct it, delete it, or opt out of the sale or sharing of personal information. We confirm your identity by email before acting, and answer within 45 days.</p>
+    <p class="mt-4 text-body">If a business that uses Forrestry has your information (for example, you are on their email list), please contact that business. We will help them respond.</p>
+    {FORM ? (
+      <form method="post" action={FORM} class="card mt-10 space-y-5">
+        <label class="block font-semibold">Your name<input name="first_name" required autocomplete="name" class={field} /></label>
+        <label class="block font-semibold">Email<input name="email" type="email" required autocomplete="email" class={field} /></label>
+        <label class="block font-semibold">State where you live<input name="state" autocomplete="address-level1" class={field} /></label>
+        <label class="block font-semibold">What would you like us to do?
+          <select name="request_type" required class={field}>
+            <option>Tell me what personal information you have</option>
+            <option>Send me a copy</option>
+            <option>Correct my information</option>
+            <option>Delete my information</option>
+            <option>Do not sell or share my personal information</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="block font-semibold">Details (optional)<textarea name="message" rows="5" class={field}></textarea></label>
+        <label class="flex gap-3 text-sm text-body"><input type="checkbox" name="confirm" value="yes" required class="mt-1" />I am the person this request is about, or I am authorized to make it for them.</label>
+        <button type="submit" class="btn btn-primary w-full">Send request</button>
+      </form>
+    ) : (
+      <div class="card mt-10"><p class="h3">Email us</p><p class="mt-2 text-body">Write to privacy@forrestry.ai with your name, the email address we may have, and what you would like us to do.</p></div>
+    )}
+  </section>
+</Site>
