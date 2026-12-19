@@ -1,0 +1,15 @@
+---
+/**
+ * A narrated video that plays when clicked (sound on, captions available). Loads nothing until clicked.
+ * `video` is the base path: <video>.mp4, <video>.vtt (captions), <video>-poster.jpg.
+ */
+interface Props { video: string; title: string; class?: string }
+const { video, title, class: cls = '' } = Astro.props
+const V = '?v=20261219a'
+---
+<figure class={`media ${cls}`} data-reveal>
+  <video class="media-frame w-full" controls playsinline preload="none" width="1280" height="800" poster={`${video}-poster.jpg${V}`} aria-label={title}>
+    <source src={`${video}.mp4${V}`} type="video/mp4" />
+    <track kind="captions" src={`${video}.vtt${V}`} srclang="en" label="English" />
+  </video>
+</figure>

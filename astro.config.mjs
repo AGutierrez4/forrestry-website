@@ -19,5 +19,12 @@ export default defineConfig({
     '/masterclass/strategy': '/',
     '/masterclass/vip': '/',
     '/masterclass/confirmed': '/',
+    '/learning-center': '/',
+    '/learning-center/welcome-to-the-learning-center': '/',
+    '/learning-center/best-ai-tools-for-funnel-content': '/funnelstudio',
+    '/learning-center/copywriter-vs-ai-tool': '/funnelstudio',
+    '/learning-center/funnel-studio-review-2026': '/funnelstudio',
+    '/learning-center/how-much-does-it-cost-to-build-a-funnel': '/pricing',
+    '/learning-center/why-is-my-funnel-not-converting': '/how-it-works',
   },
 })

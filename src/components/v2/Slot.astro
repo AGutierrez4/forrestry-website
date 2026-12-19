@@ -48,7 +48,7 @@ const wh = meta?.width && meta?.height ? { width: meta.width, height: meta.heigh
     </div>
     {caption && <figcaption class="media-note">{caption}</figcaption>}
   </figure>
-) : (
+) : !import.meta.env.PUBLIC_STAGING ? null : (
   <div class={`slot ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={what}>
     <span><strong class="block text-ink/70">{id}</strong>{what}</span>
   </div>
