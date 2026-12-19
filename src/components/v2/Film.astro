@@ -3,11 +3,12 @@
  * A narrated video that plays when clicked (sound on, captions available). Loads nothing until clicked.
  * `video` is the base path: <video>.mp4, <video>.vtt (captions), <video>-poster.jpg.
  */
-interface Props { video: string; title: string; class?: string }
-const { video, title, class: cls = '' } = Astro.props
+interface Props { video: string; title: string; class?: string; eager?: boolean }
+const { video, title, class: cls = '', eager = false } = Astro.props
 const V = '?v=20261219a'
 ---
-<figure class={`media ${cls}`} data-reveal>
+{eager && <link rel="preload" as="image" href={`${video}-poster.jpg${V}`} fetchpriority="high" />}
+<figure class={`media ${cls}`} data-reveal={eager ? undefined : ''}>
   <video class="media-frame w-full" controls playsinline preload="none" width="1280" height="800" poster={`${video}-poster.jpg${V}`} aria-label={title}>
     <source src={`${video}.mp4${V}`} type="video/mp4" />
     <track kind="captions" src={`${video}.vtt${V}`} srclang="en" label="English" />
