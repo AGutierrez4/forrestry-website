@@ -4,7 +4,7 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CO = 'FORRESTRY AI LLC'
 ADDR = '7965 N High St, Ste 350 #312, Columbus, OH 43235'
-UPDATED = '[date of release]'
+UPDATED = 'December 19, 2026'
 PAGES = {}
 
 PAGES['terms'] = ('Terms of Service | Forrestry', 'The terms for using Forrestry.', 'Terms of Service', [
