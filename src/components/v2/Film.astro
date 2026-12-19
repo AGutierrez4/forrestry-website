@@ -1,16 +1,36 @@
 ---
 /**
- * A narrated video that plays when clicked (sound on, captions available). Loads nothing until clicked.
+ * A narrated video. Click to play with sound (default), or `autoplay`: starts muted with captions once the page has
+ * loaded (browsers only allow muted autoplay), with a "Tap for sound" button that restarts it with sound.
  * `video` is the base path: <video>.mp4, <video>.vtt (captions), <video>-poster.jpg.
  */
-interface Props { video: string; title: string; class?: string; eager?: boolean }
-const { video, title, class: cls = '', eager = false } = Astro.props
+interface Props { video: string; title: string; class?: string; eager?: boolean; autoplay?: boolean }
+const { video, title, class: cls = '', eager = false, autoplay = false } = Astro.props
 const V = '?v=20261219a'
 ---
 {eager && <link rel="preload" as="image" href={`${video}-poster.jpg${V}`} fetchpriority="high" />}
-<figure class={`media ${cls}`} data-reveal={eager ? undefined : ''}>
-  <video class="media-frame w-full" controls playsinline preload="none" width="1280" height="800" poster={`${video}-poster.jpg${V}`} aria-label={title}>
-    <source src={`${video}.mp4${V}`} type="video/mp4" />
-    <track kind="captions" src={`${video}.vtt${V}`} srclang="en" label="English" />
-  </video>
+<figure class={`media film ${cls}`} data-reveal={eager ? undefined : ''}>
+  <div class="relative">
+    <video class="media-frame w-full" controls={!autoplay} muted={autoplay} playsinline preload="none" width="1280" height="800" poster={`${video}-poster.jpg${V}`} aria-label={title} data-film-autoplay={autoplay ? '' : undefined}>
+      <source src={`${video}.mp4${V}`} type="video/mp4" />
+      <track kind="captions" src={`${video}.vtt${V}`} srclang="en" label="English" default={autoplay} />
+    </video>
+    {autoplay && <button type="button" class="film-sound absolute left-4 bottom-4 rounded-full bg-ink/85 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-ink" data-film-sound>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" class="inline -mt-0.5 mr-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound
+    </button>}
+  </div>
 </figure>
+{autoplay && <script is:inline>
+  // Start the muted video only after the page has finished loading, so the first screen stays fast.
+  (function () {
+    function start() {
+      document.querySelectorAll('video[data-film-autoplay]').forEach(function (v) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+        v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+        var b = v.parentElement.querySelector('[data-film-sound]');
+        if (b) b.addEventListener('click', function () { v.currentTime = 0; v.muted = false; v.controls = true; v.play(); b.remove(); });
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', function () { setTimeout(start, 300); });
+  })();
+</script>}
